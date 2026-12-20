@@ -37,8 +37,8 @@ Use responsive transforms and opacity, not expensive animated layouts. 140–180
 The following repositories were reviewed as design references, not installed or blindly executed:
 - [Taste Skill](https://github.com/Leonxlnx/taste-skill) — original design direction, restrained typography, visual verification and use of the application's own stack; MIT.
 - [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — accessibility first, interaction sizing, responsive layout, semantic tokens and predictable navigation; MIT repository license. No third-party datasets or assets copied.
-- [Awesome Design Skills / formerly Awesome Claude Design](https://github.com/bergside/awesome-design-skills) — reusable DESIGN.md structure, coherent tokens and component rules; MIT repository license. No commercial interface templates copied.
-- [Design Motion Principles](https://github.com/kylezantos/design-motion-principles) — contextual motion, quick feedback, reduced motion and minimal transitions. Principles adapted from public documentation, no code copied.
+- [Awesome Claude Design](https://github.com/VoltAgent/awesome-claude-design) — reusable DESIGN.md structure, coherent tokens and component rules; MIT repository license. No commercial interface templates copied.
+- [Design Motion Principles](https://github.com/kylezantos/design-motion-principles) — contextual motion, quick feedback, reduced motion and minimal transitions. MIT. Principles adapted from public documentation, no code copied.
 - [Design.md Chrome](https://github.com/bergside/design-md-chrome) — document the actual stylesheet and component conventions as an implementation-ready blueprint; MIT. No extension installed or third-party site styles extracted.
 
 All new CSS and interface decisions are original to My Hub. Future changes should follow this file and test existing data, navigation, auth and progress before release.
