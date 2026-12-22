@@ -516,6 +516,25 @@ html:has(.app.spaceHome),body:has(.app.spaceHome){height:100%;overflow:hidden;ov
 @media(max-width:600px){.app.spaceHome header{height:43px;min-height:43px;padding:0 11px}.app.spaceHome header h2{font-size:15px}.app.spaceHome header .spaceLogo{width:22px;height:22px}.app.spaceHome header button{min-height:32px;padding:4px}.app.spaceHome .view-home{padding:5px 9px calc(51px + env(safe-area-inset-bottom))}.compactTop{grid-template-columns:1fr;gap:4px}.compactGreeting{text-align:center}.compactGreeting h1{font-size:22px!important;margin:2px 0}.compactGreeting .kicker{font-size:9px}.app.spaceHome .compactTop form.hubGoogleSearch{width:min(100%,430px);height:39px;min-height:39px;margin:2px auto 0!important}.app.spaceHome .compactTop .hubGoogleSearch input{font-size:16px}.compactQuick{gap:2px 11px}.app.spaceHome .compactQuick button,.app.spaceHome .compactQuick a,.app.spaceHome .compactQuick summary{font-size:10px;min-height:19px;padding:2px 0}.compactBottom{gap:6px;align-items:stretch}.app.spaceHome .compactPanel{flex:1;width:0;padding:6px 7px!important}.compactPanelTitle h2{font-size:13px!important}.app.spaceHome .compactText{font-size:10px;min-height:20px}.compactGroupLabel{font-size:9px}.compactTodoRow~.compactTodoRow{display:none}.compactDue{display:none}.app.spaceHome .compactTaskName,.compactNext strong{font-size:11px}.compactCalendar{display:none!important}.compactStats b{font-size:12px}.compactStats span{font-size:9px}.compactStats{gap:3px}.app.spaceHome .compactStats button{gap:3px;flex-wrap:wrap}.app.spaceHome .mobile-nav{width:calc(100% - 14px)}.app.spaceHome .mobile-nav button{font-size:10px;min-height:32px}}
 @media(max-height:570px){.app.spaceHome .compactPanel{padding:5px 9px!important}.compactTodoRow~.compactTodoRow,.compactCalendar,.compactStats{display:none!important}.compactPanelTitle{margin:0}.compactTodoGroup{padding:0}.compactGroupLabel{margin:0}.compactGreeting .kicker{display:none}.compactGreeting h1{font-size:20px!important}.compactQuick{gap:0 8px}.app.spaceHome header{height:40px;min-height:40px}}
 @media(prefers-reduced-motion:reduce){.app.spaceHome .compactHome .compactPanel{animation:none}}
+
+/* Google autocomplete dropdown, isolated from authenticated Hub state. */
+.app form.hubGoogleSearch.suggestionsOpen{border-radius:22px 22px 0 0!important;z-index:25;overflow:visible!important}
+.hubSuggestions{position:absolute;left:-1px;right:-1px;top:calc(100% - 1px);z-index:26;background:#0a1425fa;border:1px solid #598bd6a8;border-top:1px solid #223958;border-radius:0 0 19px 19px;padding:5px 4px 7px;box-shadow:0 16px 42px #000a;max-height:min(340px,46dvh);overflow:auto;overscroll-behavior:contain;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);text-align:left}
+.hubSuggestion{display:flex;align-items:center;gap:10px;color:#edf5ff;padding:5px 8px 5px 12px;min-height:36px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1.25}
+.hubSuggestion>svg{flex:none;color:#9ab6d9}
+.hubSuggestion>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.hubSuggestion strong{font-weight:700;color:#f7fbff}
+.hubSuggestion.chosen,.hubSuggestion:hover{background:#203653}
+.app .hubSuggestionFill{background:transparent;color:#b1c7e5;border:0;min-height:29px;min-width:31px;padding:3px 7px;font-size:15px;margin-left:auto;flex:none}
+.app .hubSuggestionFill:hover{background:#365377}
+.app.light .hubSuggestions{background:#eff6fffc;border-color:#9cbbeb}
+.app.light .hubSuggestion{color:#1f3c64}.app.light .hubSuggestion strong{color:#0c2245}
+.app.light .hubSuggestion.chosen,.app.light .hubSuggestion:hover{background:#d5e6ff}
+.app.light .hubSuggestionFill,.app.light .hubSuggestion>svg{color:#4a6f9f}
+.app.spaceHome .compactTop{position:relative;z-index:3}
+.app.spaceHome .compactSpace{position:relative;z-index:0}
+.app.spaceHome .compactBottom{position:relative;z-index:1}
+@media(max-width:600px){.hubSuggestion{min-height:39px;padding-left:9px}.hubSuggestions{max-height:min(350px,52dvh)}}
 </style></head><body><div id="root"></div><script>
 /* Vendored Anime.js v3.2.2 — https://github.com/juliangarnier/anime/tree/v3.2.2
 The MIT License
@@ -1019,28 +1038,64 @@ function hubAnimatePage(page){
  return ()=>{if(stopped)return;stopped=true;jobs.forEach(x=>x.pause());window.anime.remove(targets);clean(targets)};
 }
 
+const HUB_SUGGEST_DOCUMENT="\u003c!doctype html>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"referrer\" content=\"no-referrer\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' https://suggestqueries.google.com; base-uri 'none'; form-action 'none'; connect-src 'none'\">\u003cscript>\nlet pending=null;\nfunction cancel(){if(!pending)return;const p=pending;pending=null;clearTimeout(p.timer);p.script.remove();delete window[p.name]}\nwindow.addEventListener(\"message\",e=>{\n if(e.source!==parent||!e.data||e.data.type!==\"hub-suggest-request\")return;\n const {id,q}=e.data;if(!Number.isSafeInteger(id)||typeof q!==\"string\"||q.length\u003c2||q.length>200)return;\n cancel();\n const name=\"hubSuggest\"+id,script=document.createElement(\"script\");\n const send=(items)=>{if(pending?.name!==name)return;parent.postMessage({type:\"hub-suggest-response\",id,q,items},\"*\");cancel()};\n window[name]=data=>{const raw=Array.isArray(data)&&data[0]===q&&Array.isArray(data[1])?data[1]:[];send(raw.filter(v=>typeof v===\"string\"&&v.length\u003c=220).slice(0,8))};\n script.onerror=()=>send([]);script.referrerPolicy=\"no-referrer\";\n const url=new URL(\"https://suggestqueries.google.com/complete/search\");url.searchParams.set(\"client\",\"firefox\");url.searchParams.set(\"hl\",\"en-GB\");url.searchParams.set(\"gl\",\"gb\");url.searchParams.set(\"q\",q);url.searchParams.set(\"callback\",name);script.src=url.href;\n pending={name,script,timer:setTimeout(()=>send([]),4500)};document.head.appendChild(script);\n});\nparent.postMessage({type:\"hub-suggest-ready\"},\"*\");\n\u003c/script>";
 function HubGoogleSearch({gate=false}){
- const input=Y.useRef(null);
+ const input=Y.useRef(null),frameRef=Y.useRef(null),queryRef=Y.useRef(""),requestRef=Y.useRef(0),blurTimer=Y.useRef(0),composing=Y.useRef(false);
+ const [query,setQuery]=Y.useState(""),[suggestions,setSuggestions]=Y.useState([]),[active,setActive]=Y.useState(-1),[focused,setFocused]=Y.useState(false),[ready,setReady]=Y.useState(false),[dismissed,setDismissed]=Y.useState(false);
+ const listId=Y.useId();
+ const isUrl=value=>/^https?:\/\/[^\s]+$/i.test(value)||/^(?:[a-z0-9-]+\.)+[a-z]{2,63}(?::\d+)?(?:[/?#][^\s]*)?$/i.test(value);
+ const show=focused&&!dismissed&&suggestions.length>0;
+ Y.useEffect(()=>{
+  function receive(e){
+   if(e.source!==frameRef.current?.contentWindow||e.origin!=="null"||!e.data)return;
+   if(e.data.type==="hub-suggest-ready"){setReady(true);return}
+   const data=e.data;
+   if(data.type!=="hub-suggest-response"||data.id!==requestRef.current||data.q!==queryRef.current.trim()||!Array.isArray(data.items))return;
+   setSuggestions([...new Set(data.items.filter(x=>typeof x==="string"&&x.trim().length&&x.length<=220))].slice(0,8));setActive(-1);
+  }
+  window.addEventListener("message",receive);
+  // Load the isolated suggestion frame only after the listener exists.
+  if(frameRef.current)frameRef.current.srcdoc=HUB_SUGGEST_DOCUMENT;
+  return()=>{window.removeEventListener("message",receive);clearTimeout(blurTimer.current)};
+ },[]);
+ Y.useEffect(()=>{
+  const value=query.trim();const id=++requestRef.current;
+  setSuggestions([]);setActive(-1);
+  if(!ready||!focused||dismissed||composing.current||value.length<2||value.length>200||isUrl(value)||/^https?:/i.test(value)||value.includes("@"))return;
+  const timer=setTimeout(()=>{try{frameRef.current?.contentWindow?.postMessage({type:"hub-suggest-request",id,q:value},"*")}catch{}},185);
+  return()=>clearTimeout(timer);
+ },[query,ready,focused,dismissed]);
  Y.useEffect(()=>{
   function shortcut(e){if(e.key!=="/"||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target?.closest?.("input,textarea,select,[contenteditable]"))return;e.preventDefault();input.current?.focus()}
-  document.addEventListener("keydown",shortcut);
-  let frame=0;
+  document.addEventListener("keydown",shortcut);let frame=0;
   if(!gate&&new URLSearchParams(location.search).get("newtab")==="1"&&window.matchMedia("(hover:hover) and (pointer:fine)").matches)frame=requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
   return()=>{document.removeEventListener("keydown",shortcut);cancelAnimationFrame(frame)};
  },[gate]);
- function submit(e){
-  const value=input.current?.value.trim()||"";
-  if(!value){e.preventDefault();input.current?.focus();return}
-  // Treat only syntactically clear public-domain names/HTTP(S) addresses as URLs.
-  const isUrl=/^https?:\/\/[^\s]+$/i.test(value)||/^(?:[a-z0-9-]+\.)+[a-z]{2,63}(?::\d+)?(?:[/?#][^\s]*)?$/i.test(value);
-  if(isUrl){try{const url=new URL(/^https?:\/\//i.test(value)?value:"https://"+value);if((url.protocol==="https:"||url.protocol==="http:")&&!url.username&&!url.password&&url.hostname){e.preventDefault();location.assign(url.href);return}}catch{}}
-  input.current.value=value;
+ function update(value){queryRef.current=value;setQuery(value);setDismissed(false);setActive(-1)}
+ function go(value,forceSearch=false){
+  const v=value.trim();if(!v)return;
+  if(!forceSearch&&isUrl(v)){try{const url=new URL(/^https?:\/\//i.test(v)?v:"https://"+v);if(["https:","http:"].includes(url.protocol)&&!url.username&&!url.password&&url.hostname){location.assign(url.href);return}}catch{}}
+  const url=new URL("https://www.google.com/search");url.searchParams.set("q",v);location.assign(url.href);
  }
- return Y.createElement("form",{className:"hubGoogleSearch"+(gate?" gateSearch":""),role:"search",action:"https://www.google.com/search",method:"get",onSubmit:submit},
- Y.createElement("span",{className:"hubSearchG","aria-hidden":true},"G"),
- Y.createElement("input",{ref:input,type:"search",name:"q","aria-label":"Search Google or enter a website address",placeholder:"Search Google or enter a URL",autoComplete:"off",autoCapitalize:"none",spellCheck:false,enterKeyHint:"search",required:true}),
- Y.createElement("button",{type:"submit","aria-label":"Search Google",title:"Search Google",className:"hubSearchSubmit"},
- Y.createElement("svg",{viewBox:"0 0 24 24",width:20,height:20,fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round","aria-hidden":true},Y.createElement("circle",{cx:10.5,cy:10.5,r:6.5}),Y.createElement("path",{d:"m16 16 4 4"}))));
+ function submit(e){e.preventDefault();if(show&&active>=0){go(suggestions[active],true);return}if(!query.trim()){input.current?.focus();return}go(query)}
+ function key(e){
+  if(e.key==="Escape"&&show){e.preventDefault();setDismissed(true);setActive(-1)}
+  else if(e.key==="ArrowDown"&&show){e.preventDefault();setActive(n=>(n+1)%suggestions.length)}
+  else if(e.key==="ArrowUp"&&show){e.preventDefault();setActive(n=>n<=0?suggestions.length-1:n-1)}
+  else if(e.key==="Tab"&&show&&active>=0){update(suggestions[active]);setDismissed(true)}
+ }
+ const el=(type,props={},...children)=>Y.createElement(type,props,...children);
+ return el("form",{className:"hubGoogleSearch"+(gate?" gateSearch":"")+(show?" suggestionsOpen":""),role:"search",action:"https://www.google.com/search",method:"get",onSubmit:submit,onBlur:e=>{if(e.currentTarget.contains(e.relatedTarget))return;clearTimeout(blurTimer.current);blurTimer.current=setTimeout(()=>setFocused(false),120)}},
+ el("iframe",{ref:frameRef,sandbox:"allow-scripts",title:"Isolated Google autocomplete",referrerPolicy:"no-referrer",style:{display:"none"},"aria-hidden":true,tabIndex:-1}),
+ el("span",{className:"hubSearchG","aria-hidden":true},"G"),
+ el("input",{ref:input,type:"search",name:"q",role:"combobox","aria-label":"Search Google or enter a website address","aria-autocomplete":"list","aria-expanded":show,"aria-controls":show?listId:undefined,"aria-activedescendant":show&&active>=0?listId+"-"+active:undefined,placeholder:"Search Google or enter a URL",autoComplete:"off",autoCapitalize:"none",spellCheck:false,enterKeyHint:"search",value:query,onChange:e=>update(e.target.value),onFocus:()=>{clearTimeout(blurTimer.current);setFocused(true);setDismissed(false)},onKeyDown:key,onCompositionStart:()=>{composing.current=true},onCompositionEnd:e=>{composing.current=false;update(e.currentTarget.value)},required:true}),
+ el("button",{type:"submit","aria-label":"Search Google",title:"Search Google",className:"hubSearchSubmit"},el("svg",{viewBox:"0 0 24 24",width:20,height:20,fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round","aria-hidden":true},el("circle",{cx:10.5,cy:10.5,r:6.5}),el("path",{d:"m16 16 4 4"}))),
+ show?el("div",{className:"hubSuggestions",id:listId,role:"listbox","aria-label":"Google search suggestions"},...suggestions.map((value,n)=>{
+  const prefix=query.trim(),match=value.toLowerCase().startsWith(prefix.toLowerCase());
+  return el("div",{key:value,id:listId+"-"+n,role:"option","aria-selected":active===n,className:"hubSuggestion"+(active===n?" chosen":""),onPointerDown:e=>e.preventDefault(),onMouseEnter:()=>setActive(n),onClick:()=>go(value,true)},
+  el("svg",{viewBox:"0 0 24 24",width:17,height:17,fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-hidden":true},el("circle",{cx:10.5,cy:10.5,r:6}),el("path",{d:"m15 15 4 4"})),
+  el("span",{},match?el(Y.Fragment,{},value.slice(0,prefix.length),el("strong",{},value.slice(prefix.length))):value),
+  el("button",{type:"button",className:"hubSuggestionFill","aria-label":"Complete "+value,onPointerDown:e=>e.preventDefault(),onClick:e=>{e.stopPropagation();update(value);input.current?.focus()},tabIndex:-1},el("svg",{viewBox:"0 0 24 24",width:16,height:16,fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true},el("path",{d:"M17 17 7 7m0 0h8M7 7v8"}))))})):null);
 }
 function SpaceHero({navigate,icons}){
 const links=[[11,"To do"],[16,"Revision"],[1,"Flashcards"],[12,"TARA"],[4,"Calendar"],[13,"University"]];
