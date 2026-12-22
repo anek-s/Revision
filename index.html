@@ -585,9 +585,9 @@ html:has(.app.spaceHome),body:has(.app.spaceHome){height:100%;overflow:hidden;ov
 @media(prefers-reduced-motion:reduce){.app .mobile-nav button,.app.spaceHome .compactQuick button,.app.spaceHome .compactQuick a{transition:none!important}}
 .app.spaceHome.light header button:hover,.app.spaceHome.light header button:focus-visible{color:#12345c}
 /* The empty centre is a touch-and-mouse interaction surface, not a visual overlay. */
-.app.spaceHome .compactSpace{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;outline:0}
+.app.spaceHome .compactSpace{pointer-events:auto;cursor:grab;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-select:none;user-select:none;outline:0}
 .app.spaceHome .compactSpace.isDragging{cursor:grabbing}
-.app.spaceHome .compactSpace:focus-visible{outline:1px solid #71afff8c;outline-offset:-4px;border-radius:18px}
+.app.spaceHome .compactSpace:focus,.compactSpace:focus-visible{outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
 </style></head><body><div id="root"></div><script>
 /* Vendored Anime.js v3.2.2 — https://github.com/juliangarnier/anime/tree/v3.2.2
 The MIT License
@@ -976,127 +976,172 @@ uniform vec2 u_res;
 uniform float u_time;
 uniform vec2 u_pointer;
 uniform float u_home;
-uniform vec2 u_orbit;
+uniform vec4 u_orbit;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.52;for(int i=0;i<5;i++){v+=a*noise(p);p=mat2(1.6,-1.2,1.2,1.6)*p+vec2(13.,9.);a*=.48;}return v;}
 float stars(vec2 p,float scale,float cutoff,float t){vec2 uv=p*scale,id=floor(uv),f=fract(uv)-.5;float h=hash(id);vec2 off=vec2(hash(id+6.5),hash(id+13.7))-.5;vec2 v=f-off*.66;float d=dot(v,v);float star=exp(-d/(.0008+.0028*h));float cross=exp(-abs(v.x)*150.-abs(v.y)*12.)+exp(-abs(v.y)*150.-abs(v.x)*12.);return (star+.23*cross*step(.997,h))*step(cutoff,h)*(.35+.8*h)*(.78+.22*sin(t*(.5+h)+h*35.));}
+vec3 rotateQ(vec3 v,vec4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+vec3 diskLight(vec2 pos,float t,float view,float pixel){
+ float r=length(pos),a=atan(pos.y,pos.x);
+ float inner=.225,outer=.93;
+ float mask=smoothstep(inner-.006,inner+.022,r)*(1.-smoothstep(.62,outer,r));
+ if(mask<.001)return vec3(0.);
+ float heat=pow(1.-smoothstep(inner,outer,r),2.1);
+ float theta=a-t*(.24+.52*pow(inner/max(inner,r),1.4));
+ float logR=log(max(r,.12));
+ vec2 az=vec2(cos(theta),sin(theta));
+ float coarse=fbm(az*5.+vec2(r*18.,r*7.));
+ float flow=theta+logR*4.4+coarse*.6;
+ vec2 flowUV=vec2(cos(flow),sin(flow));
+ float gas=fbm(flowUV*9.+vec2(r*38.,r*17.));
+ float filament=fbm(flowUV*vec2(8.,11.)+vec2(r*85.,r*31.));
+ float bands=mix(.5+.5*sin(r*185.+gas*11.+sin(flow*3.)*1.8),.5,smoothstep(.002,.024,pixel));
+ float fibres=.5+.5*sin(r*390.+filament*12.+sin(flow*5.)*3.);
+ float fine=mix(fibres,.5,smoothstep(.001,.012,pixel));
+ float stream=pow(bands,3.)*.8+pow(fine,2.)*.36;
+ float eddies=.34+1.1*gas+.65*filament;
+ float gaps=.25+.75*smoothstep(.18,.72,coarse*.55+gas*.45);
+ float spokes=.66+.34*sin(flow*3.+r*9.);
+ float flare=pow(max(0.,.5+.5*sin(flow*2.+r*20.+gas*3.)),5.);
+ float density=(.13+stream)*eddies*gaps*spokes+.22*flare;
+ vec3 cold=vec3(.018,.071,.35),electric=vec3(.055,.27,1.35),hot=vec3(.67,.85,1.7),white=vec3(1.,1.22,1.65);
+ vec3 color=mix(mix(cold,electric,smoothstep(.02,.48,heat)),mix(hot,white,pow(heat,3.)),pow(heat,.78));
+ return color*mask*density*(.6+4.3*heat)*view;
+}
 void main(){
  vec2 p=(gl_FragCoord.xy-.5*u_res)/u_res.y;
  float aspect=u_res.x/u_res.y;
- vec2 q=(p-vec2(0.,max(u_home,0.)*.025)-u_pointer*.045-vec2(u_orbit.x*.018,u_orbit.y*.022))*mix(1.,max(1.,.89/aspect),max(u_home,0.));
- float t=u_time;
- float r=length(q), ang=atan(q.y,q.x);
+ vec2 q=(p-vec2(0.,max(u_home,0.)*.025)-u_pointer*.025)*mix(1.,max(1.,.89/aspect),max(u_home,0.));
+ float t=u_time,r=length(q),ang=atan(q.y,q.x);
  float shadow=.197;
- float lens=max(0.,u_home+1.)*.0135/(r*r+.018);
- vec2 st=q*(1.+lens*.35)+u_pointer*.018;
- vec3 col=vec3(.0012,.0026,.009);
+ vec2 radial=q/max(r,.0001);
+ float bend=.014/(r*r+.016);
+ vec2 st=q*(1.+bend*.38)+u_pointer*.018;
+ vec3 col=vec3(.0007,.0015,.005);
  float dust=fbm(st*3.8+vec2(.6,-1.1));
- float warp=fbm(st*8.+vec2(dust*2.));
- float neb=pow(max(0.,dust*.63+warp*.37),3.6);
- col+=vec3(.012,.045,.15)*neb*(1.9+.9*sin(st.x*2.+st.y*3.));
- col+=vec3(.007,.019,.06)*pow(fbm(st*1.6-7.),2.)*1.4;
- float star1=stars(st+vec2(t*.0008,-t*.0003),140.,.944,t);
- float star2=stars(st-vec2(t*.00022,t*.0006),78.,.971,t*.7);
- float star3=stars(st,38.,.985,t*.46);
- col+=star1*vec3(.45,.63,1.)+star2*vec3(.70,.82,1.1)+star3*vec3(.77,.88,1.4);
- if(u_home<-.5){col=1.-exp(-col*1.32);gl_FragColor=vec4(pow(col,vec3(.96)),1.);return;}
- // A tilted disk; texture rotates at an orbital rate with differential shear.
- float tilt=-.21+.035*sin(t*.16)+u_orbit.x*1.24;vec2 v=mat2(cos(tilt),-sin(tilt),sin(tilt),cos(tilt))*q;
- float flatten=clamp(.295+u_orbit.y*.29,.085,.69);
- vec2 plane=vec2(v.x,v.y/flatten);
- float dr=length(plane), da=atan(plane.y,plane.x);
- float inner=.211,outer=.85;
- float diskMask=smoothstep(inner,inner+.026,dr)*(1.-smoothstep(outer-.16,outer,dr));
- float speed=.65+.50*(1.-smoothstep(inner,outer,dr));
- float phi=da-t*speed;
- vec2 unit=vec2(cos(phi),sin(phi));
- vec2 curl=vec2(cos(phi+dr*14.),sin(phi+dr*14.));
- float whirl=fbm(unit*4.4+vec2(dr*12.,-dr*9.));
- float fil=fbm(curl*8.+vec2(dr*56.,dr*14.));
- float ridge=pow(.5+.5*sin(dr*172.+whirl*13.+sin(phi*3.+dr*21.)*2.5),1.8);
- float micro=pow(.5+.5*sin(dr*330.+fil*11.+sin(phi*5.+dr*32.)*3.),2.);
- float clump=.55+.45*sin(phi*3.+dr*17.+whirl*2.4);
- float hot=pow(1.-smoothstep(inner,outer,dr),1.85);
- float doppler=.64+.42*cos(da+.65+u_orbit.x*.55);
- float streak=pow(.5+.5*sin(phi*7.+dr*38.+whirl*9.),3.);float density=(.12+.68*whirl+.52*fil)*(.41+.67*ridge+.35*micro)*(.63+.7*clump+.24*streak);
- vec3 deep=vec3(.009,.082,.62), blue=vec3(.055,.29,1.35), white=vec3(.83,.95,1.);
- vec3 plasma=mix(mix(deep,blue,smoothstep(0.,.5,hot)),white,pow(hot,.75));
- vec3 disk=plasma*density*diskMask*doppler*(.72+3.8*hot);
- // Broad bloom with brighter turbulence at the inner edge.
- float bloom=exp(-abs(dr-.34)*5.4)*exp(-abs(v.y)*5.2)*(1.-smoothstep(.63,1.15,abs(v.x)));
- col+=vec3(.021,.11,.49)*bloom*.54;
- float aR=length(vec2(v.x,v.y*.95));
- float lensed=exp(-pow((aR-.232)/(.015+.016*exp(-v.x*v.x*12.)),2.))*smoothstep(-.038,.08,v.y);
- float arcPhi=ang-t*.84;
- vec2 arcUV=vec2(cos(arcPhi),sin(arcPhi));
- float arcTex=.36+.65*fbm(arcUV*9.+q*17.)+.23*sin(arcPhi*12.+r*210.);
- col+=lensed*arcTex*vec3(.095,.36,1.2)*1.3;
- float thin=exp(-pow((r-shadow-.008)/.0023,2.));float secondRing=exp(-pow((r-shadow-.015)/.0031,2.))*(.2+.8*pow(.5+.5*cos(ang-t*.18),3.));col+=secondRing*vec3(.08,.26,.78)*.42;
- float ringBand=.54+.46*cos(ang+.6);
- col+=vec3(.025,.14,.65)*exp(-abs(r-shadow-.013)*35.)*.64;
- col+=thin*vec3(.58,.80,1.6)*ringBand*1.9;
- col*=1.-diskMask*.6;col+=disk*smoothstep(-.011,.014,v.y);
- float hole=1.-smoothstep(shadow-.0013,shadow+.0013,r);
- col=mix(col,vec3(.00004,.00007,.00015),hole);
- col+=disk*(1.-smoothstep(-.011,.014,v.y));
- float front=exp(-pow((aR-.211)/.0059,2.))*(1.-smoothstep(-.09,-.035,v.y));
- col+=front*arcTex*vec3(.11,.38,1.2)*.85;
- // Blue-white photon glare, outer wisps, and gently vignetted space.
- col*=1.-.34*smoothstep(.5,1.55,length(p));
- col=1.-exp(-col*1.35);
- col=pow(col,vec3(.92));
+ float haze=fbm(st*8.+vec2(dust*2.));
+ float neb=pow(max(0.,dust*.61+haze*.39),3.6);
+ col+=vec3(.01,.034,.13)*neb*(1.6+.6*sin(st.x*2.+st.y*3.));
+ col+=vec3(.006,.016,.05)*pow(fbm(st*1.6-7.),2.)*1.1;
+ float star1=stars(st+vec2(t*.00022,-t*.0001),142.,.95,t);
+ float star2=stars(st-vec2(t*.00009,t*.00018),74.,.973,t*.7);
+ float star3=stars(st,38.,.987,t*.46);
+ col+=star1*vec3(.46,.66,1.)+star2*vec3(.72,.85,1.1)+star3*vec3(.85,.94,1.4);
+ if(u_home<-.5){gl_FragColor=vec4(pow(1.-exp(-col*1.3),vec3(.96)),1.);return;}
+ // The accretion plane is an actual orthonormal 3D basis, rotated by a unit quaternion.
+ float c=cos(-.21),s=sin(-.21),incl=.27;
+ vec3 X=rotateQ(vec3(c,s,0.),u_orbit);
+ vec3 Y=rotateQ(vec3(-s*incl,c*incl,-sqrt(1.-incl*incl)),u_orbit);
+ vec3 N=normalize(cross(X,Y));
+ float nz=N.z,face=abs(nz),safeZ=(nz<0.?-1.:1.)*max(face,.024);
+ float depth=-dot(N.xy,q)/safeZ;
+ vec3 P=vec3(q,depth);
+ vec2 uv=vec2(dot(P,X),dot(P,Y));
+ float dr=length(uv);
+ float pixel=1./u_res.y/max(face,.045);
+ float beam=clamp(.9+.65*dot(normalize(-uv.y*X+uv.x*Y+vec3(.00001)),vec3(0.,0.,1.)),.3,1.6);
+ // Finite disk thickness survives an exactly edge-on rotation.
+ float extent=length(q-dot(q,normalize(N.xy+vec2(.00001)))*normalize(N.xy+vec2(.00001)));
+ float thickness=.006+.012*smoothstep(.25,.75,extent);
+ float edge=exp(-pow(dot(q,normalize(N.xy+vec2(.00001)))/thickness,2.))*smoothstep(.21,.25,extent)*(1.-smoothstep(.64,.90,extent));
+ vec3 disk=diskLight(uv,t,beam,pixel);
+ disk=mix(disk,vec3(.09,.36,1.45)*edge*(.8+2.*exp(-abs(extent-.29)*6.)),1.-smoothstep(.012,.045,face));
+ // Ray-bent far side: evaluate a curved ray beyond its closest approach to the hole.
+ float delta=clamp(.14/(max(r-shadow,.007)+.046),0.,2.88);
+ vec3 origin=vec3(q,0.);
+ vec3 ray=vec3(-radial*sin(delta),-cos(delta));
+ float den=dot(N,ray);
+ float travel=-dot(N,origin)/(abs(den)<.002?(den<0.?-.002:.002):den);
+ vec3 P2=origin+ray*max(travel,0.);
+ vec2 uv2=vec2(dot(P2,X),dot(P2,Y));
+ float lensMask=smoothstep(.006,.035,travel)*(1.-smoothstep(.23,.67,r))*smoothstep(shadow+.002,shadow+.017,r);
+ vec3 lensed=diskLight(uv2,t,.75,pixel*1.8)*lensMask*.9;
+ // Photon paths produce narrow, finely textured secondary images around the shadow.
+ float arcAngle=atan(dot(vec3(radial,0.),Y),dot(vec3(radial,0.),X));
+ float arcTex=.38+.87*fbm(vec2(cos(arcAngle-t*.33),sin(arcAngle-t*.33))*9.+vec2(r*33.,r*21.));
+ float side=dot(radial,normalize(N.xy+vec2(.00001)))*(nz<0.?-1.:1.);
+ float farSide=mix(.30+.70*smoothstep(-.5,.68,-side),.55,smoothstep(.3,.98,face));
+ float arcRadius=shadow+.026+.038*(1.-face)*pow(abs(side),1.5);
+ float arc=exp(-pow((r-arcRadius)/(.009+.008*(1.-face)),2.))*farSide;
+ float glow=exp(-abs(r-shadow-.018)*24.);
+ float ring=exp(-pow((r-shadow-.007)/max(.0018,1.4/u_res.y),2.));
+ float photon2=exp(-pow((r-shadow-.015)/max(.0014,1./u_res.y),2.));
+ col+=vec3(.021,.085,.36)*glow*.70;
+ col+=lensed*(.46+.54*farSide)+vec3(.075,.25,.90)*arc*arcTex*.48;
+ col+=vec3(.40,.66,1.5)*ring*(.65+.65*arcTex);
+ col+=vec3(.13,.33,1.1)*photon2*.43;
+ float hole=1.-smoothstep(shadow-.001,shadow+.0015,r);
+ // The near half of the disk can naturally occult the event horizon in every orientation.
+ float foreground=smoothstep(-.006,.012,depth);
+ col=mix(col,vec3(.00002,.00004,.0001),hole);
+ col+=disk*(1.-hole*(1.-foreground));
+ // Broad, restrained halo tied to volumetric disk thickness rather than a rectangular image.
+ float bloom=exp(-abs(dr-.30)*5.)*smoothstep(.04,.16,face);
+ col+=vec3(.009,.035,.19)*bloom*.6*(1.-hole);
+ col*=1.-.27*smoothstep(.5,1.6,length(p));
+ col=1.-exp(-col*1.25);
+ col=pow(col,vec3(.91));
  gl_FragColor=vec4(col,1.);
+
 }`;
 function SpaceScene({variant="home"}){
 const ref=Y.useRef(null);
 Y.useEffect(()=>{
  const node=ref.current;if(!node)return;
- let gl,program,buffer,frame=0,observer,resizeObserver,disposed=false,visible=true,last=0,start=performance.now(),target=[0,0],pointer=[0,0],reduce=false;
+ let gl,program,buffer,frame=0,observer,resizeObserver,disposed=false,visible=true,last=0,start=performance.now(),target=[0,0],pointer=[0,0],reduce=false,quality=1,slowFrames=0,fastFrames=0;
  const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");reduce=!!motion?.matches;
  const host=variant!=="gate"?window:(node.parentElement?.parentElement||node.parentElement);
  const interactive=variant==="background";
- let drag=null,orbit=[0,0],goal=[0,0],velocity=[0,0],returnAt=0,physicsTime=performance.now(),contextLost=false;
- const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
+ let drag=null,orbit=[0,0,0,1],goal=[0,0,0,1],returnFrom=null,returnAt=0,physicsTime=performance.now(),contextLost=false;
+ const identity=[0,0,0,1],clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+ const unit=v=>{let n=Math.hypot(...v)||1;return v.map(x=>x/n)};
+ const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ function multiply(a,b){let v=cross(a,b);return unit([a[3]*b[0]+b[3]*a[0]+v[0],a[3]*b[1]+b[3]*a[1]+v[1],a[3]*b[2]+b[3]*a[2]+v[2],a[3]*b[3]-dot(a.slice(0,3),b.slice(0,3))])}
+ function axisAngle(axis,angle){let v=unit(axis),sn=Math.sin(angle*.5);return [...v.map(x=>x*sn),Math.cos(angle*.5)]}
+ function slerp(a,b,t){let d=dot(a,b);if(d<0){b=b.map(x=>-x);d=-d}if(d>.9995)return unit(a.map((x,i)=>x+(b[i]-x)*t));let angle=Math.acos(clamp(d,-1,1)),k=Math.sin(angle);return a.map((x,i)=>(Math.sin((1-t)*angle)*x+Math.sin(t*angle)*b[i])/k)}
+ function ball(x,y,b){let radius=Math.max(72,Math.min(b.width,b.height)*.31),vx=(x-b.left-b.width*.5)/radius,vy=(b.top+b.height*.475-y)/radius,r2=vx*vx+vy*vy;return unit([vx,vy,r2<.5?Math.sqrt(1-r2):.5/Math.sqrt(r2)])}
  function release(now=performance.now(),immediate=false){
   if(drag){let old=drag;drag=null;old.area.classList.remove("isDragging");try{if(old.area.hasPointerCapture(old.id))old.area.releasePointerCapture(old.id)}catch{}}
-  velocity=[0,0];returnAt=now+(immediate||reduce?0:520);
-  if(immediate||reduce){goal=[0,0];orbit=[0,0];if(reduce&&!contextLost&&gl)render(now)}
+  if(immediate||reduce){returnFrom=null;returnAt=0;goal=[...identity];orbit=[...identity];if(reduce&&!contextLost&&gl)render(now);return}
+  returnFrom=[...orbit];goal=[...orbit];returnAt=now+180;
  }
  function startDrag(e){
   if(!interactive||contextLost||drag||!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0))return;
   const area=e.target?.closest?.(".compactSpace");if(!area)return;
   const box=node.getBoundingClientRect();if(!box.width||!box.height)return;
   e.preventDefault();area.focus({preventScroll:true});
-  goal=[...orbit];velocity=[0,0];returnAt=0;
-  drag={id:e.pointerId,area,x:e.clientX,y:e.clientY,base:[...orbit],w:box.width,h:box.height};
+  goal=[...orbit];returnFrom=null;returnAt=0;
+  drag={id:e.pointerId,area,box,previous:ball(e.clientX,e.clientY,box),x:e.clientX,y:e.clientY};
   area.classList.add("isDragging");try{area.setPointerCapture(e.pointerId)}catch{}
  }
  function dragMove(e){
   if(!drag||e.pointerId!==drag.id)return;
-  e.preventDefault();const {x,y,base,w,h}=drag;
-  goal=[clamp(base[0]+(e.clientX-x)/Math.max(105,w*.34),-1.3,1.3),clamp(base[1]+(e.clientY-y)/Math.max(95,h*.30),-.8,1.3)];
+  e.preventDefault();const next=ball(e.clientX,e.clientY,drag.box),axis=cross(drag.previous,next);
+  const angle=Math.atan2(Math.hypot(...axis),clamp(dot(drag.previous,next),-1,1));
+  if(angle>.00001)goal=multiply(axisAngle(axis,angle*1.75),goal);
+  drag.previous=next;drag.x=e.clientX;drag.y=e.clientY;
   if(reduce){orbit=[...goal];render(performance.now())}
  }
  function endDrag(e){if(drag&&e.pointerId===drag.id)release()}
- function blurDrag(){release(performance.now(),true);target=[0,0]}
+ function blurDrag(){if(drag)release();target=[0,0]}
  function keyboard(e){
   if(!interactive||contextLost||!e.target?.closest?.(".compactSpace"))return;
-  if(e.key==="Escape"){e.preventDefault();release(performance.now(),true);return}
-  const delta={ArrowLeft:[-.18,0],ArrowRight:[.18,0],ArrowUp:[0,-.17],ArrowDown:[0,.17]}[e.key];
-  if(!delta)return;e.preventDefault();goal=[clamp(goal[0]+delta[0],-1.3,1.3),clamp(goal[1]+delta[1],-.8,1.3)];velocity=[0,0];returnAt=performance.now()+700;
-  if(reduce){orbit=[...goal];render(performance.now());clearTimeout(keyTimer);keyTimer=setTimeout(()=>release(performance.now(),true),700)}
+  if(e.key==="Escape"){e.preventDefault();release();return}
+  const d={ArrowLeft:[[0,1,0],-.22],ArrowRight:[[0,1,0],.22],ArrowUp:[[1,0,0],-.22],ArrowDown:[[1,0,0],.22]}[e.key];
+  if(!d)return;e.preventDefault();goal=multiply(axisAngle(...d),goal);returnFrom=null;returnAt=performance.now()+800;
+  if(reduce){orbit=[...goal];render(performance.now());clearTimeout(keyTimer);keyTimer=setTimeout(()=>release(performance.now(),true),800)}
  }
  let keyTimer=0;
  function stepOrbit(now){
-  let dt=Math.min(.05,Math.max(0,(now-physicsTime)*.001));physicsTime=now;if(!interactive||reduce)return;
-  if(returnAt&&now>=returnAt){goal=[0,0];returnAt=0}
-  if(drag||returnAt){let a=1-Math.exp(-dt*22);for(let j=0;j<2;j++){orbit[j]+=(goal[j]-orbit[j])*a;velocity[j]=0}}
-  else{const steps=Math.max(1,Math.ceil(dt/.012)),h=dt/steps;for(let step=0;step<steps;step++)for(let j=0;j<2;j++){velocity[j]+=(-65*orbit[j]-15*velocity[j])*h;orbit[j]+=velocity[j]*h;if(Math.abs(orbit[j])<.0007&&Math.abs(velocity[j])<.004){orbit[j]=0;velocity[j]=0}}}
+  let dt=Math.min(.12,Math.max(0,(now-physicsTime)*.001));physicsTime=now;if(!interactive||reduce)return;
+  if(drag||!returnFrom){orbit=slerp(orbit,goal,1-Math.exp(-dt*26));if(!drag&&returnAt&&now>=returnAt){returnFrom=[...orbit];returnAt=now}}
+  else if(now>=returnAt){let p=clamp((now-returnAt)/4800,0,1);let eased=p*p*p*(p*(p*6-15)+10);orbit=slerp(returnFrom,identity,eased);if(p>=1){orbit=[...identity];goal=[...identity];returnFrom=null;returnAt=0}}
  }
 
  function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error("Space shader unavailable");return s}
- function resize(){const rect=node.getBoundingClientRect();const ratio=Math.min(window.devicePixelRatio||1,1.6,(variant!=="gate"?1560:1050)/Math.max(1,rect.width),(variant!=="gate"?1060:700)/Math.max(1,rect.height),Math.sqrt(1450000/Math.max(1,rect.width*rect.height)));node.width=Math.max(1,Math.round(rect.width*ratio));node.height=Math.max(1,Math.round(rect.height*ratio));if(gl)gl.viewport(0,0,node.width,node.height)}
+ function resize(){const rect=node.getBoundingClientRect();const ratio=Math.min(window.devicePixelRatio||1,variant==="background"?2.2:1.6,(variant==="background"?2360:variant!=="gate"?1560:1050)/Math.max(1,rect.width),(variant==="background"?1600:variant!=="gate"?1060:700)/Math.max(1,rect.height),Math.sqrt((variant==="background"?2600000:1450000)/Math.max(1,rect.width*rect.height)))*quality;node.width=Math.max(1,Math.round(rect.width*ratio));node.height=Math.max(1,Math.round(rect.height*ratio));if(gl)gl.viewport(0,0,node.width,node.height)}
  function move(e){let box=node.getBoundingClientRect();target=[(e.clientX-box.left)/Math.max(1,box.width)-.5,.5-(e.clientY-box.top)/Math.max(1,box.height)]}
  function leave(){target=[0,0]}
  function lost(e){e.preventDefault();contextLost=true;release(performance.now(),true);node.style.opacity="0";cancelAnimationFrame(frame)}
@@ -1105,8 +1150,8 @@ Y.useEffect(()=>{
  const vs=compile(gl.VERTEX_SHADER,SPACE_VERTEX),fs=compile(gl.FRAGMENT_SHADER,SPACE_FRAGMENT);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error("Space shader unavailable");
  gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,"a_pos");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
  const res=gl.getUniformLocation(program,"u_res"),time=gl.getUniformLocation(program,"u_time"),mouse=gl.getUniformLocation(program,"u_pointer"),home=gl.getUniformLocation(program,"u_home"),orbitUniform=gl.getUniformLocation(program,"u_orbit");gl.uniform1f(home,variant==="stars"?-1:variant==="background"?1:0);
- function render(now){if(disposed||contextLost)return;stepOrbit(now);pointer[0]+=(target[0]-pointer[0])*.045;pointer[1]+=(target[1]-pointer[1])*.045;gl.uniform2f(res,node.width,node.height);gl.uniform1f(time,reduce?7:(now-start)*.001);gl.uniform2f(mouse,pointer[0],pointer[1]);gl.uniform2f(orbitUniform,orbit[0],orbit[1]);gl.drawArrays(gl.TRIANGLES,0,6)}
- function animate(now){if(disposed)return;if(visible&&!document.hidden&&now-last>(variant==="stars"?52:variant==="background"?23:31)){render(now);last=now}frame=requestAnimationFrame(animate)}
+ function render(now){if(disposed||contextLost)return;stepOrbit(now);pointer[0]+=(target[0]-pointer[0])*.045;pointer[1]+=(target[1]-pointer[1])*.045;gl.uniform2f(res,node.width,node.height);gl.uniform1f(time,reduce?7:(now-start)*.001);gl.uniform2f(mouse,pointer[0],pointer[1]);gl.uniform4f(orbitUniform,...orbit);gl.drawArrays(gl.TRIANGLES,0,6)}
+ function animate(now){if(disposed||contextLost)return;if(visible&&!document.hidden&&now-last>(variant==="stars"?52:variant==="background"?15:31)){let elapsed=now-last;if(interactive&&last&&elapsed<250){slowFrames=elapsed>42?slowFrames+1:Math.max(0,slowFrames-2);fastFrames=elapsed<25?fastFrames+1:0;if(slowFrames>55&&quality>.68){quality=Math.max(.68,quality*.86);slowFrames=0;resize()}else if(fastFrames>350&&quality<1){quality=Math.min(1,quality*1.1);fastFrames=0;resize()}}render(now);last=now}frame=requestAnimationFrame(animate)}
  function setupSize(){resize();render(performance.now())}
  setupSize();node.style.opacity="1";
  if(typeof ResizeObserver!=="undefined"){resizeObserver=new ResizeObserver(setupSize);resizeObserver.observe(node)}
@@ -1272,7 +1317,7 @@ el("button",{type:"button",onClick:()=>we(12)},"TARA"),el("button",{type:"button
 sheet?el("a",{href:sheet.url,target:"_blank",rel:"noreferrer"},"Revision sheet"):null,
 el("a",{href:"https://app.notion.com/p/43e0e8e3108981508728c3c52b70b8dc",target:"_blank",rel:"noopener noreferrer"},"Second Brain"),
 pins.length?el("details",{className:"compactLinks"},el("summary",{},"Links"),el("div",{className:"compactLinkMenu"},...pins.map(t=>el(na,{key:t.id,href:t.url},t.name)))):null)),
-el("div",{className:"compactSpace",tabIndex:0,role:"group","aria-label":"Interactive black hole. Drag to swivel, or use the arrow keys. Escape resets the view."}),
+el("div",{className:"compactSpace",tabIndex:0,role:"group","aria-label":"Interactive black hole. Drag freely in 3D or use the arrow keys. Release to return slowly to the original view."}),
 el("div",{className:"compactBottom"},
 el("section",{className:"compactPanel compactTodo","aria-label":"To do quick view"},el("div",{className:"compactPanelTitle"},el("h2",{},"To do"),el("button",{type:"button",className:"compactText",onClick:()=>we(11)},items.length+" open ›")),preview("General"),preview("Assignments")),
 el("section",{className:"compactPanel compactStudy","aria-label":"Study quick view"},el("div",{className:"compactPanelTitle"},el("h2",{},"Study"),el("button",{type:"button",className:"compactText",onClick:()=>we(16)},"Revision ›")),el("button",{type:"button",className:"compactNext",onClick:()=>Ki(vr)},el("span",{},"Next · "+vt[vr.i]),el("strong",{title:vr.name},vr.name)),next?el("button",{type:"button",className:"compactNext compactCalendar",onClick:()=>we(4)},el("span",{},Hi(next.date,{day:"numeric",month:"short"})),el("strong",{title:next.name},next.name)):null,el("div",{className:"compactStats"},...stats.map(([id,num,label])=>el("button",{type:"button",key:id,onClick:()=>we(id)},el("b",{},num),el("span",{},label)))))));
