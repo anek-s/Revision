@@ -583,7 +583,12 @@ html:has(.app.spaceHome),body:has(.app.spaceHome){height:100%;overflow:hidden;ov
 @media(max-width:600px){.compactTop{grid-template-columns:1fr;gap:5px}.compactGreeting h1{font-size:24px!important}.compactGreeting .kicker{font-size:10px}.app.spaceHome .compactTop form.hubGoogleSearch{min-height:47px;height:47px;padding:4px 5px 4px 12px!important}.app.spaceHome .compactTop .hubSearchSubmit{width:35px;height:35px;min-height:35px;min-width:35px}.app.spaceHome .compactQuick button,.app.spaceHome .compactQuick a,.app.spaceHome .compactQuick summary{min-height:25px;padding:3px 8px;font-size:11px}.app.spaceHome .compactPanel{width:0;flex:1;padding:9px 9px!important;border-radius:15px!important}.compactPanelTitle h2{font-size:15px!important}.app.spaceHome .compactText{font-size:11px;min-height:22px}.compactGroupLabel{font-size:10px}.app.spaceHome .compactTaskName,.compactNext strong{font-size:12px}.compactStats b{font-size:13px}.compactStats span{font-size:10px}.app.spaceHome .compactStats button{gap:4px;min-height:24px}}
 @media(max-height:570px){.app.spaceHome header{height:40px;min-height:40px}.app.spaceHome .view-home{padding-top:4px;padding-bottom:calc(68px + env(safe-area-inset-bottom))}.app.spaceHome .mobile-nav{padding:4px;bottom:5px}.app.spaceHome .mobile-nav button{min-height:45px;gap:2px}.app.spaceHome .mobile-nav svg{width:17px;height:17px}.app.spaceHome .compactTop form.hubGoogleSearch{min-height:40px;height:40px}.app.spaceHome .compactTop .hubSearchSubmit{min-height:30px;height:30px;min-width:30px;width:30px}.app.spaceHome .compactPanel{padding:5px 9px!important}.compactTodoRow{min-height:22px}.app.spaceHome .compactTaskName{min-height:21px}.compactGroupLabel{margin:0;font-size:10px}.compactPanelTitle h2{font-size:15px!important}}
 @media(prefers-reduced-motion:reduce){.app .mobile-nav button,.app.spaceHome .compactQuick button,.app.spaceHome .compactQuick a{transition:none!important}}
-.app.spaceHome.light header button:hover,.app.spaceHome.light header button:focus-visible{color:#12345c}</style></head><body><div id="root"></div><script>
+.app.spaceHome.light header button:hover,.app.spaceHome.light header button:focus-visible{color:#12345c}
+/* The empty centre is a touch-and-mouse interaction surface, not a visual overlay. */
+.app.spaceHome .compactSpace{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;outline:0}
+.app.spaceHome .compactSpace.isDragging{cursor:grabbing}
+.app.spaceHome .compactSpace:focus-visible{outline:1px solid #71afff8c;outline-offset:-4px;border-radius:18px}
+</style></head><body><div id="root"></div><script>
 /* Vendored Anime.js v3.2.2 — https://github.com/juliangarnier/anime/tree/v3.2.2
 The MIT License
 
@@ -971,6 +976,7 @@ uniform vec2 u_res;
 uniform float u_time;
 uniform vec2 u_pointer;
 uniform float u_home;
+uniform vec2 u_orbit;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.52;for(int i=0;i<5;i++){v+=a*noise(p);p=mat2(1.6,-1.2,1.2,1.6)*p+vec2(13.,9.);a*=.48;}return v;}
@@ -978,7 +984,7 @@ float stars(vec2 p,float scale,float cutoff,float t){vec2 uv=p*scale,id=floor(uv
 void main(){
  vec2 p=(gl_FragCoord.xy-.5*u_res)/u_res.y;
  float aspect=u_res.x/u_res.y;
- vec2 q=(p-vec2(0.,max(u_home,0.)*.025)-u_pointer*.045)*mix(1.,max(1.,.89/aspect),max(u_home,0.));
+ vec2 q=(p-vec2(0.,max(u_home,0.)*.025)-u_pointer*.045-vec2(u_orbit.x*.018,u_orbit.y*.022))*mix(1.,max(1.,.89/aspect),max(u_home,0.));
  float t=u_time;
  float r=length(q), ang=atan(q.y,q.x);
  float shadow=.197;
@@ -996,8 +1002,8 @@ void main(){
  col+=star1*vec3(.45,.63,1.)+star2*vec3(.70,.82,1.1)+star3*vec3(.77,.88,1.4);
  if(u_home<-.5){col=1.-exp(-col*1.32);gl_FragColor=vec4(pow(col,vec3(.96)),1.);return;}
  // A tilted disk; texture rotates at an orbital rate with differential shear.
- float tilt=-.21+.035*sin(t*.16);vec2 v=mat2(cos(tilt),-sin(tilt),sin(tilt),cos(tilt))*q;
- float flatten=.295;
+ float tilt=-.21+.035*sin(t*.16)+u_orbit.x*1.24;vec2 v=mat2(cos(tilt),-sin(tilt),sin(tilt),cos(tilt))*q;
+ float flatten=clamp(.295+u_orbit.y*.29,.085,.69);
  vec2 plane=vec2(v.x,v.y/flatten);
  float dr=length(plane), da=atan(plane.y,plane.x);
  float inner=.211,outer=.85;
@@ -1012,7 +1018,7 @@ void main(){
  float micro=pow(.5+.5*sin(dr*330.+fil*11.+sin(phi*5.+dr*32.)*3.),2.);
  float clump=.55+.45*sin(phi*3.+dr*17.+whirl*2.4);
  float hot=pow(1.-smoothstep(inner,outer,dr),1.85);
- float doppler=.64+.42*cos(da+.65);
+ float doppler=.64+.42*cos(da+.65+u_orbit.x*.55);
  float streak=pow(.5+.5*sin(phi*7.+dr*38.+whirl*9.),3.);float density=(.12+.68*whirl+.52*fil)*(.41+.67*ridge+.35*micro)*(.63+.7*clump+.24*streak);
  vec3 deep=vec3(.009,.082,.62), blue=vec3(.055,.29,1.35), white=vec3(.83,.95,1.);
  vec3 plasma=mix(mix(deep,blue,smoothstep(0.,.5,hot)),white,pow(hot,.75));
@@ -1049,17 +1055,57 @@ Y.useEffect(()=>{
  let gl,program,buffer,frame=0,observer,resizeObserver,disposed=false,visible=true,last=0,start=performance.now(),target=[0,0],pointer=[0,0],reduce=false;
  const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");reduce=!!motion?.matches;
  const host=variant!=="gate"?window:(node.parentElement?.parentElement||node.parentElement);
+ const interactive=variant==="background";
+ let drag=null,orbit=[0,0],goal=[0,0],velocity=[0,0],returnAt=0,physicsTime=performance.now(),contextLost=false;
+ const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
+ function release(now=performance.now(),immediate=false){
+  if(drag){let old=drag;drag=null;old.area.classList.remove("isDragging");try{if(old.area.hasPointerCapture(old.id))old.area.releasePointerCapture(old.id)}catch{}}
+  velocity=[0,0];returnAt=now+(immediate||reduce?0:520);
+  if(immediate||reduce){goal=[0,0];orbit=[0,0];if(reduce&&!contextLost&&gl)render(now)}
+ }
+ function startDrag(e){
+  if(!interactive||contextLost||drag||!e.isPrimary||(e.pointerType==="mouse"&&e.button!==0))return;
+  const area=e.target?.closest?.(".compactSpace");if(!area)return;
+  const box=node.getBoundingClientRect();if(!box.width||!box.height)return;
+  e.preventDefault();area.focus({preventScroll:true});
+  goal=[...orbit];velocity=[0,0];returnAt=0;
+  drag={id:e.pointerId,area,x:e.clientX,y:e.clientY,base:[...orbit],w:box.width,h:box.height};
+  area.classList.add("isDragging");try{area.setPointerCapture(e.pointerId)}catch{}
+ }
+ function dragMove(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  e.preventDefault();const {x,y,base,w,h}=drag;
+  goal=[clamp(base[0]+(e.clientX-x)/Math.max(105,w*.34),-1.3,1.3),clamp(base[1]+(e.clientY-y)/Math.max(95,h*.30),-.8,1.3)];
+  if(reduce){orbit=[...goal];render(performance.now())}
+ }
+ function endDrag(e){if(drag&&e.pointerId===drag.id)release()}
+ function blurDrag(){release(performance.now(),true);target=[0,0]}
+ function keyboard(e){
+  if(!interactive||contextLost||!e.target?.closest?.(".compactSpace"))return;
+  if(e.key==="Escape"){e.preventDefault();release(performance.now(),true);return}
+  const delta={ArrowLeft:[-.18,0],ArrowRight:[.18,0],ArrowUp:[0,-.17],ArrowDown:[0,.17]}[e.key];
+  if(!delta)return;e.preventDefault();goal=[clamp(goal[0]+delta[0],-1.3,1.3),clamp(goal[1]+delta[1],-.8,1.3)];velocity=[0,0];returnAt=performance.now()+700;
+  if(reduce){orbit=[...goal];render(performance.now());clearTimeout(keyTimer);keyTimer=setTimeout(()=>release(performance.now(),true),700)}
+ }
+ let keyTimer=0;
+ function stepOrbit(now){
+  let dt=Math.min(.05,Math.max(0,(now-physicsTime)*.001));physicsTime=now;if(!interactive||reduce)return;
+  if(returnAt&&now>=returnAt){goal=[0,0];returnAt=0}
+  if(drag||returnAt){let a=1-Math.exp(-dt*22);for(let j=0;j<2;j++){orbit[j]+=(goal[j]-orbit[j])*a;velocity[j]=0}}
+  else{const steps=Math.max(1,Math.ceil(dt/.012)),h=dt/steps;for(let step=0;step<steps;step++)for(let j=0;j<2;j++){velocity[j]+=(-65*orbit[j]-15*velocity[j])*h;orbit[j]+=velocity[j]*h;if(Math.abs(orbit[j])<.0007&&Math.abs(velocity[j])<.004){orbit[j]=0;velocity[j]=0}}}
+ }
+
  function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error("Space shader unavailable");return s}
  function resize(){const rect=node.getBoundingClientRect();const ratio=Math.min(window.devicePixelRatio||1,1.6,(variant!=="gate"?1560:1050)/Math.max(1,rect.width),(variant!=="gate"?1060:700)/Math.max(1,rect.height),Math.sqrt(1450000/Math.max(1,rect.width*rect.height)));node.width=Math.max(1,Math.round(rect.width*ratio));node.height=Math.max(1,Math.round(rect.height*ratio));if(gl)gl.viewport(0,0,node.width,node.height)}
  function move(e){let box=node.getBoundingClientRect();target=[(e.clientX-box.left)/Math.max(1,box.width)-.5,.5-(e.clientY-box.top)/Math.max(1,box.height)]}
  function leave(){target=[0,0]}
- function lost(e){e.preventDefault();node.style.opacity="0";cancelAnimationFrame(frame)}
+ function lost(e){e.preventDefault();contextLost=true;release(performance.now(),true);node.style.opacity="0";cancelAnimationFrame(frame)}
  try{
  gl=node.getContext("webgl",{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false,powerPreference:variant!=="gate"?"high-performance":"low-power"});if(!gl)throw Error("WebGL unavailable");
  const vs=compile(gl.VERTEX_SHADER,SPACE_VERTEX),fs=compile(gl.FRAGMENT_SHADER,SPACE_FRAGMENT);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error("Space shader unavailable");
  gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,"a_pos");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- const res=gl.getUniformLocation(program,"u_res"),time=gl.getUniformLocation(program,"u_time"),mouse=gl.getUniformLocation(program,"u_pointer"),home=gl.getUniformLocation(program,"u_home");gl.uniform1f(home,variant==="stars"?-1:variant==="background"?1:0);
- function render(now){if(disposed)return;pointer[0]+=(target[0]-pointer[0])*.045;pointer[1]+=(target[1]-pointer[1])*.045;gl.uniform2f(res,node.width,node.height);gl.uniform1f(time,reduce?7:(now-start)*.001);gl.uniform2f(mouse,pointer[0],pointer[1]);gl.drawArrays(gl.TRIANGLES,0,6)}
+ const res=gl.getUniformLocation(program,"u_res"),time=gl.getUniformLocation(program,"u_time"),mouse=gl.getUniformLocation(program,"u_pointer"),home=gl.getUniformLocation(program,"u_home"),orbitUniform=gl.getUniformLocation(program,"u_orbit");gl.uniform1f(home,variant==="stars"?-1:variant==="background"?1:0);
+ function render(now){if(disposed||contextLost)return;stepOrbit(now);pointer[0]+=(target[0]-pointer[0])*.045;pointer[1]+=(target[1]-pointer[1])*.045;gl.uniform2f(res,node.width,node.height);gl.uniform1f(time,reduce?7:(now-start)*.001);gl.uniform2f(mouse,pointer[0],pointer[1]);gl.uniform2f(orbitUniform,orbit[0],orbit[1]);gl.drawArrays(gl.TRIANGLES,0,6)}
  function animate(now){if(disposed)return;if(visible&&!document.hidden&&now-last>(variant==="stars"?52:variant==="background"?23:31)){render(now);last=now}frame=requestAnimationFrame(animate)}
  function setupSize(){resize();render(performance.now())}
  setupSize();node.style.opacity="1";
@@ -1067,8 +1113,9 @@ Y.useEffect(()=>{
  else window.addEventListener("resize",setupSize);
  if(typeof IntersectionObserver!=="undefined"){observer=new IntersectionObserver(entries=>{visible=entries.some(x=>x.isIntersecting)});observer.observe(node)}
  if(!reduce){host?.addEventListener("pointermove",move,{passive:true});host?.addEventListener("pointerleave",leave);frame=requestAnimationFrame(animate)}
+ if(interactive){window.addEventListener("pointerdown",startDrag,{passive:false});window.addEventListener("pointermove",dragMove,{passive:false});window.addEventListener("pointerup",endDrag);window.addEventListener("pointercancel",endDrag);window.addEventListener("lostpointercapture",endDrag);window.addEventListener("blur",blurDrag);window.addEventListener("keydown",keyboard)}
  node.addEventListener("webglcontextlost",lost);
- return()=>{disposed=true;cancelAnimationFrame(frame);observer?.disconnect();resizeObserver?.disconnect();window.removeEventListener("resize",setupSize);host?.removeEventListener("pointermove",move);host?.removeEventListener("pointerleave",leave);node.removeEventListener("webglcontextlost",lost);gl.deleteBuffer(buffer);gl.deleteProgram(program);};
+ return()=>{disposed=true;clearTimeout(keyTimer);release(performance.now(),true);if(interactive){window.removeEventListener("pointerdown",startDrag);window.removeEventListener("pointermove",dragMove);window.removeEventListener("pointerup",endDrag);window.removeEventListener("pointercancel",endDrag);window.removeEventListener("lostpointercapture",endDrag);window.removeEventListener("blur",blurDrag);window.removeEventListener("keydown",keyboard)}cancelAnimationFrame(frame);observer?.disconnect();resizeObserver?.disconnect();window.removeEventListener("resize",setupSize);host?.removeEventListener("pointermove",move);host?.removeEventListener("pointerleave",leave);node.removeEventListener("webglcontextlost",lost);gl.deleteBuffer(buffer);gl.deleteProgram(program);};
  }catch(err){node.style.opacity="0";cancelAnimationFrame(frame);return()=>{disposed=true;observer?.disconnect();resizeObserver?.disconnect()};}
 },[]);
 return d.jsx("div",{className:"spaceVisual"+(variant!=="gate"?" spaceBackdrop":"")+(variant==="stars"?" starsOnly":""),"aria-hidden":true,children:d.jsx("canvas",{ref:ref,className:"spaceCanvas"})})
@@ -1225,7 +1272,7 @@ el("button",{type:"button",onClick:()=>we(12)},"TARA"),el("button",{type:"button
 sheet?el("a",{href:sheet.url,target:"_blank",rel:"noreferrer"},"Revision sheet"):null,
 el("a",{href:"https://app.notion.com/p/43e0e8e3108981508728c3c52b70b8dc",target:"_blank",rel:"noopener noreferrer"},"Second Brain"),
 pins.length?el("details",{className:"compactLinks"},el("summary",{},"Links"),el("div",{className:"compactLinkMenu"},...pins.map(t=>el(na,{key:t.id,href:t.url},t.name)))):null)),
-el("div",{className:"compactSpace","aria-hidden":true}),
+el("div",{className:"compactSpace",tabIndex:0,role:"group","aria-label":"Interactive black hole. Drag to swivel, or use the arrow keys. Escape resets the view."}),
 el("div",{className:"compactBottom"},
 el("section",{className:"compactPanel compactTodo","aria-label":"To do quick view"},el("div",{className:"compactPanelTitle"},el("h2",{},"To do"),el("button",{type:"button",className:"compactText",onClick:()=>we(11)},items.length+" open ›")),preview("General"),preview("Assignments")),
 el("section",{className:"compactPanel compactStudy","aria-label":"Study quick view"},el("div",{className:"compactPanelTitle"},el("h2",{},"Study"),el("button",{type:"button",className:"compactText",onClick:()=>we(16)},"Revision ›")),el("button",{type:"button",className:"compactNext",onClick:()=>Ki(vr)},el("span",{},"Next · "+vt[vr.i]),el("strong",{title:vr.name},vr.name)),next?el("button",{type:"button",className:"compactNext compactCalendar",onClick:()=>we(4)},el("span",{},Hi(next.date,{day:"numeric",month:"short"})),el("strong",{title:next.name},next.name)):null,el("div",{className:"compactStats"},...stats.map(([id,num,label])=>el("button",{type:"button",key:id,onClick:()=>we(id)},el("b",{},num),el("span",{},label)))))));
