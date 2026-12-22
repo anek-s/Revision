@@ -535,7 +535,55 @@ html:has(.app.spaceHome),body:has(.app.spaceHome){height:100%;overflow:hidden;ov
 .app.spaceHome .compactSpace{position:relative;z-index:0}
 .app.spaceHome .compactBottom{position:relative;z-index:1}
 @media(max-width:600px){.hubSuggestion{min-height:39px;padding-left:9px}.hubSuggestions{max-height:min(350px,52dvh)}}
-</style></head><body><div id="root"></div><script>
+
+/* Event Horizon glass system. Design reference: rdev/liquid-glass-react (MIT).
+ * Cross-browser frosted layers, edge lighting, saturating backdrop blur and spring-like feedback;
+ * no SVG backdrop displacement, which is unreliable in WebKit. */
+.app .mobile-nav{
+ --glass-tint:rgba(8,19,35,.78);--glass-edge:#86bfff60;
+ background:radial-gradient(ellipse at var(--glass-x,35%) var(--glass-y,0%),#7db7ff28,transparent 56%),linear-gradient(150deg,#b5d4ff19,#1d39651a 45%,#01050c42),var(--glass-tint)!important;
+ border:1px solid var(--glass-edge)!important;
+ box-shadow:0 18px 55px #000b,inset 0 1px 0 #d8eaff77,inset 0 -1px 0 #5a9bf333,0 0 24px #437cff20!important;
+ backdrop-filter:blur(27px) saturate(150%);-webkit-backdrop-filter:blur(27px) saturate(150%);
+}
+.app .mobile-nav .active{background:linear-gradient(145deg,#70b1ff46,#245aca29)!important;box-shadow:inset 0 1px 0 #a1caff55,inset 0 -1px 0 #0a4fe13f,0 4px 12px #0004}
+.app .mobile-nav button{transition:background .25s,color .25s,transform .38s cubic-bezier(.19,1.5,.36,1),box-shadow .25s}
+.app .mobile-nav button:active{transform:scale(.93)}
+.app .mobile-nav button:hover:not(.active){background:#9ac7ff16}
+.app.light .mobile-nav{--glass-tint:rgba(233,245,255,.88);--glass-edge:#a2c1eac9;box-shadow:0 14px 45px #081c4659,inset 0 1px 0 #fff!important}
+.app.light .mobile-nav .active{background:linear-gradient(145deg,#fff9,#a9cdff7a)!important}
+.app.spaceHome .mobile-nav{width:min(600px,calc(100% - 26px));padding:8px;bottom:max(14px,env(safe-area-inset-bottom));border-radius:22px;gap:3px}
+.app.spaceHome .mobile-nav button{min-height:54px;min-width:0;padding:6px 2px;gap:5px;font-size:11px;border-radius:15px}
+.app.spaceHome .mobile-nav svg{display:block;width:21px;height:21px}
+.app.spaceHome .view-home{padding:12px clamp(16px,3vw,48px) calc(98px + env(safe-area-inset-bottom))}
+.app.spaceHome header{height:60px;min-height:60px}
+.app.spaceHome header h2{font-size:19px}.app.spaceHome header .spaceLogo{width:28px;height:28px}
+.compactTop{grid-template-columns:minmax(0,1fr) minmax(250px,500px) minmax(0,1fr);gap:18px}
+.compactGreeting h1{font-size:clamp(22px,2.5vw,37px)!important}.compactGreeting .kicker{font-size:11px}
+.app.spaceHome .compactTop form.hubGoogleSearch{min-height:52px;height:52px;padding:4px 6px 4px 15px!important;gap:9px;background:radial-gradient(ellipse at var(--glass-x,35%) var(--glass-y,0%),#7db7ff30,transparent 70%),linear-gradient(140deg,#afcfff17,transparent 60%),#0a1729cf!important;border:1px solid #86baff70!important;box-shadow:inset 0 1px 0 #d6e8ff60,inset 0 -1px 0 #1a438d50,0 10px 35px #0006!important;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+.app.spaceHome .compactTop .hubGoogleSearch input{font-size:16px;min-height:35px}
+.app.spaceHome .compactTop .hubSearchG{font-size:20px}.app.spaceHome .compactTop .hubSearchSubmit{width:40px;height:40px;min-width:40px;min-height:40px;background:linear-gradient(135deg,#5799ff,#185ce0);box-shadow:inset 0 1px 0 #b7d8ffaa,0 2px 15px #245ef655}
+.app.spaceHome .compactTop .hubSearchSubmit svg{width:19px;height:19px}
+.app.spaceHome .compactTop form.hubGoogleSearch:focus-within{border-color:#b1d4ff!important;box-shadow:0 0 0 3px #75adff26,inset 0 1px 0 #d6e8ff80,0 12px 40px #0006!important}
+.compactQuick{gap:6px 6px}
+.app.spaceHome .compactQuick button,.app.spaceHome .compactQuick a,.app.spaceHome .compactQuick summary{font-size:12px;min-height:30px;border:1px solid #78a7e735;background:linear-gradient(135deg,#8ebdff19,#07102080);box-shadow:inset 0 1px 0 #8fbfff29;padding:5px 10px;border-radius:20px;color:#e3efff;text-shadow:none;transition:transform .3s cubic-bezier(.19,1.5,.36,1),background .2s}
+.app.spaceHome .compactQuick button:hover,.app.spaceHome .compactQuick a:hover{background:#4d85d936;text-decoration:none;transform:translateY(-2px)}
+.app.spaceHome .compactPanel{width:min(31vw,355px);padding:12px 14px!important;border-radius:19px!important;background:radial-gradient(ellipse at var(--glass-x,18%) var(--glass-y,0%),#9cc8ff24,transparent 57%),linear-gradient(145deg,#74a3e315,transparent 55%,#4778b411),rgba(7,15,28,.78)!important;border:1px solid #87b5ed60!important;box-shadow:inset 0 1px 0 #dcedff60,inset 0 -1px 0 #427dbe2e,0 12px 40px #0008!important;backdrop-filter:blur(20px) saturate(143%);-webkit-backdrop-filter:blur(20px) saturate(143%)}
+.compactPanelTitle h2{font-size:18px!important}.app.spaceHome .compactText{font-size:12px;min-height:28px}
+.compactGroupLabel{font-size:11px;margin:3px 0 2px}.compactTodoRow{min-height:28px;gap:8px}
+.app.spaceHome .compactTodoRow input{width:16px;height:16px;min-width:16px}
+.app.spaceHome .compactTaskName{font-size:13px;min-height:26px}.compactDue{font-size:11px}
+.compactNext span{font-size:11px}.compactNext strong{font-size:14px}
+.app.spaceHome .compactNext{min-height:40px;padding:5px 0!important}.compactStats b{font-size:16px}.compactStats span{font-size:11px}.app.spaceHome .compactStats button{min-height:30px;padding-top:6px!important}
+.app.spaceHome.light .compactPanel{background:radial-gradient(ellipse at var(--glass-x,20%) var(--glass-y,0%),#fff9,transparent 60%),linear-gradient(140deg,#fff9,#bddbff5e),rgba(225,241,255,.87)!important;border-color:#b4d3ffb5!important;box-shadow:inset 0 1px 0 #fffe,0 11px 35px #0004!important}
+.app.spaceHome.light .compactTop form.hubGoogleSearch{background:linear-gradient(135deg,#fff9,#dbebff66),#eaf4ffeb!important;border-color:#b6d4ff!important}
+@media(min-width:1350px){.app.spaceHome .view-home{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.app.spaceHome .compactPanel{width:min(24vw,340px)}}
+@media(max-width:1050px){.compactTop{grid-template-columns:1fr minmax(250px,45%);gap:8px 14px}.compactQuick{grid-column:1/-1;justify-content:center}.app.spaceHome .compactPanel{width:min(34vw,330px)}}
+@media(max-width:740px){.app.spaceHome .mobile-nav{bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 16px);padding:5px;border-radius:18px}.app.spaceHome .mobile-nav button{min-height:50px;font-size:10px;gap:4px}.app.spaceHome .mobile-nav svg{width:19px;height:19px}.app.spaceHome .view-home{padding:7px 12px calc(76px + env(safe-area-inset-bottom))}.app.spaceHome header{height:51px;min-height:51px}.app.spaceHome header h2{font-size:17px}.app.spaceHome .compactPanel{width:min(46vw,315px);padding:10px 11px!important}.compactPanelTitle h2{font-size:16px!important}}
+@media(max-width:600px){.compactTop{grid-template-columns:1fr;gap:5px}.compactGreeting h1{font-size:24px!important}.compactGreeting .kicker{font-size:10px}.app.spaceHome .compactTop form.hubGoogleSearch{min-height:47px;height:47px;padding:4px 5px 4px 12px!important}.app.spaceHome .compactTop .hubSearchSubmit{width:35px;height:35px;min-height:35px;min-width:35px}.app.spaceHome .compactQuick button,.app.spaceHome .compactQuick a,.app.spaceHome .compactQuick summary{min-height:25px;padding:3px 8px;font-size:11px}.app.spaceHome .compactPanel{width:0;flex:1;padding:9px 9px!important;border-radius:15px!important}.compactPanelTitle h2{font-size:15px!important}.app.spaceHome .compactText{font-size:11px;min-height:22px}.compactGroupLabel{font-size:10px}.app.spaceHome .compactTaskName,.compactNext strong{font-size:12px}.compactStats b{font-size:13px}.compactStats span{font-size:10px}.app.spaceHome .compactStats button{gap:4px;min-height:24px}}
+@media(max-height:570px){.app.spaceHome header{height:40px;min-height:40px}.app.spaceHome .view-home{padding-top:4px;padding-bottom:calc(68px + env(safe-area-inset-bottom))}.app.spaceHome .mobile-nav{padding:4px;bottom:5px}.app.spaceHome .mobile-nav button{min-height:45px;gap:2px}.app.spaceHome .mobile-nav svg{width:17px;height:17px}.app.spaceHome .compactTop form.hubGoogleSearch{min-height:40px;height:40px}.app.spaceHome .compactTop .hubSearchSubmit{min-height:30px;height:30px;min-width:30px;width:30px}.app.spaceHome .compactPanel{padding:5px 9px!important}.compactTodoRow{min-height:22px}.app.spaceHome .compactTaskName{min-height:21px}.compactGroupLabel{margin:0;font-size:10px}.compactPanelTitle h2{font-size:15px!important}}
+@media(prefers-reduced-motion:reduce){.app .mobile-nav button,.app.spaceHome .compactQuick button,.app.spaceHome .compactQuick a{transition:none!important}}
+.app.spaceHome.light header button:hover,.app.spaceHome.light header button:focus-visible{color:#12345c}</style></head><body><div id="root"></div><script>
 /* Vendored Anime.js v3.2.2 — https://github.com/juliangarnier/anime/tree/v3.2.2
 The MIT License
 
@@ -1066,10 +1114,24 @@ function HubGoogleSearch({gate=false}){
   return()=>clearTimeout(timer);
  },[query,ready,focused,dismissed]);
  Y.useEffect(()=>{
-  function shortcut(e){if(e.key!=="/"||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target?.closest?.("input,textarea,select,[contenteditable]"))return;e.preventDefault();input.current?.focus()}
+  function shortcut(e){
+   if(e.ctrlKey||e.altKey||e.metaKey||e.defaultPrevented||e.isComposing||e.target?.closest?.("input,textarea,select,[contenteditable], [role=dialog]"))return;
+   if(gate){if(e.key==="/"){e.preventDefault();input.current?.focus()}return}
+   if(document.querySelector("#hub-navigation.open")||!input.current||e.key.length!==1||(e.key===" "&&e.target?.closest?.("button,a,summary")))return;
+   e.preventDefault();
+   const value=queryRef.current+e.key;
+   input.current.focus({preventScroll:true});update(value);
+  }
   document.addEventListener("keydown",shortcut);let frame=0;
   if(!gate&&new URLSearchParams(location.search).get("newtab")==="1"&&window.matchMedia("(hover:hover) and (pointer:fine)").matches)frame=requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));
   return()=>{document.removeEventListener("keydown",shortcut);cancelAnimationFrame(frame)};
+ },[gate]);
+ Y.useEffect(()=>{
+   if(gate||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   let last=null,frame=0;const pick=".compactPanel,.hubGoogleSearch,.mobile-nav,.compactQuick";
+   function move(e){let el=e.target?.closest?.(pick);if(!el)return;last={el,x:e.clientX,y:e.clientY};if(frame)return;frame=requestAnimationFrame(()=>{frame=0;if(!last)return;const {el,x,y}=last,r=el.getBoundingClientRect();el.style.setProperty("--glass-x",((x-r.left)/Math.max(1,r.width)*100)+"%");el.style.setProperty("--glass-y",((y-r.top)/Math.max(1,r.height)*100)+"%")})}
+   document.addEventListener("pointermove",move,{passive:true});
+   return()=>{document.removeEventListener("pointermove",move);cancelAnimationFrame(frame)};
  },[gate]);
  function update(value){queryRef.current=value;setQuery(value);setDismissed(false);setActive(-1)}
  function go(value,forceSearch=false){
