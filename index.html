@@ -988,23 +988,22 @@ vec3 diskLight(vec2 pos,float t,float view,float pixel){
  float mask=smoothstep(inner-.006,inner+.022,r)*(1.-smoothstep(.55,outer,r));
  if(mask<.001)return vec3(0.);
  float heat=pow(1.-smoothstep(inner,outer,r),2.1);
- float theta=a-t*(.24+.52*pow(inner/max(inner,r),1.4));
- float logR=log(max(r,.12));
+ // A single, continuous orbital flow: all texture layers advect in the same direction.
+ float theta=a-t*.43;
  vec2 az=vec2(cos(theta),sin(theta));
- float coarse=fbm(az*5.+vec2(r*18.,r*7.));
- float flow=theta+logR*4.4+coarse*.6;
- vec2 flowUV=vec2(cos(flow),sin(flow));
- float gas=fbm(flowUV*9.+vec2(r*38.,r*17.));
- float filament=fbm(flowUV*vec2(8.,11.)+vec2(r*85.,r*31.));
- float bands=mix(.5+.5*sin(r*185.+gas*11.+sin(flow*3.)*1.8),.5,smoothstep(.002,.024,pixel));
- float fibres=.5+.5*sin(r*390.+filament*12.+sin(flow*5.)*3.);
+ // Angular detail is deliberately stretched along the orbit, not across it.
+ float coarse=fbm(az*1.65+vec2(r*12.,r*24.));
+ float gas=fbm(az*2.3+vec2(r*35.,r*52.));
+ float filament=fbm(az*3.1+vec2(r*91.,r*127.));
+ float spacing=(noise(vec2(r*46.,2.6))-.5)*.017;
+ float warpedR=r+spacing+(coarse-.5)*.019+(gas-.5)*.005;
+ float bands=mix(.5+.5*sin(warpedR*185.+(gas-.5)*3.),.5,smoothstep(.002,.024,pixel));
+ float fibres=.5+.5*sin(warpedR*390.+(filament-.5)*4.);
  float fine=mix(fibres,.5,smoothstep(.001,.012,pixel));
- float stream=pow(bands,3.)*.67+pow(fine,2.)*.25;
- float eddies=.34+1.1*gas+.65*filament;
- float gaps=.25+.75*smoothstep(.18,.72,coarse*.55+gas*.45);
- float spokes=.66+.34*sin(flow*3.+r*9.);
- float flare=pow(max(0.,.5+.5*sin(flow*2.+r*20.+gas*3.)),5.);
- float density=(.13+stream)*eddies*gaps*spokes+.22*flare;
+ float stream=pow(bands,2.5)*.65+pow(fine,2.)*.29;
+ float continuous=.40+.85*gas+.52*filament;
+ float density=(.19+stream)*continuous*(.82+.36*coarse);
+
  vec3 cold=vec3(.018,.071,.35),electric=vec3(.055,.27,1.35),hot=vec3(.67,.85,1.7),white=vec3(1.,1.22,1.65);
  vec3 color=mix(mix(cold,electric,smoothstep(.02,.48,heat)),mix(hot,white,pow(heat,3.)),pow(heat,.78));
  return color*mask*density*(.6+4.3*heat)*view;
@@ -1059,7 +1058,7 @@ void main(){
  vec3 lensed=diskLight(uv2,t,.75,pixel*1.8)*lensMask*.9;
  // Photon paths produce narrow, finely textured secondary images around the shadow.
  float arcAngle=atan(dot(vec3(radial,0.),Y),dot(vec3(radial,0.),X));
- float arcTex=.38+.87*fbm(vec2(cos(arcAngle-t*.33),sin(arcAngle-t*.33))*9.+vec2(r*33.,r*21.));
+ float arcTex=.38+.87*fbm(vec2(cos(arcAngle-t*.43),sin(arcAngle-t*.43))*9.+vec2(r*33.,r*21.));
  float side=dot(radial,normalize(N.xy+vec2(.00001)))*(nz<0.?-1.:1.);
  float farSide=mix(.30+.70*smoothstep(-.5,.68,-side),.55,smoothstep(.3,.98,face));
  float arcRadius=shadow+.026+.038*(1.-face)*pow(abs(side),1.5);
