@@ -623,6 +623,41 @@ html:has(.app.spaceHome),body:has(.app.spaceHome){height:100%;overflow:hidden;ov
 @media(max-width:740px){.app header .hmKey{padding:5px;font-size:11px;min-width:30px}.app .hmBox{padding:13px}.app .hmInside{padding:16px}.app .compactQuick{max-width:100%}.app .hmBox .row{gap:6px}.app .hmDialog{font-size:15px}}
 @media(max-width:440px){.app.spaceHome .compactQuick button,.app.spaceHome .compactQuick a,.app.spaceHome .compactQuick summary{font-size:10px;padding:3px 6px}.app header .avatar{display:none}}
 @media(prefers-reduced-motion:no-preference){.hmDialog[open] .hmInside{animation:hmIn .19s ease-out}@keyframes hmIn{from{opacity:.25;transform:translateY(6px)}}}
+
+/* Formula recall: same full-width study surface as definition cards. */
+.app .formulaStudy{margin:24px 0 16px;padding:20px;min-width:0;scroll-margin-top:90px;outline:none}
+.formulaHeading{align-items:flex-start;flex-wrap:wrap}.formulaHeading h2{margin:0 0 3px}.formulaHeading small{margin:0}
+.formulaFilters{display:grid;grid-template-columns:1fr 2fr 1.25fr 1fr;gap:10px;align-items:end;margin:17px 0 10px}
+.formulaFilter{display:grid;gap:5px;min-width:0}.formulaFilter select{width:100%;border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:12px;white-space:normal}
+.formulaFilter small{margin:0;color:var(--muted);font-weight:600}.formulaModes{margin:12px 0!important}
+.formulaMeta,.formulaCardMeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;flex-wrap:wrap}
+.formulaMeta small,.formulaCardMeta small{margin:0}.formulaFlag{font-size:12px;font-weight:650;padding:4px 9px;border-radius:99px;background:var(--soft);color:var(--purple)}
+.formulaFlag[data-flag="Given in exam"]{background:color-mix(in srgb,#3c9b79 16%,var(--card));color:var(--text)}
+.formulaFlag[data-flag="Derived / useful"]{background:var(--line);color:var(--muted)}
+.app .formulaFace{min-height:clamp(260px,44vh,470px);padding:30px 5%;gap:18px;justify-content:space-between}
+.formulaQuestion{display:grid;gap:12px;align-items:center;max-width:100%}.formulaQuestion strong{font-size:clamp(24px,4vw,40px);font-weight:650;line-height:1.25}.formulaQuestion>span{font-size:clamp(14px,2vw,18px);color:var(--muted)}
+.app .formulaRevealed{justify-content:center;gap:15px;min-height:clamp(260px,44vh,470px)}
+.formulaEquation{font:600 clamp(26px,4.4vw,46px)/1.35 Georgia,serif;letter-spacing:.01em;display:block;max-width:100%;overflow-wrap:anywhere}
+.formulaWords{display:block;font-size:clamp(15px,2vw,21px);font-weight:500;line-height:1.4;color:var(--text)}
+.formulaMeaning{display:grid;gap:4px;max-width:760px;text-align:center;background:var(--soft);border-radius:14px;padding:13px 18px;font-size:15px;font-weight:400}.formulaMeaning strong{font-size:16px;font-weight:700}.formulaMeaning small{font-size:12px;color:var(--muted)}
+.formulaNote{max-width:760px;font-size:13px;font-weight:400;color:var(--muted)}
+.formulaVariables{display:flex;justify-content:center;gap:6px 16px;flex-wrap:wrap;font-size:12px;font-weight:400;color:var(--muted);max-width:760px}
+.formulaVariables>span{display:inline-flex;align-items:center;gap:5px}.formulaVariables b{color:var(--text);font-size:14px}
+.formulaNav{margin:14px 0 8px}.formulaGrades{margin:12px 0!important;flex-wrap:wrap}.formulaKeys{text-align:center;display:block;margin:0 auto 5px}
+.formulaChoice{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--purple);border-radius:16px;padding:26px 5%;min-height:clamp(260px,44vh,470px)}
+.formulaChoice h3{font-size:clamp(22px,3.7vw,36px);line-height:1.25;margin:0}.formulaChoice>p,.formulaChoice>small{margin:0}.formulaChoice>p{color:var(--muted)}
+.formulaChoices{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.app .formulaOption{justify-content:flex-start;align-items:center;text-align:left;min-height:76px;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;white-space:normal;background:var(--card);color:var(--text)}
+.formulaOption strong{font:600 clamp(17px,2.4vw,23px)/1.4 Georgia,serif;overflow-wrap:anywhere;min-width:0}.formulaNumber{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:8px;background:var(--soft);color:var(--purple);font-size:12px}
+.app .formulaOption:disabled{opacity:1;cursor:default}.app .formulaOption.formulaCorrect{border-color:#369d74;background:color-mix(in srgb,#369d74 14%,var(--card))}.app .formulaOption.formulaWrong{border-color:#d76c6c;background:color-mix(in srgb,#d76c6c 14%,var(--card))}
+.formulaFeedback{display:grid;justify-items:center;gap:12px;border-top:1px solid var(--line);padding:18px 0 0;text-align:center}
+.formulaGood{color:#33a475}.formulaBad{color:#d76c6c}
+.formulaEmpty{justify-content:center;align-items:center;text-align:center;gap:8px}
+.formulaSources{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:18px;align-items:center}.formulaSources small{flex:1 1 100%;margin:0}.formulaSources a{padding:4px 0;font-size:12px}
+.formulaJump{margin:0 0 10px;justify-content:flex-end}
+@media(max-width:740px){.app .formulaStudy{padding:13px;scroll-margin-top:76px}.formulaFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.formulaChoices{grid-template-columns:1fr}.app .formulaOption{min-height:58px}.formulaMeaning{padding:10px 12px}.formulaVariables{font-size:11px}.app .formulaFace{padding:22px 4%}}
+@media(max-width:400px){.formulaFilters{grid-template-columns:1fr 1fr}.formulaFilter select{font-size:13px;padding:9px 6px}.formulaSources a{font-size:11px}}
+
 </style></head><body><div id="root"></div><script>
 /* Vendored Anime.js v3.2.2 — https://github.com/juliangarnier/anime/tree/v3.2.2
 The MIT License
@@ -2015,7 +2050,7 @@ function HomeCommands({go,db,save,now,today,items,cards,events,openDrawer}){
  function show(value){if(value==="Spotify")load(true);openDrawer(false);query("");move(0);error("");set(value)}
  function jump(j){show("");go(j)}
  const shortcuts={h:0,t:11,c:4,r:16,f:1,l:12}
- const list=Fi.map((name,j)=>[name,()=>jump(j),Object.keys(shortcuts).find(k=>shortcuts[k]===j)]).filter((_,j)=>j!==14).concat([["Daily briefing",()=>show("Briefing"),"b"],["Spotify",()=>show("Spotify"),"s"],["Formula recall",()=>{jump(1);requestAnimationFrame(()=>{let b=document.getElementById("homeFormula");if(b?.textContent==="Practise")b.click()})}],["Exam countdown",()=>jump(4)],["Keyboard shortcuts",()=>show("Shortcuts")]]).filter(([name])=>name.toLowerCase().includes(q.toLowerCase().trim()))
+ const list=Fi.map((name,j)=>[name,()=>jump(j),Object.keys(shortcuts).find(k=>shortcuts[k]===j)]).filter((_,j)=>j!==14).concat([["Daily briefing",()=>show("Briefing"),"b"],["Spotify",()=>show("Spotify"),"s"],["Formula recall",()=>{jump(1);setTimeout(()=>{let b=document.getElementById("homeFormula");b?.scrollIntoView({behavior:"smooth",block:"start"});b?.focus({preventScroll:true})},120)}],["Exam countdown",()=>jump(4)],["Keyboard shortcuts",()=>show("Shortcuts")]]).filter(([name])=>name.toLowerCase().includes(q.toLowerCase().trim()))
  Y.useEffect(()=>{
   function handle(e){
    if(e.repeat||e.isComposing)return
@@ -2096,13 +2131,581 @@ Physics|Energy stored in a capacitor|½CV² = ½QV = Q²/(2C)
 Physics|Capacitor discharge|Q = Q₀ exp(−t/RC)
 Physics|Magnetic force on a moving charge, magnitude|F = |q|vB sin θ
 Physics|Decay constant from half-life|λ = ln(2)/t½`.split("\n").map((r,i)=>{let [topic,q,...ans]=r.split("|");return {topic,q,ans:ans.join("|"),id:"t92_"+i}})
-function FormulaRecall({db,save,today}){
- const [open,set]=Y.useState(false),[subject,choose]=Y.useState("All"),[answer,reveal]=Y.useState(false),[idx,next]=Y.useState(0)
- let all=formulas.filter(r=>subject==="All"||r.topic===subject),due=all.filter(r=>!db[r.id]?.due||db[r.id].due<=today),r=due[idx%due.length]
- function mark(g){let interval=homeInterval(db[r.id],g);save(r.id,{interval,due:nc(Date.now()+interval*86400000)});reveal(false);if(!g)next(idx+1)}
- return H("section",{className:"hmBox"},H("div",{className:"row"},H("h2",null,"Formula recall"),H("div",{className:"grow"}),H("button",{id:"homeFormula",className:"soft",onClick:()=>set(!open)},open?"Close":"Practise")),
- open&&H("div",{className:"hmStack"},H("select",{"aria-label":"Formula subject",value:subject,onChange:e=>{choose(e.target.value);next(0);reveal(false)}},...["All","Maths","Further Maths","Physics"].map(s=>H("option",{key:s},s))),H("small",null,due.length+" due · "+all.length+" cards"),r?H(Y.Fragment,null,H("small",null,r.topic),H("h3",null,r.q),answer?H(Y.Fragment,null,H("p",{className:"hmFormula"},r.ans),H("div",{className:"row"},...[0,1,3,7].map((g,j)=>H("button",{key:g,onClick:()=>mark(g)},["Again","Hard","Good","Easy"][j]+(g?" · "+homeInterval(db[r.id],g)+"d":""))))):H("button",{className:"primary",onClick:()=>reveal(true)},"Show formula")):H("p",null,"You’re up to date.")))
+
+const formulaTopics=["","Physical quantities and units","Kinematics","Dynamics","Forces, density and pressure","Work, energy and power","Deformation of solids","Waves","Superposition","Electricity","D.C. circuits","Particle physics","Motion in a circle","Gravitational fields","Temperature","Ideal gases","Thermodynamics","Oscillations","Electric fields","Capacitance","Magnetic fields","Alternating currents","Quantum physics","Nuclear physics","Medical physics","Astronomy and cosmology","Practical skills"];
+const formulaVars=Object.fromEntries((
+"pct|% uncertainty|percentage uncertainty|%|Uncertainty expressed as a percentage of the measured value.\n"+
+"unc|Δx|absolute uncertainty|same as x|Estimated absolute range on either side of a measured value.\n"+
+"reading|x|measured value|varies|The value obtained from a measurement.\n"+
+"hi|xₘₐₓ|largest reading|varies|Largest of the repeated measurements.\n"+
+"lo|xₘᵢₙ|smallest reading|varies|Smallest of the repeated measurements.\n"+
+"frac|δ|fractional uncertainty|none|Absolute uncertainty divided by the measured value.\n"+
+"frac1|δ₁|first fractional uncertainty|none|Fractional uncertainty in the first input.\n"+
+"frac2|δ₂|second fractional uncertainty|none|Fractional uncertainty in the second input.\n"+
+"unc1|Δa|first absolute uncertainty|varies|Absolute uncertainty in the first input.\n"+
+"unc2|Δb|second absolute uncertainty|varies|Absolute uncertainty in the second input.\n"+
+"powerN|n|power|none|Exponent to which a quantity is raised.\n"+
+"dist|d|distance|m|Total length of the path travelled.\n"+
+"s|s|displacement|m|Distance moved in a specified direction from a reference point.\n"+
+"vel|v|velocity|m s⁻¹|Rate of change of displacement.\n"+
+"speed|v|speed|m s⁻¹|Rate of change of distance.\n"+
+"u|u|initial velocity|m s⁻¹|Velocity at the start of the interval.\n"+
+"v|v|final velocity|m s⁻¹|Velocity at the end of the interval.\n"+
+"t|t|time|s|Duration of the interval.\n"+
+"acc|a|acceleration|m s⁻²|Rate of change of velocity.\n"+
+"g|g|gravitational field strength|N kg⁻¹|Gravitational force per unit mass; also the free-fall acceleration.\n"+
+"m|m|mass|kg|Measure of an object's inertia.\n"+
+"m1|m₁|first mass|kg|Mass of the first body.\n"+
+"m2|m₂|second mass|kg|Mass of the second body.\n"+
+"M|M|central mass|kg|Mass producing the gravitational field.\n"+
+"F|F|force|N|Rate of change of momentum; use the relevant force in the equation.\n"+
+"Fr|F|resultant force|N|Vector sum of the forces acting on a body.\n"+
+"weight|W|weight|N|Gravitational force acting on a mass.\n"+
+"mom|p|momentum|kg m s⁻¹|Product of mass and velocity; a vector.\n"+
+"dmom|Δp|change in momentum|kg m s⁻¹|Final momentum minus initial momentum.\n"+
+"imp|J|impulse|N s|Change in momentum caused by a force acting over time.\n"+
+"torque|τ|moment or torque|N m|Force multiplied by the perpendicular distance from the pivot or between the lines of action of a couple.\n"+
+"arm|d|perpendicular distance|m|Shortest distance to the relevant line of action.\n"+
+"rho|ρ|density|kg m⁻³|Mass per unit volume.\n"+
+"vol|V|volume|m³|Space occupied by a substance.\n"+
+"area|A|area|m²|Relevant surface or cross-sectional area.\n"+
+"press|p|pressure|Pa|Normal force exerted per unit area.\n"+
+"dpress|Δp|pressure difference|Pa|Change in pressure between two positions.\n"+
+"dh|Δh|height or depth difference|m|Vertical separation of two levels.\n"+
+"buoy|F|upthrust|N|Upward force exerted by a surrounding fluid.\n"+
+"work|W|work done|J|Energy transferred by a force through displacement in its direction.\n"+
+"energy|E|energy|J|Capacity to do work; the relevant energy transfer or store.\n"+
+"power|P|power|W|Work done or energy transferred per unit time.\n"+
+"eff|η|efficiency|none|Useful output divided by total input.\n"+
+"useE|Eᵤ|useful energy output|J|Energy transferred in the desired way.\n"+
+"inE|Eᵢₙ|total energy input|J|Total energy supplied.\n"+
+"useP|Pᵤ|useful power output|W|Rate of useful energy transfer.\n"+
+"inP|Pᵢₙ|total power input|W|Total rate of energy input.\n"+
+"ep|Eₚ|gravitational potential energy|J|Energy associated with position in a gravitational field.\n"+
+"dep|ΔEₚ|change in gravitational potential energy|J|Change in energy due to position in a gravitational field.\n"+
+"ek|Eₖ|kinetic energy|J|Energy a body has because of its motion.\n"+
+"elastic|Eₑ|elastic potential energy|J|Energy stored by elastic deformation.\n"+
+"spring|k|spring constant|N m⁻¹|Force required per unit extension within the proportional region.\n"+
+"extension|x|extension|m|Increase in length compared with the original length.\n"+
+"length|L|original length|m|Length before extension; or the effective length when specified.\n"+
+"stress|σ|tensile stress|Pa|Tensile force per unit cross-sectional area.\n"+
+"strain|ε|tensile strain|none|Extension divided by original length.\n"+
+"young|E|Young modulus|Pa|Ratio of tensile stress to tensile strain in the linear elastic region.\n"+
+"radius|r|radius|m|Distance from the centre to a point on the circumference; or radial separation where applicable.\n"+
+"diam|d|diameter|m|Distance across a circle through its centre.\n"+
+"theta|θ|angle|rad or °|Angle between the specified directions; use units consistent with the equation.\n"+
+"period|T|period|s|Time for one complete oscillation or revolution.\n"+
+"freq|f|frequency|Hz|Number of complete cycles per unit time.\n"+
+"wave|λ|wavelength|m|Shortest distance between points oscillating in phase.\n"+
+"waveV|v|wave speed|m s⁻¹|Distance travelled by a wavefront per unit time.\n"+
+"phase|φ|phase difference|rad|Difference in the stages of two oscillations.\n"+
+"amp|A|amplitude|varies|Maximum displacement from equilibrium.\n"+
+"amp1|A₁|initial amplitude|varies|Amplitude before a change.\n"+
+"amp2|A₂|final amplitude|varies|Amplitude after a change.\n"+
+"inten|I|intensity|W m⁻²|Power transmitted per unit area perpendicular to propagation.\n"+
+"inten0|I₀|incident or initial intensity|W m⁻²|Intensity before reflection, polarisation or attenuation.\n"+
+"inten1|I₁|first intensity|W m⁻²|Intensity in the first condition.\n"+
+"inten2|I₂|second intensity|W m⁻²|Intensity in the second condition.\n"+
+"fo|fₒ|observed frequency|Hz|Frequency measured by the stationary observer.\n"+
+"fs|fₛ|source frequency|Hz|Frequency emitted by the source.\n"+
+"vs|vₛ|source speed|m s⁻¹|Speed of the moving source relative to the medium.\n"+
+"fringe|x|fringe spacing|m|Separation between adjacent bright or dark interference fringes.\n"+
+"slit|a|slit separation|m|Distance between the centres of two slits.\n"+
+"screen|D|screen distance|m|Distance from the slits to the observation screen.\n"+
+"order|n|order|none|Integer multiple of wavelength for a constructive maximum.\n"+
+"spacing|d|grating or node spacing|m|Distance between adjacent lines or equivalent points.\n"+
+"lines|N|lines per metre|m⁻¹|Number of grating rulings in one metre.\n"+
+"charge|Q|charge|C|Amount of electrical charge transferred or stored.\n"+
+"q|q|charge of one particle|C|Electric charge carried by one particle.\n"+
+"current|I|current|A|Rate of flow of electric charge.\n"+
+"ncarrier|n|carrier number density|m⁻³|Number of mobile charge carriers per unit volume.\n"+
+"drift|v|mean drift speed|m s⁻¹|Average directed speed of charge carriers.\n"+
+"pd|V|potential difference|V|Energy transferred from electrical energy per unit charge passing through a component.\n"+
+"emf|ε|electromotive force|V|Energy supplied by a source per unit charge driving charge around a complete circuit.\n"+
+"res|R|resistance|Ω|Potential difference across a component divided by current through it.\n"+
+"rint|r|internal resistance|Ω|Resistance within a source responsible for energy dissipation.\n"+
+"res1|R₁|first resistance|Ω|Resistance of the first resistor.\n"+
+"res2|R₂|second resistance|Ω|Resistance of the second resistor.\n"+
+"resist|ρ|resistivity|Ω m|Resistance multiplied by cross-sectional area and divided by length; a material property.\n"+
+"vin|Vᵢₙ|input potential difference|V|Potential difference across the entire divider.\n"+
+"vout|Vₒᵤₜ|output potential difference|V|Potential difference across the selected output resistor.\n"+
+"V1|V₁|first potential difference|V|Potential difference measured in the first condition.\n"+
+"V2|V₂|second potential difference|V|Potential difference measured in the second condition.\n"+
+"L1|L₁|first length|m|Length measured in the first condition.\n"+
+"L2|L₂|second length|m|Length measured in the second condition.\n"+
+"count|N|number of particles|none|Total number of particles or entities.\n"+
+"nuc|A|nucleon number|none|Total number of protons and neutrons in a nucleus.\n"+
+"prot|Z|proton number|none|Number of protons in a nucleus.\n"+
+"neut|N|neutron number|none|Number of neutrons in a nucleus.\n"+
+"omega|ω|angular speed or frequency|rad s⁻¹|Rate of change of angle or phase.\n"+
+"gravpot|φ|gravitational potential|J kg⁻¹|Work done per unit mass to bring a small test mass from infinity to the point.\n"+
+"dgravpot|Δφ|gravitational potential difference|J kg⁻¹|Change in gravitational potential between two points.\n"+
+"temp|T|absolute temperature|K|Thermodynamic temperature measured from absolute zero.\n"+
+"deg|θ|Celsius temperature|°C|Temperature on the Celsius scale.\n"+
+"dtemp|ΔT|temperature change|K|Final temperature minus initial temperature.\n"+
+"heat|Q|thermal energy transferred|J|Energy transferred because of a temperature difference or during a phase change.\n"+
+"shc|c|specific heat capacity|J kg⁻¹ K⁻¹|Energy needed per unit mass for unit temperature rise without a change of state.\n"+
+"slh|L|specific latent heat|J kg⁻¹|Energy needed per unit mass for a change of state without a change in temperature.\n"+
+"moles|n|amount of substance|mol|Number of entities divided by the Avogadro constant.\n"+
+"molecule|m|mass of one molecule|kg|Mass of an individual molecule.\n"+
+"rms|cᵣₘₛ|root-mean-square speed|m s⁻¹|Square root of the mean of the squared molecular speeds.\n"+
+"meanSq|⟨c²⟩|mean square speed|m² s⁻²|Average of squared molecular speeds.\n"+
+"meanEk|⟨Eₖ⟩|mean molecular kinetic energy|J|Average translational kinetic energy of one molecule.\n"+
+"dvol|ΔV|volume change|m³|Change in gas volume; use the specified direction and sign convention.\n"+
+"dU|ΔU|change in internal energy|J|Change in total microscopic kinetic and potential energy of the particles.\n"+
+"qheat|q|heating of the system|J|Energy supplied to the system by heating.\n"+
+"won|W|work done on the system|J|Energy transferred to the system by mechanical work.\n"+
+"disp|x|displacement from equilibrium|m|Signed distance from equilibrium.\n"+
+"ampX|x₀|amplitude|m|Maximum magnitude of displacement from equilibrium.\n"+
+"vmax|v₀|maximum speed|m s⁻¹|Greatest speed, reached at equilibrium in SHM.\n"+
+"amax|a₀|maximum acceleration magnitude|m s⁻²|Greatest acceleration magnitude, at the turning points in SHM.\n"+
+"shmE|E|total SHM energy|J|Sum of kinetic and potential energies for an undamped oscillator.\n"+
+"efield|E|electric field strength|N C⁻¹|Force per unit positive test charge.\n"+
+"epot|V|electric potential|V|Work done per unit positive charge to bring a small test charge from infinity.\n"+
+"dV|ΔV|potential difference|V|Change in electric potential between the specified points.\n"+
+"Q1|Q₁|first point charge|C|Charge of the first body.\n"+
+"Q2|Q₂|second point charge|C|Charge of the second body.\n"+
+"elecE|Eₚ|electric potential energy|J|Energy associated with the positions of charges in an electric field.\n"+
+"cap|C|capacitance|F|Charge stored per unit potential difference.\n"+
+"cap1|C₁|first capacitance|F|Capacitance of the first capacitor.\n"+
+"cap2|C₂|second capacitance|F|Capacitance of the second capacitor.\n"+
+"capE|W|capacitor energy|J|Electrical potential energy stored by a charged capacitor.\n"+
+"tau|τ|time constant|s|Time for a discharging quantity to fall to 1/e of its initial value.\n"+
+"decX|x|remaining quantity|varies|Charge, voltage or current magnitude remaining at time t in a discharge.\n"+
+"decX0|x₀|initial quantity|varies|Charge, voltage or current magnitude at the start of a discharge.\n"+
+"B|B|magnetic flux density|T|Force per unit current per unit length of a conductor perpendicular to the field.\n"+
+"wire|L|conductor length|m|Length of conductor inside the magnetic field.\n"+
+"hall|Vₕ|Hall voltage|V|Potential difference transverse to a current caused by a magnetic field.\n"+
+"thick|t|sample thickness|m|Dimension of the sample in the direction of the magnetic field.\n"+
+"flux|Φ|magnetic flux|Wb|Product of magnetic flux density and area perpendicular to the field.\n"+
+"link|NΦ|magnetic flux linkage|Wb turns|Magnetic flux multiplied by the number of turns linked by it.\n"+
+"turns|N|number of turns|none|Number of coil turns linked by magnetic flux.\n"+
+"dlink|Δ(NΦ)|change in flux linkage|Wb turns|Final minus initial flux linkage.\n"+
+"induced|ε|induced e.m.f.|V|Negative rate of change of magnetic flux linkage.\n"+
+"acX|x|instantaneous alternating quantity|A or V|Current or voltage at a particular instant.\n"+
+"acX0|x₀|peak alternating quantity|A or V|Maximum magnitude of the alternating current or voltage.\n"+
+"irms|Iᵣₘₛ|r.m.s. current|A|Direct current that would produce the same mean heating power in a resistor.\n"+
+"ipeak|I₀|peak current|A|Maximum magnitude of alternating current.\n"+
+"vrms|Vᵣₘₛ|r.m.s. voltage|V|Direct voltage that would produce the same mean heating power in a resistor.\n"+
+"vpeak|V₀|peak voltage|V|Maximum magnitude of alternating voltage.\n"+
+"pmean|Pₘₑₐₙ|mean power|W|Power averaged over a full cycle.\n"+
+"pmax|P₀|peak power|W|Maximum instantaneous power.\n"+
+"photon|E|photon energy|J|Energy carried by a single photon.\n"+
+"phmom|p|photon momentum|kg m s⁻¹|Momentum carried by a photon.\n"+
+"workF|Φ|work function|J|Minimum energy required to remove an electron from the surface of a material.\n"+
+"thfreq|f₀|threshold frequency|Hz|Minimum incident frequency that can cause photoelectric emission.\n"+
+"thwave|λₘₐₓ|threshold wavelength|m|Largest wavelength able to cause photoelectric emission.\n"+
+"maxEk|Eₖₘₐₓ|maximum photoelectron kinetic energy|J|Greatest kinetic energy of emitted photoelectrons.\n"+
+"upper|E₁|upper energy level|J|Energy of the higher electron state involved in the transition.\n"+
+"lower|E₂|lower energy level|J|Energy of the lower electron state involved in the transition.\n"+
+"massDef|Δm|mass defect|kg|Difference between total separate nucleon masses and mass of the bound nucleus.\n"+
+"massSum|mₛ|sum of separate nucleon masses|kg|Total mass of the constituent nucleons when separated.\n"+
+"massNuc|mₙ|nuclear mass|kg|Mass of the bound nucleus.\n"+
+"bind|Eᵦ|binding energy|J|Energy required to separate a nucleus completely into its individual nucleons.\n"+
+"bindPer|Eᵦ/A|binding energy per nucleon|J|Binding energy divided by nucleon number.\n"+
+"activity|A|activity|Bq|Number of nuclear decays per unit time.\n"+
+"decay|λ|decay constant|s⁻¹|Probability of decay of a particular nucleus per unit time.\n"+
+"half|t½|half-life|s|Time for activity or number of undecayed nuclei to fall to half its original value.\n"+
+"radioX|x|remaining radioactive quantity|varies|Number of undecayed nuclei or activity at time t.\n"+
+"radioX0|x₀|initial radioactive quantity|varies|Number of nuclei or activity at time zero.\n"+
+"imped|Z|acoustic impedance|kg m⁻² s⁻¹|Product of density and speed of sound in a medium.\n"+
+"Z1|Z₁|first acoustic impedance|kg m⁻² s⁻¹|Acoustic impedance of the first medium.\n"+
+"Z2|Z₂|second acoustic impedance|kg m⁻² s⁻¹|Acoustic impedance of the second medium.\n"+
+"reflect|R|intensity reflection coefficient|none|Fraction of incident intensity reflected at a boundary.\n"+
+"refI|Iᵣ|reflected intensity|W m⁻²|Intensity of the reflected wave.\n"+
+"mu|μ|attenuation coefficient|m⁻¹|Fractional rate of decrease of intensity per unit distance through a material.\n"+
+"depth|x|depth or material thickness|m|Distance into the medium.\n"+
+"lum|L|luminosity|W|Total radiant power emitted by a source.\n"+
+"radiant|F|radiant flux intensity|W m⁻²|Radiant power received per unit area normal to the direction of travel.\n"+
+"peakW|λₘₐₓ|peak wavelength|m|Wavelength at which a black body emits most strongly per unit wavelength interval.\n"+
+"shift|Δλ|wavelength change|m|Observed wavelength minus emitted wavelength.\n"+
+"redshift|z|redshift|none|Fractional change in wavelength relative to the emitted wavelength.\n"+
+"hubble|H₀|Hubble constant|s⁻¹|Recession speed per unit distance in Hubble's law.\n"+
+"recV|v|recession speed|m s⁻¹|Speed of recession of a distant galaxy along the line of sight.\n"+
+"age|t|estimated age of universe|s|Approximate time scale given by the inverse of the Hubble constant.\n"+
+"grad|g|gradient|varies|Change in vertical coordinate divided by change in horizontal coordinate.\n"+
+"dy|Δy|vertical change|varies|Difference between the vertical coordinates of two points.\n"+
+"dx|Δx|horizontal change|varies|Difference between the horizontal coordinates of two points.\n"+
+"intercept|c|vertical intercept|varies|Value of the vertical coordinate when the horizontal coordinate is zero.\n"+
+"y|y|vertical coordinate|varies|Dependent variable on the graph.\n"+
+"x|x|horizontal coordinate|varies|Independent variable on the graph.\n"+
+"divs|n|number of divisions|none|Number of scale divisions spanned by the measurement.\n"+
+"timebase|b|time-base setting|s div⁻¹|Time represented by one horizontal division.\n"+
+"gain|g|vertical scale|V div⁻¹|Voltage represented by one vertical division.\n"+
+"pi|π|pi|none|Mathematical constant, approximately 3.14159.\n"+
+"G|G|gravitational constant|N m² kg⁻²|Universal gravitational constant, supplied in the data sheet.\n"+
+"h|h|Planck constant|J s|Constant relating photon energy and frequency, supplied in the data sheet.\n"+
+"cLight|c|speed of light in vacuum|m s⁻¹|Speed of electromagnetic radiation in vacuum, supplied in the data sheet.\n"+
+"eCharge|e|elementary charge|C|Magnitude of the charge of a proton or electron, supplied in the data sheet.\n"+
+"NA|Nₐ|Avogadro constant|mol⁻¹|Number of entities per mole, supplied in the data sheet.\n"+
+"Rgas|R|molar gas constant|J mol⁻¹ K⁻¹|Constant in the molar ideal gas equation, supplied in the data sheet.\n"+
+"kB|k|Boltzmann constant|J K⁻¹|Constant connecting absolute temperature and molecular energy, supplied in the data sheet.\n"+
+"eps0|ε₀|permittivity of free space|F m⁻¹|Electrical constant characterising vacuum, supplied in the data sheet.\n"+
+"stefan|σ|Stefan–Boltzmann constant|W m⁻² K⁻⁴|Constant linking radiated power per unit area to the fourth power of temperature, supplied in the data sheet.\n"+
+"wien|b|Wien displacement constant|m K|Constant connecting peak thermal wavelength and absolute temperature (about 2.90 × 10⁻³ m K).\n"+
+"unitMass|u|unified atomic mass unit|kg|One twelfth of the mass of an atom of carbon-12.\n"+
+"massU|mᵤ|mass in atomic mass units|u|Mass measured in unified atomic mass units."
+ ).split("\n").map(r=>{let [key,sym,name,unit,def]=r.split("|");return [key,{sym,name,unit,def}]}));
+
+Object.assign(formulaVars,{ev:{sym:"Eₑᵥ",name:"energy in electronvolts",unit:"eV",def:"Energy expressed in electronvolts; one electronvolt is the energy gained by an elementary charge across one volt."},df:{sym:"Δf",name:"frequency decrease",unit:"Hz",def:"Emitted frequency minus observed frequency for a receding source."},beat:{sym:"fᵦ",name:"beat frequency",unit:"Hz",def:"Frequency of periodic variations in amplitude."},f1:{sym:"f₁",name:"first frequency",unit:"Hz",def:"Frequency of the first wave."},f2:{sym:"f₂",name:"second frequency",unit:"Hz",def:"Frequency of the second wave."}});
+
+const physicsCards=[];
+const formulaFamilies=[];
+const legacyFormulaIds={"Young modulus":24,"Elastic energy from spring constant":25,"Double-slit interference":26,"Diffraction grating":27,"Terminal potential difference":28,"Centripetal acceleration (linear speed)":29,"Gravitational potential":30,"Ideal gas law (moles)":31,"Capacitor energy (capacitance and voltage)":32,"Capacitor discharge":33,"Magnetic force on a charge":34,"Half-life":35};
+const formulaFns={sqrt:["√","square root"],sin:["sin","sine"],cos:["cos","cosine"],tan:["tan","tangent"],asin:["sin⁻¹","inverse sine"],acos:["cos⁻¹","inverse cosine"],atan:["tan⁻¹","inverse tangent"],ln:["ln","natural logarithm"],exp:["exp","exponential"],abs:["abs","absolute value"]};
+function formulaText(expression,words=false){
+ return expression.replace(/[A-Za-z][A-Za-z0-9]*/g,key=>formulaVars[key]?(words?formulaVars[key].name:formulaVars[key].sym):formulaFns[key]?(words?formulaFns[key][1]:formulaFns[key][0]):key)
+ .replace(/\^2\b/g,words?" squared":"²").replace(/\^3\b/g,words?" cubed":"³").replace(/\^4\b/g,words?" to the fourth power":"⁴")
+ .replace(/\^\(1\/4\)/g,words?" to the power one quarter":"^(¼)").replace(/\*/g,words?" times ":" × ").replace(/\//g,words?" divided by ":" / ")
+ .replace(/\+/g," + ").replace(/-/g," − ").replace(/\s+/g," ").trim();
 }
+function hashFormula(s){let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0}
+function formulaShuffle(xs,key){return xs.map((x,i)=>[x,hashFormula(key+"|"+i+"|"+x)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+function exprOptions(rhs,key){
+ let options=[rhs],tries=[];
+ for(let i=0;i<rhs.length;i++){const ch=rhs[i],alt={"*":"/","/":"*","+":"-","-":"+","2":"3","3":"2","4":"2"}[ch];if(alt)tries.push(rhs.slice(0,i)+alt+rhs.slice(i+1));}
+ for(const [from,to] of [["sqrt(","abs("],["sin(","cos("],["cos(","sin("],["ln(","exp("],["exp(","ln("],["asin(","acos("],["acos(","asin("]]){
+ if(rhs.includes(from))tries.push(rhs.replace(from,to))}
+ // Keep obviously distinct expressions, with factor errors as safe fallback.
+ tries=tries.filter(x=>x!==rhs&&!x.includes("++")&&!x.includes("**")&&!x.includes("//")&&!x.includes("+-")&&!x.includes("-+"));
+ // Altering a sign or number in a denominator can make an invalid constant; use only operator/function mutations and reliable scale errors.
+ const safe=tries.filter(x=>!/[0-9]/.test(x.replace(rhs,""))||x.length===rhs.length);
+ for(const x of [ ...safe, "2*("+rhs+")", "("+rhs+")/2", "3*("+rhs+")", "-("+rhs+")"]){
+ if(!options.includes(x))options.push(x);if(options.length===4)break;
+ }
+ return formulaShuffle(options,key);
+}
+function formulaGroup(topic,title,flag,note,keys,exprs){
+ const groupId=formulaFamilies.length;formulaFamilies.push({topic,title,flag});
+ keys.forEach((key,j)=>{
+ const v=formulaVars[key],rhs=exprs[j];if(!v||!rhs)throw Error("Invalid formula: "+title+" "+key);
+ const legacy=legacyFormulaIds[title],id=legacy!==undefined&&j===0?"t92_"+legacy:"t92_"+(1000+groupId*20+j);
+ let symbols=keys.filter((x,k)=>k!==j).map(x=>formulaVars[x].sym).join(", ");
+ const ans=v.sym+" = "+formulaText(rhs),words=v.name+" = "+formulaText(rhs,true);
+ physicsCards.push({id,topic:"Physics",section:topic,family:title,q:"Find "+v.name+" ("+v.sym+")",prompt:"Using "+symbols+".",ans,words,definition:v.def,unit:v.unit,quantity:v.name,flag:flag==="G"?"Given in exam":flag==="D"?"Derived / useful":"Learn",note,variables:keys.map(k=>formulaVars[k]),raw:rhs,rawOptions:exprOptions(rhs,id),keys,answerKey:key,options:exprOptions(rhs,id).map(x=>v.sym+" = "+formulaText(x))});
+ });
+}
+function factor(k,p){return p===1?k:k+"^"+p}
+function productExpression(coef,keys,powers,invert=false){
+ let top=[],bottom=[];coef=coef==="0.5"?"1/2":coef;const negative=coef.startsWith("-");if(negative)coef=coef.slice(1);
+ function splitAt(s,token){let depth=0;for(let i=0;i<s.length;i++){if(s[i]==="(")depth++;else if(s[i]===")")depth--;else if(s[i]===token&&!depth)return [s.slice(0,i),s.slice(i+1)];}return [s,""];}
+ function addPart(list,s){if(!s||s==="1")return;if(s.startsWith("(")&&s.endsWith(")"))s=s.slice(1,-1);list.push(s);}
+ const [n,d]=splitAt(coef,"/");addPart(invert?bottom:top,n);addPart(invert?top:bottom,d);
+ keys.forEach((k,i)=>(powers[i]>0?top:bottom).push(factor(k,Math.abs(powers[i]))));
+ const numerator=top.join("*")||"1",denominator=bottom.join("*");
+ return (negative?"-":"")+numerator+(bottom.length?"/"+(bottom.length>1||/[*\/+\-]/.test(denominator)?"("+denominator+")":denominator):"");
+}
+function mono(topic,title,flag,note,coef,terms){
+ let [out,...rest]=terms.split(" "),keys=rest.map(x=>x.split(":")[0]),powers=rest.map(x=>+(x.split(":")[1]||1));
+ let rhs=productExpression(coef,keys,powers);
+ let exprs=[rhs,...keys.map((key,j)=>{let remain=keys.filter((_,i)=>i!==j),pp=powers.filter((_,i)=>i!==j),p=powers[j],sign=p<0?-1:1;let base=productExpression(coef,[out,...remain],[sign,...pp.map(x=>-x*sign)],sign>0);p=Math.abs(p);return p===1?base:p===2?"sqrt("+base+")":p===4?"("+base+")^(1/4)":p===3?"("+base+")^(1/3)":"("+base+")^(1/"+p+")"})];
+ formulaGroup(topic,title,flag,note,[out,...keys],exprs);
+}
+function custom(topic,title,flag,note,keys,expressions){formulaGroup(topic,title,flag,note,keys.split(" "),expressions.split(";"))}
+function standalone(topic,title,answer,words,definition,flag="L",options=[]){
+ let id="t92_"+(1000+formulaFamilies.length*20);formulaFamilies.push({topic,title,flag});
+ physicsCards.push({id,topic:"Physics",section:topic,family:title,q:title,ans:answer,words,definition,unit:"",quantity:title,flag:flag==="G"?"Given in exam":flag==="D"?"Derived / useful":"Learn",note:"",variables:[],options:options.length===3?formulaShuffle([answer,...options],id):[]});
+}
+// Topic 1–11: AS
+mono(1,"Percentage uncertainty","L","Convert from absolute uncertainty using the measured value.", "100","pct unc reading:-1");
+mono(1,"Fractional uncertainty","L","A fractional uncertainty has no unit.","1","frac unc reading:-1");
+custom(1,"Repeated readings: half-range","L","Use half the range of repeated readings as an estimate.","unc hi lo","(hi-lo)/2;2*unc+lo;hi-2*unc");
+custom(1,"Adding absolute uncertainties","L","For sums and differences, absolute uncertainties add.","unc unc1 unc2","unc1+unc2;unc-unc2;unc-unc1");
+custom(1,"Adding fractional uncertainties","L","For a product or quotient, add the fractional uncertainties.","frac frac1 frac2","frac1+frac2;frac-frac2;frac-frac1");
+mono(1,"Uncertainty in a power","L","Use the magnitude of the exponent for uncertainty.","1","frac powerN frac1");
+custom(1,"Perpendicular vector components","L","Pythagoras; positive magnitudes. Here F is the resultant, Δx and Δy represent perpendicular components.","F dx dy","sqrt(dx^2+dy^2);sqrt(F^2-dy^2);sqrt(F^2-dx^2)");
+custom(1,"Horizontal vector component","D","Angle is measured from the horizontal.","dx F theta","F*cos(theta);dx/cos(theta);acos(dx/F)");
+custom(1,"Vertical vector component","D","Angle is measured from the horizontal.","dy F theta","F*sin(theta);dy/sin(theta);asin(dy/F)");
+custom(1,"Direction of a vector","D","Choose the correct quadrant from the signs of the components.","theta dy dx","atan(dy/dx);dx*tan(theta);dy/tan(theta)");
+standalone(1,"SI base units of force","N = kg m s⁻²","newton = kilogram metre per second squared","Use F = ma to derive the unit.","L",["N = kg m² s⁻²","N = kg m s⁻¹","N = kg m⁻¹ s⁻²"]);
+standalone(1,"SI base units of energy","J = kg m² s⁻²","joule = kilogram metre squared per second squared","Use W = Fs.","L",["J = kg m s⁻²","J = kg m² s⁻³","J = kg m⁻¹ s⁻²"]);
+standalone(1,"SI base units of power","W = kg m² s⁻³","watt = joule per second","Power is energy transferred per time.","L",["W = kg m² s⁻²","W = kg m s⁻³","W = kg m⁻² s⁻³"]);
+standalone(1,"SI base units of pressure","Pa = kg m⁻¹ s⁻²","pascal = newton per square metre","Pressure is force per unit area.","L",["Pa = kg m s⁻²","Pa = kg m⁻² s⁻²","Pa = kg m⁻¹ s⁻¹"]);
+standalone(1,"SI base units of potential difference","V = kg m² s⁻³ A⁻¹","volt = joule per coulomb","Potential difference is energy transferred per unit charge.","L",["V = kg m² s⁻² A⁻¹","V = kg m s⁻³ A⁻¹","V = kg m² s⁻³ A"]);
+standalone(1,"SI base units of resistance","Ω = kg m² s⁻³ A⁻²","ohm = volt per ampere","Resistance is potential difference divided by current.","L",["Ω = kg m² s⁻³ A⁻¹","Ω = kg m² s⁻² A⁻²","Ω = kg m⁻² s⁻³ A⁻²"]);
+standalone(1,"SI prefixes","p: 10⁻¹², n: 10⁻⁹, μ: 10⁻⁶, m: 10⁻³, c: 10⁻², d: 10⁻¹, k: 10³, M: 10⁶, G: 10⁹, T: 10¹²","Pico through tera","A prefix scales the unit; square or cube the conversion factor for areas or volumes.","L",["n: 10⁻⁶, μ: 10⁻⁹, m: 10⁻³","k: 10⁶, M: 10³, G: 10⁹","p: 10⁻⁹, n: 10⁻¹², μ: 10⁻⁶"]);
+mono(2,"Average speed","L","","1","speed dist t:-1");
+mono(2,"Average velocity","L","Includes direction.","1","vel s t:-1");
+custom(2,"Uniform acceleration: velocity and time","L","Constant acceleration; signed velocities.","acc v u t","(v-u)/t;u+acc*t;v-acc*t;(v-u)/acc");
+custom(2,"SUVAT: average velocity","L","Constant acceleration.","s u v t","(u+v)*t/2;2*s/t-v;2*s/t-u;2*s/(u+v)");
+custom(2,"SUVAT: displacement and time","G","Constant acceleration. For time, choose physically valid root(s).","s u acc t","u*t+acc*t^2/2;(s-acc*t^2/2)/t;2*(s-u*t)/t^2;(-u+sqrt(u^2+2*acc*s))/acc");
+custom(2,"SUVAT: no time","G","Constant acceleration. Velocity signs must be chosen from direction; the root shown is positive.","v u acc s","sqrt(u^2+2*acc*s);sqrt(v^2-2*acc*s);(v^2-u^2)/(2*s);(v^2-u^2)/(2*acc)");
+custom(2,"SUVAT: displacement and final velocity","D","Constant acceleration; choose physical root if solving for time.","s v acc t","v*t-acc*t^2/2;(s+acc*t^2/2)/t;2*(v*t-s)/t^2;(v-sqrt(v^2-2*acc*s))/acc");
+mono(2,"Free fall from rest","D","Neglect air resistance. Use displacement magnitude.","0.5","s g t:2");
+standalone(2,"Displacement from a motion graph","s = area under v–t graph","Signed area under a velocity–time graph","Displacement is the change in position in a given direction.","L",["s = gradient of v–t graph","s = area under a–t graph","s = gradient of s–t graph"]);
+standalone(2,"Velocity from a motion graph","v = gradient of s–t graph","Gradient of a displacement–time graph","Instantaneous velocity is the gradient of the tangent.","L",["v = area under s–t graph","v = gradient of v–t graph","v = area under a–t graph from zero only"]);
+standalone(2,"Acceleration from a motion graph","a = gradient of v–t graph","Gradient of a velocity–time graph","Instantaneous acceleration is the gradient of the tangent.","L",["a = area under v–t graph","a = gradient of s–t graph","a = area under s–t graph"]);
+mono(3,"Newton's second law","L","Constant mass; resultant force.","1","Fr m acc");
+mono(3,"Linear momentum","L","Momentum is a vector.","1","mom m vel");
+mono(3,"Rate of change of momentum","L","Use average force over time if force changes.","1","Fr dmom t:-1");
+mono(3,"Impulse","L","For constant or mean force; impulse is signed or vectorial.","1","imp Fr t");
+mono(3,"Weight","L","Local value of g.","1","weight m g");
+custom(3,"Change in momentum","L","Constant mass.","dmom m v u","m*(v-u);dmom/(v-u);u+dmom/m;v-dmom/m");
+standalone(3,"Conservation of momentum","Σp_before = Σp_after","Total momentum before interaction equals total momentum afterwards","Applies to an isolated system with no resultant external force.","L",["Σv_before = Σv_after","Σp_before = −Σp_after","ΣEₖ_before = ΣEₖ_after in every collision"]);
+standalone(3,"Elastic collision relative velocities","u₁ − u₂ = v₂ − v₁","Relative speed of approach equals relative speed of separation","In an elastic collision total kinetic energy and momentum are conserved.","L",["u₁ − u₂ = v₁ − v₂","u₁ + u₂ = v₂ − v₁","u₁ − v₂ = u₂ + v₁"]);
+mono(4,"Moment of a force","L","Use perpendicular distance from pivot to line of action.","1","torque F arm");
+mono(4,"Torque of a couple","L","Use one of the forces and distance between their lines of action.","1","torque F arm");
+mono(4,"Density","L","","1","rho m vol:-1");
+mono(4,"Pressure","L","Normal force.","1","press F area:-1");
+mono(4,"Hydrostatic pressure difference","G","Density and g assumed uniform.","1","dpress rho g dh");
+mono(4,"Upthrust","G","Volume of fluid displaced; use fluid density.","1","buoy rho g vol");
+standalone(4,"Principle of moments","Σ clockwise moments = Σ anticlockwise moments","Total clockwise moment equals total anticlockwise moment","For a body in rotational equilibrium about any point.","L",["Σ clockwise moments = 0 always","Σ forces × speed = 0","Σ clockwise forces = Σ anticlockwise forces"]);
+mono(5,"Work done","L","Displacement is measured in force direction.","1","work F s");
+custom(5,"Work at an angle","D","Angle between force and displacement.","work F s theta","F*s*cos(theta);work/(s*cos(theta));work/(F*cos(theta));acos(work/(F*s))");
+mono(5,"Efficiency from energy output","L","Multiply by 100 for percentage efficiency.","1","eff useE inE:-1");
+mono(5,"Efficiency from power output","L","Multiply by 100 for percentage efficiency.","1","eff useP inP:-1");
+mono(5,"Power","L","","1","power work t:-1");
+mono(5,"Power and velocity","L","Force component along velocity.","1","power F speed");
+mono(5,"Gravitational potential energy change","L","Uniform gravitational field.","1","dep m g dh");
+mono(5,"Kinetic energy","L","Speed magnitude.","0.5","ek m speed:2");
+mono(6,"Hooke's law","L","Within limit of proportionality.","1","F spring extension");
+mono(6,"Tensile stress","L","Cross-sectional area before deformation.","1","stress F area:-1");
+mono(6,"Tensile strain","L","Use original length, not total stretched length.","1","strain extension length:-1");
+mono(6,"Young modulus","L","Within linear elastic region.","1","young stress strain:-1");
+mono(6,"Young modulus of a wire","L","Within region of proportionality; use original length.","1","young F length area:-1 extension:-1");
+mono(6,"Elastic energy from force and extension","L","Force rises linearly from zero.","0.5","elastic F extension");
+mono(6,"Elastic energy from spring constant","D","Hookean spring.","0.5","elastic spring extension:2");
+mono(6,"Cross-sectional area from diameter","D","Circular wire.","pi/4","area diam:2");
+mono(6,"Young modulus from extension graph","D","Gradient of force against extension.","1","young grad length area:-1");
+mono(7,"Period and frequency","L","","1","freq period:-1");
+mono(7,"Wave equation","L","","1","waveV freq wave");
+mono(7,"Phase difference from separation","L","Radian measure; points along direction of propagation.","2*pi","phase dist wave:-1");
+mono(7,"Phase difference from time","L","Radian measure.","2*pi","phase t period:-1");
+mono(7,"Wave intensity","L","Area perpendicular to propagation.","1","inten power area:-1");
+mono(7,"Intensity from point source","D","Isotropic source; no absorption.","1/(4*pi)","inten power radius:-2");
+custom(7,"Intensity and amplitude ratio","L","Same wave medium and frequency.","inten2 inten1 amp2 amp1","inten1*(amp2/amp1)^2;inten2/(amp2/amp1)^2;amp1*sqrt(inten2/inten1);amp2*sqrt(inten1/inten2)");
+custom(7,"Doppler effect: approaching source","G","Stationary observer, approaching source; source speed less than wave speed.","fo fs waveV vs","fs*waveV/(waveV-vs);fo*(waveV-vs)/waveV;fo*vs/(fo-fs);waveV*(1-fs/fo)");
+custom(7,"Doppler effect: receding source","G","Stationary observer, receding source.","fo fs waveV vs","fs*waveV/(waveV+vs);fo*(waveV+vs)/waveV;fo*vs/(fs-fo);waveV*(fs/fo-1)");
+custom(7,"Malus's law","L","Angle between polarisation and transmission axis (0–90°).","inten inten0 theta","inten0*cos(theta)^2;inten/cos(theta)^2;acos(sqrt(inten/inten0))");
+mono(7,"Oscilloscope time base","D","Divisions spanning one cycle.","1","period divs timebase");
+mono(7,"Oscilloscope amplitude","D","Divisions measured from centre to peak; amplitude in volts.","1","pd divs gain");
+mono(8,"Stationary wave node spacing","L","Adjacent nodes or adjacent antinodes.","0.5","spacing wave");
+mono(8,"Stationary wave node–antinode spacing","L","Nearest adjacent node and antinode.","1/4","spacing wave");
+mono(8,"Fundamental wavelength: two equal ends","D","Both ends nodes or both antinodes; ignore end correction.","2","wave length");
+mono(8,"Fundamental wavelength: one closed end","D","One node and one antinode; ignore end correction.","4","wave length");
+mono(8,"Constructive interference path difference","L","Coherent sources in phase.","1","dist order wave");
+custom(8,"Destructive interference path difference","L","Coherent sources in phase; integer order n.","dist order wave","(order+0.5)*wave;dist/wave-0.5;dist/(order+0.5)");
+mono(8,"Double-slit interference","L","Small angles, coherent sources, screen distance large compared with slit separation.","1","fringe wave screen slit:-1");
+custom(8,"Diffraction grating","L","Normal incidence, angle from central maximum; positive order.","spacing order wave theta","order*wave/sin(theta);spacing*sin(theta)/wave;spacing*sin(theta)/order;asin(order*wave/spacing)");
+mono(8,"Grating line spacing","L","Lines per metre.","1","spacing lines:-1");
+standalone(8,"Highest diffraction order","nₘₐₓ = floor(d / λ)","Round down the grating spacing divided by wavelength","The sine of the diffraction angle cannot exceed one.","D",["nₘₐₓ = ceil(d / λ)","nₘₐₓ = λ / d","nₘₐₓ = d × λ"]);
+mono(9,"Charge and current","L","","1","charge current t");
+mono(9,"Charge quantisation","L","Use magnitude and whole number of elementary charges.","eCharge","charge count");
+mono(9,"Drift speed and current","G","Magnitude of carrier charge.","1","current area ncarrier drift q");
+mono(9,"Potential difference","L","Energy transferred per charge.","1","pd work charge:-1");
+mono(9,"Electrical power","L","","1","power pd current");
+mono(9,"Electrical power from current","L","Resistive component.","1","power current:2 res");
+mono(9,"Electrical power from voltage","L","Resistive component.","1","power pd:2 res:-1");
+mono(9,"Resistance / Ohm's law","L","Ohmic behaviour requires constant physical conditions.","1","pd current res");
+mono(9,"Resistivity","L","Uniform conductor.","1","res resist length area:-1");
+custom(10,"Terminal potential difference","L","Source delivering current to a load.","pd emf current rint","emf-current*rint;pd+current*rint;(emf-pd)/rint;(emf-pd)/current");
+custom(10,"E.m.f. and total resistance","L","Series circuit with load R and internal resistance r.","emf current res rint","current*(res+rint);emf/(res+rint);emf/current-rint;emf/current-res");
+custom(10,"Resistors in series","G","Two resistors; extend by adding further terms.","res res1 res2","res1+res2;res-res2;res-res1");
+custom(10,"Resistors in parallel","G","Two resistors; reciprocal sums extend to any number.","res res1 res2","res1*res2/(res1+res2);res*res2/(res2-res);res*res1/(res1-res)");
+custom(10,"Potential divider","L","Output measured across R₂; unloaded divider.","vout vin res1 res2","vin*res2/(res1+res2);vout*(res1+res2)/res2;res2*(vin-vout)/vout;vout*res1/(vin-vout)");
+custom(10,"Potentiometer balance","L","Uniform wire and constant current; balance gives zero detector current.","V1 V2 L1 L2","V2*L1/L2;V1*L2/L1;V1*L2/V2;V2*L1/V1");
+standalone(10,"Kirchhoff's first law","ΣI_in = ΣI_out","Sum of currents into a junction equals sum out","Conservation of electric charge.","L",["ΣI_in = −ΣI_out","ΣV_in = ΣV_out","ΣI_in = 0 always"]);
+standalone(10,"Kirchhoff's second law","Σ ε = Σ ΔV","Sum of e.m.f.s equals sum of potential drops around a closed loop","Conservation of energy; use signs consistently.","L",["ΣI = ΣR","Σ ε = Σ I","Σ ΔV = Σ R"]);
+custom(11,"Nucleon number","L","","nuc prot neut","prot+neut;nuc-neut;nuc-prot");
+mono(11,"Atomic mass unit conversion","D","1 u = 1.66 × 10⁻²⁷ kg (provided).","unitMass","m massU");
+standalone(11,"Alpha decay","(A,Z) → (A−4,Z−2) + α","Nucleon number falls by four and proton number falls by two","An alpha particle is a helium-4 nucleus.","L",["(A,Z) → (A−2,Z−4) + α","(A,Z) → (A,Z−2) + α","(A,Z) → (A−4,Z+2) + α"]);
+standalone(11,"Beta-minus decay","n → p + e⁻ + ν̄ₑ","A neutron becomes a proton, electron and electron antineutrino","Nucleon number unchanged, proton number increases by one.","L",["p → n + e⁻ + ν̄ₑ","n → p + e⁺ + νₑ","n → p + e⁻ + νₑ"]);
+standalone(11,"Beta-plus decay","p → n + e⁺ + νₑ","A proton becomes a neutron, positron and electron neutrino","Nucleon number unchanged, proton number decreases by one.","L",["p → n + e⁻ + ν̄ₑ","n → p + e⁺ + νₑ","p → n + e⁺ + ν̄ₑ"]);
+standalone(11,"Quark charges","u: +⅔e; d: −⅓e; s: −⅓e","Up quark has charge plus two thirds; down and strange minus one third of e","Antiquarks have equal and opposite charges.","L",["u: +⅓e; d: −⅔e; s: −⅔e","u: −⅔e; d: +⅓e; s: +⅓e","u: +⅔e; d: +⅓e; s: −⅓e"]);
+// Topic 12–25: A2
+mono(12,"Angle in radians","L","Arc length divided by radius.","1","theta s radius:-1");
+mono(12,"Angular speed from period","L","","2*pi","omega period:-1");
+mono(12,"Angular speed from frequency","L","","2*pi","omega freq");
+mono(12,"Angular speed from angular displacement","L","Uniform angular speed.","1","omega theta t:-1");
+mono(12,"Linear and angular speed","L","","1","speed radius omega");
+mono(12,"Centripetal acceleration (linear speed)","L","Directed towards circle centre.","1","acc speed:2 radius:-1");
+mono(12,"Centripetal acceleration (angular speed)","L","Directed towards circle centre.","1","acc radius omega:2");
+mono(12,"Centripetal force (linear speed)","L","Resultant inward force.","1","Fr m speed:2 radius:-1");
+mono(12,"Centripetal force (angular speed)","L","Resultant inward force.","1","Fr m radius omega:2");
+mono(13,"Gravitational field strength","L","Force on a test mass divided by its mass.","1","g F m:-1");
+mono(13,"Newton's law of gravitation","L","Point masses or spherical masses; magnitude.","G","F m1 m2 radius:-2");
+custom(13,"Orbital speed","D","Circular orbit around a spherical mass.","speed M radius","sqrt(G*M/radius);speed^2*radius/G;G*M/speed^2");
+custom(13,"Orbital period","D","Circular orbit around a mass M.","period M radius","2*pi*sqrt(radius^3/(G*M));4*pi^2*radius^3/(G*period^2);(G*M*period^2/(4*pi^2))^(1/3)");
+mono(13,"Point-mass gravitational field","L","Outside spherical mass; magnitude.","G","g M radius:-2");
+mono(13,"Gravitational potential","G","Zero at infinity; negative for attractive gravity.","-G","gravpot M radius:-1");
+mono(13,"Gravitational potential energy","G","Zero at infinite separation.","-G","ep M m radius:-1");
+mono(13,"Gravitational potential energy change","L","","1","dep m dgravpot");
+custom(14,"Kelvin and Celsius conversion","L","Temperature intervals in kelvin and Celsius are equal.","temp deg","deg+273.15;temp-273.15");
+mono(14,"Specific heat capacity","L","No change of state; assume constant heat capacity.","1","heat m shc dtemp");
+mono(14,"Specific latent heat","L","Change of state at constant temperature.","1","heat m slh");
+mono(15,"Amount of substance","L","","NA","count moles");
+mono(15,"Ideal gas law (moles)","L","Temperature in kelvin.","Rgas","press moles temp vol:-1");
+mono(15,"Ideal gas law (molecules)","L","Temperature in kelvin.","kB","press count temp vol:-1");
+custom(15,"Boltzmann constant","L","Relates macroscopic and molecular ideal gas constants.","kB Rgas NA","Rgas/NA;kB*NA;Rgas/kB");
+mono(15,"Pressure from kinetic theory","G","Ideal gas, mean square speed.","1/3","press count molecule meanSq vol:-1");
+custom(15,"Root-mean-square molecular speed","L","","rms meanSq","sqrt(meanSq);rms^2");
+mono(15,"Mean molecular kinetic energy","L","Translational kinetic energy of ideal gas molecules.","0.5","meanEk molecule rms:2");
+mono(15,"Mean kinetic energy and temperature","L","Translational kinetic energy of one molecule.","3*kB/2","meanEk temp");
+mono(16,"Gas work at constant pressure","L","Positive work done by gas for positive expansion; work on gas has opposite sign.","1","work press dvol");
+custom(16,"First law of thermodynamics","L","q is heat supplied; W is work done ON system.","dU qheat won","qheat+won;dU-won;dU-qheat");
+mono(17,"Angular frequency of oscillation","L","","2*pi","omega period:-1");
+mono(17,"SHM acceleration","G","Acceleration is opposite to displacement.","-1","acc omega:2 disp");
+custom(17,"SHM displacement","L","Starting at equilibrium moving in positive direction; phase angle permits multiple times.","disp ampX omega t","ampX*sin(omega*t);disp/sin(omega*t);asin(disp/ampX)/t;asin(disp/ampX)/omega");
+custom(17,"SHM velocity against time","G","Same zero-phase convention as x = x₀ sin ωt; inverse cosine gives principal solution.","vel vmax omega t","vmax*cos(omega*t);vel/cos(omega*t);acos(vel/vmax)/t;acos(vel/vmax)/omega");
+custom(17,"SHM speed against displacement","G","Speed magnitude; velocity has either sign; displacement root is magnitude.","speed omega ampX disp","omega*sqrt(ampX^2-disp^2);speed/sqrt(ampX^2-disp^2);sqrt((speed/omega)^2+disp^2);sqrt(ampX^2-(speed/omega)^2)");
+mono(17,"Maximum SHM speed","L","At equilibrium.","1","vmax omega ampX");
+mono(17,"Maximum SHM acceleration","D","At either turning point; magnitude.","1","amax omega:2 ampX");
+mono(17,"Total SHM energy","L","Undamped oscillator.","0.5","shmE m omega:2 ampX:2");
+mono(17,"SHM potential energy at displacement","D","Ideal oscillator; equilibrium potential energy taken as zero.","0.5","energy m omega:2 disp:2");
+mono(18,"Electric field force","L","Direction follows sign of charge.","1","F q efield");
+mono(18,"Uniform electric field","L","Magnitudes; distance parallel to field.","1","efield dV dist:-1");
+mono(18,"Energy gained through a p.d.","D","Magnitude for a particle accelerated from rest.","1","ek q pd");
+mono(18,"Coulomb's law","L","Signed charges for attraction/repulsion or magnitudes for force size.","1/(4*pi*eps0)","F Q1 Q2 radius:-2");
+mono(18,"Point-charge electric field","L","Radial field; use magnitude for strength.","1/(4*pi*eps0)","efield charge radius:-2");
+mono(18,"Electric potential gradient","L","Signed gradient along chosen coordinate.","-1","efield dV dx:-1");
+mono(18,"Electric potential","G","Zero at infinity.","1/(4*pi*eps0)","epot charge radius:-1");
+mono(18,"Electric potential energy","G","Zero at infinite separation.","1/(4*pi*eps0)","elecE charge q radius:-1");
+mono(19,"Capacitance","L","","1","cap charge pd:-1");
+mono(19,"Capacitance of isolated sphere","D","Conducting sphere in free space, zero at infinity.","4*pi*eps0","cap radius");
+custom(19,"Capacitors in series","G","Two capacitors; reciprocal sums extend to any number.","cap cap1 cap2","cap1*cap2/(cap1+cap2);cap*cap2/(cap2-cap);cap*cap1/(cap1-cap)");
+custom(19,"Capacitors in parallel","G","Two capacitors; continue adding for more.","cap cap1 cap2","cap1+cap2;cap-cap2;cap-cap1");
+mono(19,"Capacitor energy (charge and voltage)","L","","0.5","capE charge pd");
+mono(19,"Capacitor energy (capacitance and voltage)","L","","0.5","capE cap pd:2");
+mono(19,"Capacitor energy (charge and capacitance)","D","","0.5","capE charge:2 cap:-1");
+mono(19,"RC time constant","L","","1","tau res cap");
+custom(19,"Capacitor discharge","G","Charge, voltage or current magnitude during discharge. x/x₀ between zero and one.","decX decX0 t res cap","decX0*exp(-t/(res*cap));decX*exp(t/(res*cap));res*cap*ln(decX0/decX);t/(cap*ln(decX0/decX));t/(res*ln(decX0/decX))");
+custom(19,"Discharge using time constant","D","Charge, voltage or current magnitude.","decX decX0 t tau","decX0*exp(-t/tau);decX*exp(t/tau);tau*ln(decX0/decX);t/ln(decX0/decX)");
+custom(20,"Magnetic force on a wire","L","Angle between current and field; principal angle for inverse sine.","F B current wire theta","B*current*wire*sin(theta);F/(current*wire*sin(theta));F/(B*wire*sin(theta));F/(B*current*sin(theta));asin(F/(B*current*wire))");
+custom(20,"Magnetic force on a charge","L","Charge magnitude; angle between velocity and field.","F B q speed theta","B*q*speed*sin(theta);F/(q*speed*sin(theta));F/(B*speed*sin(theta));F/(B*q*sin(theta));asin(F/(B*q*speed))");
+mono(20,"Circular path of a charge","D","Velocity perpendicular to uniform magnetic field; charge magnitude.","1","radius m speed B:-1 q:-1");
+mono(20,"Hall voltage","G","Sample thickness along magnetic field; carrier charge magnitude.","1","hall B current ncarrier:-1 thick:-1 q:-1");
+mono(20,"Velocity selector","D","Perpendicular crossed fields, undeflected particle.","1","speed efield B:-1");
+mono(20,"Magnetic flux","L","Area perpendicular to the magnetic field.","1","flux B area");
+custom(20,"Magnetic flux at an angle","D","Angle between field and normal to the plane.","flux B area theta","B*area*cos(theta);flux/(area*cos(theta));flux/(B*cos(theta));acos(flux/(B*area))");
+mono(20,"Magnetic flux linkage","L","","1","link turns flux");
+mono(20,"Faraday's law of induction","L","Minus sign expresses Lenz's law; average over interval.","-1","induced dlink t:-1");
+custom(21,"Sinusoidal alternating current / voltage","G","Zero phase at t=0; inverse sine gives principal solution.","acX acX0 omega t","acX0*sin(omega*t);acX/sin(omega*t);asin(acX/acX0)/t;asin(acX/acX0)/omega");
+mono(21,"Mean AC resistive power","L","Sinusoidal AC into a pure resistor.","0.5","pmean pmax");
+mono(21,"RMS current","L","Sinusoidal alternating current.","1/sqrt(2)","irms ipeak");
+mono(21,"RMS voltage","L","Sinusoidal alternating voltage.","1/sqrt(2)","vrms vpeak");
+mono(21,"Mean power from RMS current","D","Pure resistor.","1","pmean irms:2 res");
+mono(21,"Mean power from RMS voltage","D","Pure resistor.","1","pmean vrms:2 res:-1");
+mono(21,"Mean power from RMS values","D","Pure resistor.","1","pmean vrms irms");
+mono(22,"Photon energy and frequency","L","","h","photon freq");
+mono(22,"Photon energy and wavelength","L","Free-space wavelength.","h*cLight","photon wave:-1");
+mono(22,"Electronvolt conversion","D","Energy in eV multiplied by elementary charge gives joules.","eCharge","energy ev");
+mono(22,"Photon momentum from energy","L","","1/cLight","phmom photon");
+mono(22,"Photon momentum from wavelength","L","","h","phmom wave:-1");
+mono(22,"Threshold frequency","L","","h","workF thfreq");
+mono(22,"Threshold wavelength","D","","h*cLight","workF thwave:-1");
+custom(22,"Photoelectric equation","L","Energy conservation; emission only above threshold.","maxEk freq workF","h*freq-workF;(maxEk+workF)/h;h*freq-maxEk");
+mono(22,"de Broglie wavelength","L","","h","wave mom:-1");
+custom(22,"Photon from atomic transition","L","Higher energy E₁ minus lower E₂.","freq upper lower","(upper-lower)/h;h*freq+lower;upper-h*freq");
+mono(23,"Mass–energy equivalence","L","Mass change in kg.","cLight^2","energy massDef");
+custom(23,"Nuclear mass defect","L","Masses must all be nuclear masses or consistently adjusted atomic masses.","massDef massSum massNuc","massSum-massNuc;massDef+massNuc;massSum-massDef");
+mono(23,"Nuclear binding energy","L","Mass defect of bound nucleus.","cLight^2","bind massDef");
+mono(23,"Binding energy per nucleon","L","","1","bindPer bind nuc:-1");
+mono(23,"Radioactive activity","L","","1","activity decay count");
+mono(23,"Half-life","G","ln(2) ≈ 0.693.","ln(2)","decay half:-1");
+custom(23,"Exponential radioactive decay","G","For number of undecayed nuclei or activity.","radioX radioX0 decay t","radioX0*exp(-decay*t);radioX*exp(decay*t);ln(radioX0/radioX)/t;ln(radioX0/radioX)/decay");
+custom(23,"Half-life decay factor","D","After time t; applies to remaining activity or nuclei.","radioX radioX0 t half","radioX0*0.5^(t/half);radioX/0.5^(t/half);half*ln(radioX/radioX0)/ln(0.5);t*ln(0.5)/ln(radioX/radioX0)");
+mono(24,"Acoustic impedance","L","Speed of sound in the medium.","1","imped rho waveV");
+mono(24,"Ultrasound echo depth","D","Measured time is there and back.","0.5","depth waveV t");
+mono(24,"Reflection coefficient from intensities","L","","1","reflect refI inten0:-1");
+custom(24,"Reflection coefficient at boundary","G","Normal incidence. Impedance inverses have two branches; shown branch assumes Z₁ ≥ Z₂.","reflect Z1 Z2","((Z1-Z2)/(Z1+Z2))^2;Z2*(1+sqrt(reflect))/(1-sqrt(reflect));Z1*(1-sqrt(reflect))/(1+sqrt(reflect))");
+custom(24,"Ultrasound / X-ray attenuation","L","Uniform medium, narrow beam.","inten inten0 mu depth","inten0*exp(-mu*depth);inten*exp(mu*depth);ln(inten0/inten)/depth;ln(inten0/inten)/mu");
+mono(24,"Half-value thickness","D","Exponential attenuation.","ln(2)","depth mu:-1");
+mono(24,"X-ray minimum wavelength","D","All electron kinetic energy becomes one photon; accelerating p.d.","h*cLight/eCharge","wave pd:-1");
+mono(24,"PET photon energy","D","Annihilation of electron and positron at rest; each photon carries one rest energy.","cLight^2","photon m");
+mono(25,"Radiant flux intensity","L","Isotropic source, neglect absorption.","1/(4*pi)","radiant lum radius:-2");
+mono(25,"Wien displacement law","L","Black-body radiation; use absolute temperature.","wien","peakW temp:-1");
+mono(25,"Stefan–Boltzmann law","G","Black-body spherical star.","4*pi*stefan","lum radius:2 temp:4");
+mono(25,"Wavelength redshift","G","Small speeds; Δλ = observed minus emitted wavelength.","1","redshift shift wave:-1");
+mono(25,"Doppler redshift and recession speed","G","Non-relativistic approximation.","1/cLight","redshift recV");
+mono(25,"Hubble's law","L","On cosmological scales; consistent units.","1","recV hubble dist");
+mono(25,"Hubble time","D","Order-of-magnitude age estimate.","1","age hubble:-1");
+mono(26,"Graph gradient","L","Use a large triangle and an appropriate tangent where needed.","1","grad dy dx:-1");
+custom(26,"Straight-line equation","L","For linearised graphs.","y grad x intercept","grad*x+intercept;(y-intercept)/x;(y-intercept)/grad;y-grad*x");
+standalone(26,"Gradient uncertainty","Δg = max(|g_best−g_max|, |g_best−g_min|)","Largest difference between best and acceptable extreme gradients","Use the steepest or shallowest acceptable line as instructed; uncertainty is non-negative.","L",["Δg = g_best + g_max","Δg = g_best / g_min","Δg = g_max × g_min"]);
+
+mono(25,"Doppler redshift using frequency","G","For small recession speeds, use frequency decrease f_emitted − f_observed.","1","redshift df freq:-1");
+standalone(25,"Stefan–Boltzmann law for surface flux","F = σT⁴","Radiated power per unit area equals Stefan–Boltzmann constant times absolute temperature to the fourth power","Black-body radiative flux.","D",["F = σT²","F = σ/T⁴","F = 4πσT"]);
+standalone(11,"Proton and neutron quark composition","p = uud; n = udd","Proton: two up, one down. Neutron: one up, two down.","Baryons with three constituent quarks.","L",["p = udd; n = uud","p = uuu; n = ddd","p = ud̄; n = dū"]);
+standalone(11,"Quark change during beta-minus decay","d → u + e⁻ + ν̄ₑ","Down quark changes into up quark, electron and electron antineutrino","A neutron becomes a proton.","L",["u → d + e⁻ + ν̄ₑ","d → u + e⁺ + νₑ","d → u + e⁻ + νₑ"]);
+standalone(11,"Quark change during beta-plus decay","u → d + e⁺ + νₑ","Up quark changes into down quark, positron and electron neutrino","A proton becomes a neutron.","L",["d → u + e⁺ + νₑ","u → d + e⁻ + ν̄ₑ","u → d + e⁺ + ν̄ₑ"]);
+standalone(9,"SI base units of charge","C = A s","coulomb = ampere second","Charge is current multiplied by time.","L",["C = A/s","C = kg A","C = s/A"]);
+standalone(19,"SI base units of capacitance","F = kg⁻¹ m⁻² s⁴ A²","farad = coulomb per volt","Capacitance is charge per potential difference.","L",["F = kg m² s⁻⁴ A⁻²","F = kg⁻¹ m⁻² s³ A²","F = kg⁻¹ m² s⁴ A²"]);
+standalone(20,"SI base units of magnetic flux density","T = kg s⁻² A⁻¹","tesla = newton per ampere metre","Magnetic flux density is force per current per perpendicular conductor length.","L",["T = kg m s⁻² A⁻¹","T = kg s⁻¹ A⁻¹","T = kg s⁻² A"]);
+standalone(20,"SI base units of magnetic flux","Wb = kg m² s⁻² A⁻¹","weber = tesla square metre","Flux is magnetic flux density multiplied by perpendicular area.","L",["Wb = kg m s⁻² A⁻¹","Wb = kg m² s⁻³ A⁻¹","Wb = kg m² s⁻² A"]);
+standalone(23,"Conservation in nuclear equations","ΣA_before = ΣA_after; ΣZ_before = ΣZ_after","Total nucleon number and total charge balance","Nuclear reactions conserve nucleon number and charge.","L",["ΣA_before > ΣA_after","ΣZ_before = −ΣZ_after","ΣA_before = ΣZ_after"]);
+
+const mathFormulaCards=formulas.filter(x=>x.topic!=="Physics").map(r=>({...r,section:0,family:r.topic,q:r.q,prompt:"Recall the expression.",words:"",definition:"Recall the relation and use it in the relevant mathematical context.",quantity:r.q,flag:"Learn",note:"",variables:[],options:[]}));
+const completeFormulaCards=[...physicsCards,...mathFormulaCards];
+function FormulaRecall({db,save,today}){
+ const [subject,setSubject]=Y.useState("Physics"),[topic,setTopic]=Y.useState("all"),[mode,setMode]=Y.useState("cards"),[scope,setScope]=Y.useState("all"),[review,setReview]=Y.useState("all"),[seed,setSeed]=Y.useState(()=>String(Date.now())),[idx,next]=Y.useState(0),[answer,reveal]=Y.useState(false),[choice,choose]=Y.useState(null),[stats,setStats]=Y.useState({attempts:0,correct:0});
+ const ref=Y.useRef(null);
+ const isDue=r=>!db[r.id]?.due||db[r.id].due<=today;
+ const all=completeFormulaCards.filter(r=>(subject==="All subjects"||r.topic===subject)&&(subject!=="Physics"||topic==="all"||(topic==="as"?r.section<=11:topic==="a2"?r.section>=12&&r.section<=25:r.section===Number(topic)))&&(scope==="all"||r.flag===scope));
+ const due=all.filter(isDue).length;
+ // Keep a stable session: saving a card must not move it before the student sees feedback.
+ const deck=Y.useMemo(()=>formulaShuffle(all.filter(r=>review!=="due"||isDue(r)),seed),[subject,topic,scope,review,seed]);
+ const r=deck[idx],selected=choice!==null;
+ const options=Y.useMemo(()=>{
+  if(!r)return [];
+  if(r.options?.length===4)return formulaShuffle(r.options,seed+r.id);
+  const others=completeFormulaCards.filter(x=>x.topic===r.topic&&x.id!==r.id&&x.ans!==r.ans).map(x=>x.ans);
+  return formulaShuffle([r.ans,...formulaShuffle([...new Set(others)],r.id).slice(0,3)],seed+r.id);
+ },[r,seed]);
+ function reset(){next(0);reveal(false);choose(null);setStats({attempts:0,correct:0})}
+ function move(delta){if(!deck.length)return;next((idx+delta+deck.length)%deck.length);reveal(false);choose(null)}
+ function record(grade){if(!r)return;let interval=homeInterval(db[r.id],grade);save(r.id,{...db[r.id],interval,due:nc(Date.now()+interval*86400000),count:(db[r.id]?.count||0)+1})}
+ function mark(grade){record(grade);move(1)}
+ function selectOption(value){if(!r||selected||answer)return;choose(value);reveal(true);const correct=value===r.ans;record(correct?3:0);setStats(s=>({attempts:s.attempts+1,correct:s.correct+(correct?1:0)}))}
+ function changeMode(v){setMode(v);reveal(false);choose(null)}
+ function flip(){if(!r)return;if(mode==="cards")reveal(!answer);else if(answer)move(1);else reveal(true)}
+ Y.useEffect(()=>{
+  function handler(e){
+   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.repeat||!ref.current||!r)return;
+   if(document.querySelector("dialog[open]")||e.target?.closest?.("input,textarea,select,[contenteditable=true]"))return;
+   const focused=document.activeElement;
+   const rect=ref.current.getBoundingClientRect(),visual=rect.top<window.innerHeight*.65&&rect.bottom>window.innerHeight*.35;
+   if(!ref.current.contains(focused)&&!(visual&&(focused===document.body||focused===document.documentElement)))return;
+   if(e.code==="Space"||e.key===" "){e.preventDefault();flip()}
+   else if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}
+   else if(e.key==="ArrowRight"){e.preventDefault();move(1)}
+   else if(mode==="choice"&&/^[1-4]$/.test(e.key)&&options[Number(e.key)-1]){e.preventDefault();selectOption(options[Number(e.key)-1])}
+  }
+  window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler)
+ },[r,idx,answer,choice,mode,options,deck,db]);
+ const sel=(label,value,onChange,opts)=>H("label",{className:"formulaFilter",key:label},H("small",null,label),H("select",{value,"aria-label":label,onChange:e=>onChange(e.target.value)},...opts.map(([v,label])=>H("option",{key:v,value:v},label))));
+ const topicOptions=[["all","All topics (mixed)"],["as","AS · All topics"],["a2","A2 · All topics"],...formulaTopics.slice(1).map((name,n)=>[String(n+1),(n+1)+". "+name])];
+ const details=()=>H(Y.Fragment,null,
+  H("span",{className:"formulaEquation"},r.ans),
+  r.words&&H("span",{className:"formulaWords"},r.words),
+  H("span",{className:"formulaMeaning"},H("strong",null,r.quantity),H("span",null,r.definition),r.unit&&H("small",null,"Units: "+r.unit)),
+  r.note&&H("span",{className:"formulaNote"},r.note),
+  r.variables?.length>0&&H("span",{className:"formulaVariables"},...r.variables.map((v,j)=>H("span",{key:j},H("b",null,v.sym),H("span",null,v.name+" · "+v.unit)))));
+ return H("section",{className:"quizlet formulaStudy",id:"homeFormula",ref,tabIndex:0,"aria-label":"Formula recall"},
+  H("div",{className:"row formulaHeading"},H("div",null,H("h2",null,"Formula recall"),H("small",null,subject==="Physics"?formulaFamilies.length+" Physics formulae and relations · CAIE 9702":completeFormulaCards.length+" formula cards")),H("div",{className:"grow"}),H("button",{type:"button",className:"soft",onClick:()=>{setSeed(String(Date.now()));reset()}},"Shuffle")),
+  H("div",{className:"formulaFilters"},
+   sel("Subject",subject,v=>{setSubject(v);setTopic("all");reset()},[["Physics","Physics"],["Maths","Maths"],["Further Maths","Further Maths"],["All subjects","All subjects"]]),
+   subject==="Physics"&&sel("Topic",topic,v=>{setTopic(v);reset()},topicOptions),
+   sel("Formula type",scope,v=>{setScope(v);reset()},[["all","All formulae"],["Learn","Learn / memorise"],["Given in exam","Base relation provided"],["Derived / useful","Derived / useful"]]),
+   sel("Review",review,v=>{setReview(v);reset()},[["all","All cards"],["due","Due cards only"]])),
+  H("div",{className:"studySwitch formulaModes"},...([["cards","Flashcards"],["choice","Multiple choice"]]).map(([v,label])=>H("button",{key:v,"aria-pressed":mode===v,onClick:()=>changeMode(v)},label))),
+  H("div",{className:"formulaMeta"},H("small",null,all.length+" cards · "+due+" due"),mode==="choice"&&H("small",null,stats.correct+" / "+stats.attempts+" correct")),
+  r?H(Y.Fragment,null,
+   H("div",{className:"formulaCardMeta"},H("small",null,r.section?((r.section<=11?"AS":r.section<=25?"A2":"Practical")+" · "+r.section+". "+formulaTopics[r.section]):r.topic),H("span",{className:"formulaFlag","data-flag":r.flag},r.flag==="Given in exam"?"Base relation provided":r.flag)),
+   mode==="cards"?H("button",{type:"button",className:"termFace formulaFace"+(answer?" formulaRevealed":""),onClick:()=>reveal(!answer),"aria-label":answer?"Show formula question":"Reveal formula answer"},
+    H("small",null,r.family),answer?details():H("span",{className:"formulaQuestion"},H("strong",null,r.q),H("span",null,r.prompt)),
+    H("small",null,answer?"Click or Space to show question":"Click or Space to reveal formula")):
+    H("div",{className:"formulaChoice"},
+     H("small",null,r.family),
+     H("h3",null,r.q),H("p",null,r.prompt),
+     H("div",{className:"formulaChoices"},...options.map((o,i)=>H("button",{type:"button",key:i,className:"formulaOption"+(answer&&o===r.ans?" formulaCorrect":selected&&choice===o?" formulaWrong":""),disabled:answer,onClick:()=>selectOption(o)},H("span",{className:"formulaNumber"},i+1),H("strong",null,o)))),
+     answer&&H("div",{className:"formulaFeedback","aria-live":"polite"},selected&&H("b",{className:choice===r.ans?"formulaGood":"formulaBad"},choice===r.ans?"Correct":"Incorrect — review the equation"),details())),
+   answer&&mode==="cards"&&H("div",{className:"row center grades formulaGrades"},...[0,1,3,7].map((grade,j)=>H("button",{type:"button",key:grade,className:grade===3?"primary":"soft",onClick:()=>mark(grade)},["Again","Hard","Good","Easy"][j]+(grade?" · "+homeInterval(db[r.id],grade)+"d":"")))),
+   H("div",{className:"deckStep formulaNav"},H("button",{type:"button",className:"soft",onClick:()=>move(-1)},"‹ Previous"),H("small",null,(idx+1)+" / "+deck.length),H("button",{type:"button",className:"primary",onClick:()=>move(1)},"Next ›")),
+   H("small",{className:"formulaKeys"},mode==="cards"?"Space: flip · ← / →: previous / next":"1–4: select · Space: reveal / next · ← / →: previous / next")):
+   H("div",{className:"termFace formulaEmpty"},H("h3",null,"No cards in this selection"),H("p",null,review==="due"?"You’re up to date. Choose All cards to keep practising.":"Change the topic or formula type."),H("button",{className:"primary",onClick:()=>{setScope("all");setReview("all");setTopic("all");reset()}},"Review all")),
+  subject==="Physics"&&H("div",{className:"formulaSources"},H("small",null,"Coverage: Cambridge 9702 (2025–2027), AS topics 1–11 and A2 topics 12–25, including practical skills. Provided means the base formula is printed, not necessarily its rearrangement."),H("a",{href:"https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",target:"_blank",rel:"noreferrer"},"Official syllabus ↗"),H("a",{href:"https://revizona.com/a-level/physics-9702/formula-sheet/",target:"_blank",rel:"noreferrer"},"Formula checklist ↗")));
+}
+
 const skillNames={
  p:"Tickets|Tiling|Constraints|Scheduling|Shared edges|Mixtures|Tournaments|Time zones|Break-even|Sales mix|Sets|Averages|Pack sizes|Travel|Capacity|Painted cubes|Cutting stock|Repeating cycles|Subscriptions|Timetables|Grid counting|Trading data|Possible scores|Repeating patterns|Flow rates|Staggered starts|Map scales|Sequences|Percentage change|Views".split("|"),
  diagram:"Rotation|Reflection|Overlay|Paper folding|Cumulative graphs|Motion graphs|Silhouettes|Perimeter|Symmetry|Routes|Missing pieces|Minimum paths".split("|"),
@@ -2173,5 +2776,5 @@ el("div",{className:"compactSpace",tabIndex:0,role:"group","aria-label":"Interac
 el("div",{className:"compactBottom"},
 el("section",{className:"compactPanel compactTodo","aria-label":"To do quick view"},el("div",{className:"compactPanelTitle"},el("h2",{},"To do"),el("button",{type:"button",className:"compactText",onClick:()=>we(11)},items.length+" open ›")),preview("General"),preview("Assignments")),
 el("section",{className:"compactPanel compactStudy","aria-label":"Study quick view"},el("div",{className:"compactPanelTitle"},el("h2",{},"Study"),el("button",{type:"button",className:"compactText",onClick:()=>we(16)},"Revision ›")),el("button",{type:"button",className:"compactNext",onClick:()=>Ki(vr)},el("span",{},"Next · "+vt[vr.i]),el("strong",{title:vr.name},vr.name)),next?el("button",{type:"button",className:"compactNext compactCalendar",onClick:()=>we(4)},el("span",{},Hi(next.date,{day:"numeric",month:"short"})),el("strong",{title:next.name},next.name)):null,el("div",{className:"compactStats"},...stats.map(([id,num,label])=>el("button",{type:"button",key:id,onClick:()=>we(id)},el("b",{},num),el("span",{},label)))))));
-}function hC(){let C=new Date(y).getHours();return(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)("div",{className:"intro",children:[(0,d.jsxs)("div",{children:[(0,d.jsx)("span",{className:"kicker",children:"A levels \xB7 Summer 2027"}),(0,d.jsxs)("h1",{children:["Revision overview",(0,d.jsx)("em",{children:"."})]})]}),(0,d.jsxs)("button",{className:"primary",onClick:()=>Ki(vr),children:[(0,d.jsx)(jo,{}),Xi?"Continue revision":"Start revising"]})]}),(0,d.jsxs)("section",{className:"overview",children:[(0,d.jsxs)("div",{children:[(0,d.jsxs)("b",{children:[ji(Ht),"%"]}),(0,d.jsxs)("span",{children:[Xi," of ",Ht.length," topics complete"]})]}),(0,d.jsx)("progress",{value:Xi,max:Ht.length,"aria-label":"Overall progress"}),(0,d.jsxs)("small",{children:[Bo(os.filter(I=>I.date===St))," min studied today"]})]}),(0,d.jsxs)("div",{className:"row section",children:[(0,d.jsx)("h2",{children:"My subjects"}),(0,d.jsx)("button",{className:"text",onClick:()=>we(5),children:"View analytics"})]}),(0,d.jsx)("div",{className:"grid",children:dc.map((I,M)=>(0,d.jsxs)("button",{className:"subject s"+M,onClick:()=>we(M+7),children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)(Gi,{i:M}),(0,d.jsxs)("b",{children:[ji(I),"%"]})]}),(0,d.jsx)("h3",{children:vt[M]}),(0,d.jsx)("small",{children:YS[M]}),(0,d.jsx)("progress",{value:ji(I),max:"100","aria-label":"Topics completed"}),(0,d.jsxs)("small",{children:[I.filter(T=>T.done).length," of ",I.length," topics complete"]})]},M))}),(0,d.jsxs)("div",{className:"split",children:[(0,d.jsxs)("section",{children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)("h2",{children:"Upcoming dates"}),(0,d.jsx)("button",{className:"text",onClick:()=>we(4),children:"View calendar"})]}),Uo(Po.slice(0,4)),!Po.length&&(0,d.jsx)("p",{children:"No upcoming dates."})]}),tp()]}),(0,d.jsxs)("section",{className:"row",children:[(0,d.jsxs)("div",{children:[(0,d.jsxs)("small",{children:["Suggested topic \xB7 ",vt[vr.i]]}),(0,d.jsx)("h3",{children:vr.name})]}),(0,d.jsx)("button",{className:"soft",onClick:()=>Ki(vr),children:"Review topic"})]})]})}function pC(C){let I=dc[C],M=I.filter(B=>(!_||B.group===_)&&(B.name.toLowerCase().includes(E.toLowerCase())||C===1&&kp(B.id,E))),T=[...new Set(I.map(B=>B.group))];return(0,d.jsxs)("div",{className:"s"+C,children:[(0,d.jsxs)("section",{children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)(Gi,{i:C}),(0,d.jsxs)("div",{className:"grow",children:[(0,d.jsx)("h2",{children:YS[C]}),(0,d.jsxs)("small",{children:[I.filter(B=>B.done).length," of ",I.length," completed"]})]}),(0,d.jsx)(na,{href:r[C],children:"Specification"}),(0,d.jsx)(na,{href:Xh[C],children:"Past papers"})]}),(0,d.jsx)("progress",{value:ji(I),max:"100","aria-label":"Topics completed"})]}),C===1&&(0,d.jsx)(Rp,{db:i}),C<2&&(0,d.jsx)("section",{children:(0,d.jsxs)("details",{children:[(0,d.jsx)("summary",{children:"Formula reminders"}),(C?["De Moivre  \xB7  (cos \u03B8 + i sin \u03B8)\u207F = cos(n\u03B8) + i sin(n\u03B8)","Hyperbolic identity  \xB7  cosh\xB2x \u2212 sinh\xB2x = 1","Inverse matrix  \xB7  A\u207B\xB9 = adj(A) / det(A), for det(A) \u2260 0","Maclaurin polynomial  \xB7  \u03A3 f\u207D\u02B3\u207E(0)x\u02B3 / r! for r = 0 to n"]:["Product rule  \xB7  (uv)\u2032 = u\u2032v + uv\u2032","Chain rule  \xB7  dy/dx = (dy/du)(du/dx)","Cosine rule  \xB7  a\xB2 = b\xB2 + c\xB2 \u2212 2bc cos A","Constant acceleration  \xB7  v\xB2 = u\xB2 + 2as"]).map(B=>(0,d.jsx)("p",{children:B},B))]})}),C===3&&(0,d.jsxs)("section",{children:[(0,d.jsx)("h3",{children:"Portfolio & prototype"}),(0,d.jsx)("p",{children:"Final hand-in dates await school confirmation. Add them in Calendar."}),Uo(cc)]}),(0,d.jsxs)("div",{className:"row filters",children:[(0,d.jsx)("input",{className:"grow","aria-label":"Search topics",placeholder:C===1?"Search topics or videos":"Search topics",type:"search",value:E,onChange:B=>P(B.target.value)}),(0,d.jsxs)(as,{"aria-label":"Topic section",value:_,onChange:B=>b(B.target.value),children:[(0,d.jsx)("option",{value:"",children:"All sections"}),T.map(B=>(0,d.jsx)("option",{children:B},B))]}),(0,d.jsx)("button",{className:"soft",onClick:()=>{b(""),P("")},children:"Show all"})]}),!M.length&&(0,d.jsx)("p",{children:"No matching topics."}),T.map(B=>{let De=M.filter(U=>U.group===B);return De.length>0&&(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:B}),De.map(U=>{function Pe(ot){Dt(U.id,{...i[U.id],...ot})}let is=C===2&&o.find(ot=>parseInt(ot.group)===parseInt(U.name));return(0,d.jsxs)("div",{className:"topic",children:[(0,d.jsx)("input",{type:"checkbox",checked:U.done,"aria-label":U.name,onChange:ot=>Pe({done:ot.target.checked})}),(0,d.jsxs)("div",{className:"grow",children:[(0,d.jsx)("strong",{children:U.name}),(0,d.jsxs)("div",{className:"links",children:[U.links.map(([ot,No])=>(0,d.jsx)(na,{href:No,children:ot},No)),is&&(0,d.jsx)("button",{className:"text",onClick:()=>{A(is.group),Ce([]),rs(false),we(1)},children:i.t98_1?.sets?.some(x2=>x2.topic===parseInt(is.group))?"Quizlet":"Flashcards"})]})]}),["c","p"].map(ot=>(0,d.jsxs)("div",{children:[(0,d.jsx)("small",{children:ot==="c"?"Confidence":"Practice"}),(0,d.jsxs)(as,{"aria-label":ot==="c"?"Confidence":"Practice",value:U[ot],onChange:No=>Pe({[ot]:No.target.value}),children:[(0,d.jsx)("option",{value:"",children:"\u2014"}),Array.from({length:11},(No,mc)=>(0,d.jsxs)("option",{value:mc,children:[mc,"/10"]},mc))]})]},ot)),C===1&&(0,d.jsx)(Tp,{topic:U,patch:Pe})]},U.id)})]},B)})]})}function pc(C){let I=C==="paper",M=C==="event",T=C==="custom";return tC?(0,d.jsxs)("form",{onSubmit:B=>{B.preventDefault();let De=Object.fromEntries(new FormData(B.target));if(I&&+De.score>+De.max)return alert("Check the total marks.");Dt(C+Date.now(),{...De,i:ic}),Ro(false),T&&(A("My cards \xB7 "+vt[ic]),rs(false),Ce([]))},children:[!M&&(0,d.jsx)(as,{"aria-label":"Subject",value:ic,onChange:B=>aC(+B.target.value),children:ep()}),(0,d.jsx)("input",{"aria-label":M?"Event title":I?"Paper name and year":T?"Question":"Question or topic",name:"name",required:true,maxLength:"180",placeholder:M?"Event title":I?"Paper name and year":T?"Question":"Question or topic"}),!T&&(0,d.jsx)("input",{"aria-label":"Date",required:true,type:"date",name:"date",defaultValue:St}),I?(0,d.jsxs)(d.Fragment,{children:[(0,d.jsx)("input",{"aria-label":"Marks earned",type:"number",placeholder:"Marks earned",min:"0",max:"1000",name:"score",required:true}),(0,d.jsx)("input",{"aria-label":"Total marks",type:"number",placeholder:"Total marks",min:"1",max:"1000",name:"max",required:true}),(0,d.jsx)("input",{"aria-label":"Grade or boundary notes",name:"grade",maxLength:"150",placeholder:"Grade or boundary notes"})]}):!M&&(0,d.jsx)("textarea",{"aria-label":T?"Answer":"Correction",name:"answer",required:true,maxLength:5e3,placeholder:T?"Answer":"What went wrong and how to solve it"}),(0,d.jsx)("button",{className:"primary",children:"Save"}),(0,d.jsx)("button",{type:"button",onClick:()=>Ro(false),children:"Cancel"})]}):(0,d.jsxs)("button",{className:"primary",onClick:()=>Ro(true),children:[(0,d.jsx)(Ua,{}),M?"Add event":I?"Log paper":T?"Add card":"Add mistake"]})}function mC(){let C=[...o,...st("custom").map(U=>({...U,group:"My cards \xB7 "+vt[U.i]}))],I=C.filter(U=>!N||U.group===N),M=I.filter(U=>!i[U.id]?.due||i[U.id].due<=St).sort((a,b)=>(i[a.id]?.due||"9999").localeCompare(i[b.id]?.due||"9999")),T=C.find(U=>U.id===z[0]);function B(U){Ce(U.map(Pe=>Pe.id)),ke(false),rs(false)}function De(U){let Pe=T.id;U=homeInterval(i[Pe],U);Dt(Pe,{...i[Pe],interval:U,due:nc(Date.now()+WS*U),count:(i[Pe]?.count||0)+1});let is=z.slice(1);U||is.push(Pe),Ce(is),ke(false),rs(!is.length)}return(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsxs)(as,{"aria-label":"Flashcard deck",value:N,onChange:U=>{A(U.target.value),B([])},children:[(0,d.jsx)("option",{value:"",children:"All decks"}),[...new Set(C.map(U=>U.group))].map(U=>(0,d.jsxs)("option",{value:U,children:[U.startsWith("My")?"":"Physics \xB7 ",U]},U))]}),pc("custom")]}),(0,d.jsx)("section",{className:"flash","aria-live":"polite",children:T?(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)("small",{children:T.group}),(0,d.jsxs)("span",{className:"pill",children:[z.length," left"]})]}),(0,d.jsx)("h1",{children:T.name}),Ge?(0,d.jsxs)(d.Fragment,{children:[(0,d.jsx)("p",{className:"card-answer",children:T.answer}),T.key&&(0,d.jsx)("p",{className:"hint",children:T.key}),(0,d.jsx)("div",{className:"row center",children:T.urls?.filter(Boolean).map((U,Pe)=>(0,d.jsx)(na,{href:U,children:U.includes("syllabus")?"Syllabus":"Mark scheme "+(Pe+1)},U))}),(0,d.jsx)("div",{className:"row center grades",children:[0,1,3,7].map((U,Pe)=>(0,d.jsx)("button",{className:Pe===2?"primary":"soft",onClick:()=>De(U),children:["Again","Hard","Good","Easy"][Pe]+(U?" · "+homeInterval(i[T.id],U)+"d":"")},U))})]}):(0,d.jsx)("button",{className:"primary",onClick:()=>ke(true),children:"Reveal answer"}),(0,d.jsx)("p",{children:(0,d.jsx)("button",{onClick:()=>B([]),children:"End session"})})]}):(0,d.jsxs)(d.Fragment,{children:[(0,d.jsx)(zt,{size:42}),(0,d.jsx)("h1",{children:Oa?"Session complete":N||"Study flashcards"}),(0,d.jsxs)("p",{children:[M.length," new or due \xB7 ",I.length," cards"]}),(0,d.jsxs)("div",{className:"row center",children:[(0,d.jsxs)("button",{className:"primary",disabled:!M.length,onClick:()=>B(M.slice(0,20)),children:["Study ",Math.min(20,M.length)," cards"]}),(0,d.jsx)("button",{className:"soft",onClick:()=>B(I),children:"Review all"})]}),(0,d.jsx)("p",{children:"Again retries now. Good and Easy increase the time between reviews as you remember each card."})]})}),!T&&(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Decks"}),[...new Set(C.map(U=>U.group))].map(U=>(0,d.jsxs)("button",{className:"event",onClick:()=>{A(U),rs(false),window.scrollTo(0,0)},children:[U,(0,d.jsxs)("small",{children:[C.filter(Pe=>Pe.group===U).length," cards"]})]},U)),st("custom").map(U=>(0,d.jsxs)("div",{className:"event",children:[U.name,ns(U)]},U.id))]})]})}function gC(C){let I=C?Zh:$h;return(0,d.jsxs)(d.Fragment,{children:[C&&(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Exam board resources"}),(0,d.jsx)("div",{className:"row",children:vt.map((M,T)=>(0,d.jsxs)(na,{href:Xh[T],children:[M," papers & marking"]},M))})]}),pc(C?"paper":"error"),(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:C?"Paper results":"Questions to revisit"}),!I.length&&(0,d.jsx)("p",{children:C?"Record your first score to track progress.":"Save a difficult question and the correction here."}),I.map(M=>(0,d.jsxs)("div",{className:"event",children:[(0,d.jsx)(Gi,{i:M.i}),(0,d.jsxs)("div",{className:"grow",children:[(0,d.jsx)("strong",{children:M.name}),(0,d.jsxs)("small",{children:[vt[M.i]," \xB7 ",M.date]}),(0,d.jsx)("p",{children:C?M.score+" / "+M.max+" \xB7 "+Math.round(M.score/M.max*100)+"% "+M.grade:M.answer})]}),!C&&(0,d.jsx)("button",{className:"soft",onClick:()=>Dt(M.id,{...M,done:!M.done}),children:M.done?"Resolved \u2713":"Mark resolved"}),ns(M)]},M.id))]})]})}function yC(){return(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)("section",{children:[(0,d.jsxs)("h2",{children:[ji(Ht),"% complete \xB7 ",Bo(os)," min studied"]}),(0,d.jsxs)("p",{children:[Zh.length," papers \xB7 ",$h.filter(C=>!C.done).length," open mistakes"]}),dc.map((C,I)=>(0,d.jsxs)("div",{className:"s"+I,children:[(0,d.jsxs)("h3",{children:[vt[I]," \xB7 ",C.filter(M=>!M.done).length," remaining"]}),(0,d.jsxs)("small",{children:[Bo(os.filter(M=>M.i===I))," min studied"]}),["c","p"].map(M=>{let T=zi(C.map(B=>B[M]));return(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)("span",{children:M==="c"?"Confidence":"Practice"}),(0,d.jsx)("progress",{className:"grow",max:"10",value:+T||0}),T,"/10"]},M)})]},I))]}),(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Lowest rated topics"}),(0,d.jsx)("p",{children:"Ranked by mean score. Unrated fields are excluded."}),!hc.length&&(0,d.jsx)("p",{children:"Rate topics in your subject checklists to see suggestions."}),hc.slice(0,10).map(C=>(0,d.jsxs)("button",{className:"event",onClick:()=>Ki(C),children:[(0,d.jsx)(Gi,{i:C.i}),(0,d.jsx)("span",{className:"grow",children:C.name}),zi([C.c,C.p]),"/10"]},C.id))]})]})}return(0,d.jsxs)("div",{className:(g?"app dark":"app light")+" spaceWorld"+(f===0?" spaceHome":""),children:[d.jsx(SpaceScene,{variant:f===0?"background":"stars"},f===0?"hole":"stars"),S&&(0,d.jsx)("div",{className:"overlay","aria-hidden":"true",onClick:()=>L(false)}),(0,d.jsxs)("aside",{ref:lc,id:"hub-navigation","aria-label":"Main navigation",className:S?"open":"",children:[(0,d.jsxs)("div",{className:"brand",children:[(0,d.jsx)(SpaceMark,{}),(0,d.jsx)("span",{children:"Home"}),(0,d.jsx)("button",{className:"drawer-close","aria-label":"Close navigation",onClick:()=>L(false),children:(0,d.jsx)(hn,{})})]}),[0,11,4,13].map(Qi),(0,d.jsx)("small",{children:"REVISION"}),[16,7,8,9,10].map(Qi),(0,d.jsx)("small",{children:"STUDY TOOLS"}),[1,2,3,5,6].map(Qi),(0,d.jsx)("div",{className:"bottom",children:Qi(15)})]}),(0,d.jsxs)("main",{inert:S?true:void 0,children:[(0,d.jsxs)("header",{children:[(0,d.jsx)("button",{ref:oC,className:"burger","aria-label":"Open navigation","aria-expanded":S,"aria-controls":"hub-navigation",onClick:()=>L(true),children:(0,d.jsx)(ms,{})}),(0,d.jsxs)("h2",{ref:nC,tabIndex:-1,children:[(0,d.jsx)(SpaceMark,{})," Home"]}),(0,d.jsx)("div",{className:"grow"}),u&&y?d.jsx(HomeCommands,{go:we,db:i,save:Dt,now:y,today:St,items:ap.filter(v=>!v.done),cards:o,events:Po,openDrawer:L}):null,h&&(0,d.jsx)("button",{onClick:Wh,children:h}),Oo.button(()=>we(15)),rt>0?(0,d.jsxs)("button",{onClick:()=>we(6),children:[(0,d.jsx)(Na,{}),Jh]}):(0,d.jsxs)("span",{className:"today",children:[(0,d.jsx)(hs,{size:17}),y?Hi(St,{weekday:"short",day:"numeric",month:"long",year:"numeric"}):""]}),(0,d.jsx)("button",{"aria-label":"Switch theme",onClick:()=>{m(!g);try{localStorage.setItem("home-theme-"+t.id,g?"light":"dark")}catch{}},children:g?(0,d.jsx)(cn,{}):(0,d.jsx)(en,{})}),(0,d.jsx)("b",{className:"avatar",children:i.profile?.name?.slice(0,2).toUpperCase()||"H"})]}),(0,d.jsxs)("article",{className:"page-content view-"+oc[f],children:[f!==0&&f!==16&&(0,d.jsxs)("h1",{className:"page-heading",children:[Fi[f],(0,d.jsx)("em",{children:"."})]}),u&&y?f===0?fC():f===16?hC():f===15?dC():f===12?d.jsx(TaraView,{db:i,data:i.t97_1,save:Dt,now:y,today:St}):f===11?(0,d.jsx)(HubTodoSurface,{db:i,save:patch=>Oo.change(patch),today:St}):f>=11?cC(["task","note","uni","link"][f-11]):f>=7?pC(f-7):f===1?(0,d.jsxs)(d.Fragment,{children:[d.jsx(FormulaRecall,{db:i,save:Dt,today:St}),(0,d.jsx)(Ic,{cards:o,sets:i.t98_1?.sets||[],save:Dt,local:mC,preferHub:!!N||!!z.length,topic:parseInt(N)})]}):f===2||f===3?gC(f===2):f===4?(0,d.jsxs)(d.Fragment,{children:[d.jsx(HomeExams,{events:Po,today:St,db:i,save:Dt}),(0,d.jsx)(HubMonthCalendar,{db:i,today:St,hubEvents:fc,save:Dt}),pc("event"),(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Exams & deadlines"}),(0,d.jsx)("p",{children:uc.length?"Confirm your Physics practical variant, start times and same-session arrangements with school.":"Import your saved calendar via Settings or add an event."}),Uo(Po),(0,d.jsxs)("details",{children:[(0,d.jsx)("summary",{children:"Past dates"}),Uo(fc.filter(C=>C.date<St))]})]})]}):f===5?yC():(0,d.jsxs)(d.Fragment,{children:[tp(true),(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Study history"}),(0,d.jsxs)("p",{children:[Bo(os)," minutes completed"]}),os.map(C=>(0,d.jsxs)("div",{className:"event",children:[C.date," \xB7 ",vt[C.i]," \xB7 ",C.minutes," min ",ns(C)]},C.id))]})]}):(0,d.jsx)("p",{children:h==="Reload"?"Could not load your saved progress. Use Reload to try again.":"Loading study plan\u2026"})]},f)]}),(0,d.jsxs)("nav",{className:"mobile-nav","aria-label":"Quick navigation",inert:S?true:void 0,children:[[0,11,16,12,1,4].map(lC),(0,d.jsxs)("button",{className:[0,11,16,12,1,4].includes(f)?"":"active","aria-label":"More pages","aria-expanded":S,"aria-controls":"hub-navigation",onClick:()=>L(true),children:[(0,d.jsx)(ms,{size:23}),(0,d.jsx)("span",{children:"More"})]})]})]})}(0,JS.createRoot)(document.getElementById("root")).render((0,d.jsx)(Gh,{component:$S,art:ZS}))})();
+}function hC(){let C=new Date(y).getHours();return(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)("div",{className:"intro",children:[(0,d.jsxs)("div",{children:[(0,d.jsx)("span",{className:"kicker",children:"A levels \xB7 Summer 2027"}),(0,d.jsxs)("h1",{children:["Revision overview",(0,d.jsx)("em",{children:"."})]})]}),(0,d.jsxs)("button",{className:"primary",onClick:()=>Ki(vr),children:[(0,d.jsx)(jo,{}),Xi?"Continue revision":"Start revising"]})]}),(0,d.jsxs)("section",{className:"overview",children:[(0,d.jsxs)("div",{children:[(0,d.jsxs)("b",{children:[ji(Ht),"%"]}),(0,d.jsxs)("span",{children:[Xi," of ",Ht.length," topics complete"]})]}),(0,d.jsx)("progress",{value:Xi,max:Ht.length,"aria-label":"Overall progress"}),(0,d.jsxs)("small",{children:[Bo(os.filter(I=>I.date===St))," min studied today"]})]}),(0,d.jsxs)("div",{className:"row section",children:[(0,d.jsx)("h2",{children:"My subjects"}),(0,d.jsx)("button",{className:"text",onClick:()=>we(5),children:"View analytics"})]}),(0,d.jsx)("div",{className:"grid",children:dc.map((I,M)=>(0,d.jsxs)("button",{className:"subject s"+M,onClick:()=>we(M+7),children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)(Gi,{i:M}),(0,d.jsxs)("b",{children:[ji(I),"%"]})]}),(0,d.jsx)("h3",{children:vt[M]}),(0,d.jsx)("small",{children:YS[M]}),(0,d.jsx)("progress",{value:ji(I),max:"100","aria-label":"Topics completed"}),(0,d.jsxs)("small",{children:[I.filter(T=>T.done).length," of ",I.length," topics complete"]})]},M))}),(0,d.jsxs)("div",{className:"split",children:[(0,d.jsxs)("section",{children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)("h2",{children:"Upcoming dates"}),(0,d.jsx)("button",{className:"text",onClick:()=>we(4),children:"View calendar"})]}),Uo(Po.slice(0,4)),!Po.length&&(0,d.jsx)("p",{children:"No upcoming dates."})]}),tp()]}),(0,d.jsxs)("section",{className:"row",children:[(0,d.jsxs)("div",{children:[(0,d.jsxs)("small",{children:["Suggested topic \xB7 ",vt[vr.i]]}),(0,d.jsx)("h3",{children:vr.name})]}),(0,d.jsx)("button",{className:"soft",onClick:()=>Ki(vr),children:"Review topic"})]})]})}function pC(C){let I=dc[C],M=I.filter(B=>(!_||B.group===_)&&(B.name.toLowerCase().includes(E.toLowerCase())||C===1&&kp(B.id,E))),T=[...new Set(I.map(B=>B.group))];return(0,d.jsxs)("div",{className:"s"+C,children:[(0,d.jsxs)("section",{children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)(Gi,{i:C}),(0,d.jsxs)("div",{className:"grow",children:[(0,d.jsx)("h2",{children:YS[C]}),(0,d.jsxs)("small",{children:[I.filter(B=>B.done).length," of ",I.length," completed"]})]}),(0,d.jsx)(na,{href:r[C],children:"Specification"}),(0,d.jsx)(na,{href:Xh[C],children:"Past papers"})]}),(0,d.jsx)("progress",{value:ji(I),max:"100","aria-label":"Topics completed"})]}),C===1&&(0,d.jsx)(Rp,{db:i}),C<2&&(0,d.jsx)("section",{children:(0,d.jsxs)("details",{children:[(0,d.jsx)("summary",{children:"Formula reminders"}),(C?["De Moivre  \xB7  (cos \u03B8 + i sin \u03B8)\u207F = cos(n\u03B8) + i sin(n\u03B8)","Hyperbolic identity  \xB7  cosh\xB2x \u2212 sinh\xB2x = 1","Inverse matrix  \xB7  A\u207B\xB9 = adj(A) / det(A), for det(A) \u2260 0","Maclaurin polynomial  \xB7  \u03A3 f\u207D\u02B3\u207E(0)x\u02B3 / r! for r = 0 to n"]:["Product rule  \xB7  (uv)\u2032 = u\u2032v + uv\u2032","Chain rule  \xB7  dy/dx = (dy/du)(du/dx)","Cosine rule  \xB7  a\xB2 = b\xB2 + c\xB2 \u2212 2bc cos A","Constant acceleration  \xB7  v\xB2 = u\xB2 + 2as"]).map(B=>(0,d.jsx)("p",{children:B},B))]})}),C===3&&(0,d.jsxs)("section",{children:[(0,d.jsx)("h3",{children:"Portfolio & prototype"}),(0,d.jsx)("p",{children:"Final hand-in dates await school confirmation. Add them in Calendar."}),Uo(cc)]}),(0,d.jsxs)("div",{className:"row filters",children:[(0,d.jsx)("input",{className:"grow","aria-label":"Search topics",placeholder:C===1?"Search topics or videos":"Search topics",type:"search",value:E,onChange:B=>P(B.target.value)}),(0,d.jsxs)(as,{"aria-label":"Topic section",value:_,onChange:B=>b(B.target.value),children:[(0,d.jsx)("option",{value:"",children:"All sections"}),T.map(B=>(0,d.jsx)("option",{children:B},B))]}),(0,d.jsx)("button",{className:"soft",onClick:()=>{b(""),P("")},children:"Show all"})]}),!M.length&&(0,d.jsx)("p",{children:"No matching topics."}),T.map(B=>{let De=M.filter(U=>U.group===B);return De.length>0&&(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:B}),De.map(U=>{function Pe(ot){Dt(U.id,{...i[U.id],...ot})}let is=C===2&&o.find(ot=>parseInt(ot.group)===parseInt(U.name));return(0,d.jsxs)("div",{className:"topic",children:[(0,d.jsx)("input",{type:"checkbox",checked:U.done,"aria-label":U.name,onChange:ot=>Pe({done:ot.target.checked})}),(0,d.jsxs)("div",{className:"grow",children:[(0,d.jsx)("strong",{children:U.name}),(0,d.jsxs)("div",{className:"links",children:[U.links.map(([ot,No])=>(0,d.jsx)(na,{href:No,children:ot},No)),is&&(0,d.jsx)("button",{className:"text",onClick:()=>{A(is.group),Ce([]),rs(false),we(1)},children:i.t98_1?.sets?.some(x2=>x2.topic===parseInt(is.group))?"Quizlet":"Flashcards"})]})]}),["c","p"].map(ot=>(0,d.jsxs)("div",{children:[(0,d.jsx)("small",{children:ot==="c"?"Confidence":"Practice"}),(0,d.jsxs)(as,{"aria-label":ot==="c"?"Confidence":"Practice",value:U[ot],onChange:No=>Pe({[ot]:No.target.value}),children:[(0,d.jsx)("option",{value:"",children:"\u2014"}),Array.from({length:11},(No,mc)=>(0,d.jsxs)("option",{value:mc,children:[mc,"/10"]},mc))]})]},ot)),C===1&&(0,d.jsx)(Tp,{topic:U,patch:Pe})]},U.id)})]},B)})]})}function pc(C){let I=C==="paper",M=C==="event",T=C==="custom";return tC?(0,d.jsxs)("form",{onSubmit:B=>{B.preventDefault();let De=Object.fromEntries(new FormData(B.target));if(I&&+De.score>+De.max)return alert("Check the total marks.");Dt(C+Date.now(),{...De,i:ic}),Ro(false),T&&(A("My cards \xB7 "+vt[ic]),rs(false),Ce([]))},children:[!M&&(0,d.jsx)(as,{"aria-label":"Subject",value:ic,onChange:B=>aC(+B.target.value),children:ep()}),(0,d.jsx)("input",{"aria-label":M?"Event title":I?"Paper name and year":T?"Question":"Question or topic",name:"name",required:true,maxLength:"180",placeholder:M?"Event title":I?"Paper name and year":T?"Question":"Question or topic"}),!T&&(0,d.jsx)("input",{"aria-label":"Date",required:true,type:"date",name:"date",defaultValue:St}),I?(0,d.jsxs)(d.Fragment,{children:[(0,d.jsx)("input",{"aria-label":"Marks earned",type:"number",placeholder:"Marks earned",min:"0",max:"1000",name:"score",required:true}),(0,d.jsx)("input",{"aria-label":"Total marks",type:"number",placeholder:"Total marks",min:"1",max:"1000",name:"max",required:true}),(0,d.jsx)("input",{"aria-label":"Grade or boundary notes",name:"grade",maxLength:"150",placeholder:"Grade or boundary notes"})]}):!M&&(0,d.jsx)("textarea",{"aria-label":T?"Answer":"Correction",name:"answer",required:true,maxLength:5e3,placeholder:T?"Answer":"What went wrong and how to solve it"}),(0,d.jsx)("button",{className:"primary",children:"Save"}),(0,d.jsx)("button",{type:"button",onClick:()=>Ro(false),children:"Cancel"})]}):(0,d.jsxs)("button",{className:"primary",onClick:()=>Ro(true),children:[(0,d.jsx)(Ua,{}),M?"Add event":I?"Log paper":T?"Add card":"Add mistake"]})}function mC(){let C=[...o,...st("custom").map(U=>({...U,group:"My cards \xB7 "+vt[U.i]}))],I=C.filter(U=>!N||U.group===N),M=I.filter(U=>!i[U.id]?.due||i[U.id].due<=St).sort((a,b)=>(i[a.id]?.due||"9999").localeCompare(i[b.id]?.due||"9999")),T=C.find(U=>U.id===z[0]);function B(U){Ce(U.map(Pe=>Pe.id)),ke(false),rs(false)}function De(U){let Pe=T.id;U=homeInterval(i[Pe],U);Dt(Pe,{...i[Pe],interval:U,due:nc(Date.now()+WS*U),count:(i[Pe]?.count||0)+1});let is=z.slice(1);U||is.push(Pe),Ce(is),ke(false),rs(!is.length)}return(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsxs)(as,{"aria-label":"Flashcard deck",value:N,onChange:U=>{A(U.target.value),B([])},children:[(0,d.jsx)("option",{value:"",children:"All decks"}),[...new Set(C.map(U=>U.group))].map(U=>(0,d.jsxs)("option",{value:U,children:[U.startsWith("My")?"":"Physics \xB7 ",U]},U))]}),pc("custom")]}),(0,d.jsx)("section",{className:"flash","aria-live":"polite",children:T?(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)("small",{children:T.group}),(0,d.jsxs)("span",{className:"pill",children:[z.length," left"]})]}),(0,d.jsx)("h1",{children:T.name}),Ge?(0,d.jsxs)(d.Fragment,{children:[(0,d.jsx)("p",{className:"card-answer",children:T.answer}),T.key&&(0,d.jsx)("p",{className:"hint",children:T.key}),(0,d.jsx)("div",{className:"row center",children:T.urls?.filter(Boolean).map((U,Pe)=>(0,d.jsx)(na,{href:U,children:U.includes("syllabus")?"Syllabus":"Mark scheme "+(Pe+1)},U))}),(0,d.jsx)("div",{className:"row center grades",children:[0,1,3,7].map((U,Pe)=>(0,d.jsx)("button",{className:Pe===2?"primary":"soft",onClick:()=>De(U),children:["Again","Hard","Good","Easy"][Pe]+(U?" · "+homeInterval(i[T.id],U)+"d":"")},U))})]}):(0,d.jsx)("button",{className:"primary",onClick:()=>ke(true),children:"Reveal answer"}),(0,d.jsx)("p",{children:(0,d.jsx)("button",{onClick:()=>B([]),children:"End session"})})]}):(0,d.jsxs)(d.Fragment,{children:[(0,d.jsx)(zt,{size:42}),(0,d.jsx)("h1",{children:Oa?"Session complete":N||"Study flashcards"}),(0,d.jsxs)("p",{children:[M.length," new or due \xB7 ",I.length," cards"]}),(0,d.jsxs)("div",{className:"row center",children:[(0,d.jsxs)("button",{className:"primary",disabled:!M.length,onClick:()=>B(M.slice(0,20)),children:["Study ",Math.min(20,M.length)," cards"]}),(0,d.jsx)("button",{className:"soft",onClick:()=>B(I),children:"Review all"})]}),(0,d.jsx)("p",{children:"Again retries now. Good and Easy increase the time between reviews as you remember each card."})]})}),!T&&(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Decks"}),[...new Set(C.map(U=>U.group))].map(U=>(0,d.jsxs)("button",{className:"event",onClick:()=>{A(U),rs(false),window.scrollTo(0,0)},children:[U,(0,d.jsxs)("small",{children:[C.filter(Pe=>Pe.group===U).length," cards"]})]},U)),st("custom").map(U=>(0,d.jsxs)("div",{className:"event",children:[U.name,ns(U)]},U.id))]})]})}function gC(C){let I=C?Zh:$h;return(0,d.jsxs)(d.Fragment,{children:[C&&(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Exam board resources"}),(0,d.jsx)("div",{className:"row",children:vt.map((M,T)=>(0,d.jsxs)(na,{href:Xh[T],children:[M," papers & marking"]},M))})]}),pc(C?"paper":"error"),(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:C?"Paper results":"Questions to revisit"}),!I.length&&(0,d.jsx)("p",{children:C?"Record your first score to track progress.":"Save a difficult question and the correction here."}),I.map(M=>(0,d.jsxs)("div",{className:"event",children:[(0,d.jsx)(Gi,{i:M.i}),(0,d.jsxs)("div",{className:"grow",children:[(0,d.jsx)("strong",{children:M.name}),(0,d.jsxs)("small",{children:[vt[M.i]," \xB7 ",M.date]}),(0,d.jsx)("p",{children:C?M.score+" / "+M.max+" \xB7 "+Math.round(M.score/M.max*100)+"% "+M.grade:M.answer})]}),!C&&(0,d.jsx)("button",{className:"soft",onClick:()=>Dt(M.id,{...M,done:!M.done}),children:M.done?"Resolved \u2713":"Mark resolved"}),ns(M)]},M.id))]})]})}function yC(){return(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)("section",{children:[(0,d.jsxs)("h2",{children:[ji(Ht),"% complete \xB7 ",Bo(os)," min studied"]}),(0,d.jsxs)("p",{children:[Zh.length," papers \xB7 ",$h.filter(C=>!C.done).length," open mistakes"]}),dc.map((C,I)=>(0,d.jsxs)("div",{className:"s"+I,children:[(0,d.jsxs)("h3",{children:[vt[I]," \xB7 ",C.filter(M=>!M.done).length," remaining"]}),(0,d.jsxs)("small",{children:[Bo(os.filter(M=>M.i===I))," min studied"]}),["c","p"].map(M=>{let T=zi(C.map(B=>B[M]));return(0,d.jsxs)("div",{className:"row",children:[(0,d.jsx)("span",{children:M==="c"?"Confidence":"Practice"}),(0,d.jsx)("progress",{className:"grow",max:"10",value:+T||0}),T,"/10"]},M)})]},I))]}),(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Lowest rated topics"}),(0,d.jsx)("p",{children:"Ranked by mean score. Unrated fields are excluded."}),!hc.length&&(0,d.jsx)("p",{children:"Rate topics in your subject checklists to see suggestions."}),hc.slice(0,10).map(C=>(0,d.jsxs)("button",{className:"event",onClick:()=>Ki(C),children:[(0,d.jsx)(Gi,{i:C.i}),(0,d.jsx)("span",{className:"grow",children:C.name}),zi([C.c,C.p]),"/10"]},C.id))]})]})}return(0,d.jsxs)("div",{className:(g?"app dark":"app light")+" spaceWorld"+(f===0?" spaceHome":""),children:[d.jsx(SpaceScene,{variant:f===0?"background":"stars"},f===0?"hole":"stars"),S&&(0,d.jsx)("div",{className:"overlay","aria-hidden":"true",onClick:()=>L(false)}),(0,d.jsxs)("aside",{ref:lc,id:"hub-navigation","aria-label":"Main navigation",className:S?"open":"",children:[(0,d.jsxs)("div",{className:"brand",children:[(0,d.jsx)(SpaceMark,{}),(0,d.jsx)("span",{children:"Home"}),(0,d.jsx)("button",{className:"drawer-close","aria-label":"Close navigation",onClick:()=>L(false),children:(0,d.jsx)(hn,{})})]}),[0,11,4,13].map(Qi),(0,d.jsx)("small",{children:"REVISION"}),[16,7,8,9,10].map(Qi),(0,d.jsx)("small",{children:"STUDY TOOLS"}),[1,2,3,5,6].map(Qi),(0,d.jsx)("div",{className:"bottom",children:Qi(15)})]}),(0,d.jsxs)("main",{inert:S?true:void 0,children:[(0,d.jsxs)("header",{children:[(0,d.jsx)("button",{ref:oC,className:"burger","aria-label":"Open navigation","aria-expanded":S,"aria-controls":"hub-navigation",onClick:()=>L(true),children:(0,d.jsx)(ms,{})}),(0,d.jsxs)("h2",{ref:nC,tabIndex:-1,children:[(0,d.jsx)(SpaceMark,{})," Home"]}),(0,d.jsx)("div",{className:"grow"}),u&&y?d.jsx(HomeCommands,{go:we,db:i,save:Dt,now:y,today:St,items:ap.filter(v=>!v.done),cards:o,events:Po,openDrawer:L}):null,h&&(0,d.jsx)("button",{onClick:Wh,children:h}),Oo.button(()=>we(15)),rt>0?(0,d.jsxs)("button",{onClick:()=>we(6),children:[(0,d.jsx)(Na,{}),Jh]}):(0,d.jsxs)("span",{className:"today",children:[(0,d.jsx)(hs,{size:17}),y?Hi(St,{weekday:"short",day:"numeric",month:"long",year:"numeric"}):""]}),(0,d.jsx)("button",{"aria-label":"Switch theme",onClick:()=>{m(!g);try{localStorage.setItem("home-theme-"+t.id,g?"light":"dark")}catch{}},children:g?(0,d.jsx)(cn,{}):(0,d.jsx)(en,{})}),(0,d.jsx)("b",{className:"avatar",children:i.profile?.name?.slice(0,2).toUpperCase()||"H"})]}),(0,d.jsxs)("article",{className:"page-content view-"+oc[f],children:[f!==0&&f!==16&&(0,d.jsxs)("h1",{className:"page-heading",children:[Fi[f],(0,d.jsx)("em",{children:"."})]}),u&&y?f===0?fC():f===16?hC():f===15?dC():f===12?d.jsx(TaraView,{db:i,data:i.t97_1,save:Dt,now:y,today:St}):f===11?(0,d.jsx)(HubTodoSurface,{db:i,save:patch=>Oo.change(patch),today:St}):f>=11?cC(["task","note","uni","link"][f-11]):f>=7?pC(f-7):f===1?(0,d.jsxs)(d.Fragment,{children:[d.jsx("div",{className:"row formulaJump",children:d.jsx("button",{className:"soft",onClick:()=>{let el=document.getElementById("homeFormula");el?.scrollIntoView({behavior:"smooth",block:"start"});el?.focus({preventScroll:true})},children:"Formula recall ↓"})}),(0,d.jsx)(Ic,{cards:o,sets:i.t98_1?.sets||[],save:Dt,local:mC,preferHub:!!N||!!z.length,topic:parseInt(N)}),d.jsx(FormulaRecall,{db:i,save:Dt,today:St})]}):f===2||f===3?gC(f===2):f===4?(0,d.jsxs)(d.Fragment,{children:[d.jsx(HomeExams,{events:Po,today:St,db:i,save:Dt}),(0,d.jsx)(HubMonthCalendar,{db:i,today:St,hubEvents:fc,save:Dt}),pc("event"),(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Exams & deadlines"}),(0,d.jsx)("p",{children:uc.length?"Confirm your Physics practical variant, start times and same-session arrangements with school.":"Import your saved calendar via Settings or add an event."}),Uo(Po),(0,d.jsxs)("details",{children:[(0,d.jsx)("summary",{children:"Past dates"}),Uo(fc.filter(C=>C.date<St))]})]})]}):f===5?yC():(0,d.jsxs)(d.Fragment,{children:[tp(true),(0,d.jsxs)("section",{children:[(0,d.jsx)("h2",{children:"Study history"}),(0,d.jsxs)("p",{children:[Bo(os)," minutes completed"]}),os.map(C=>(0,d.jsxs)("div",{className:"event",children:[C.date," \xB7 ",vt[C.i]," \xB7 ",C.minutes," min ",ns(C)]},C.id))]})]}):(0,d.jsx)("p",{children:h==="Reload"?"Could not load your saved progress. Use Reload to try again.":"Loading study plan\u2026"})]},f)]}),(0,d.jsxs)("nav",{className:"mobile-nav","aria-label":"Quick navigation",inert:S?true:void 0,children:[[0,11,16,12,1,4].map(lC),(0,d.jsxs)("button",{className:[0,11,16,12,1,4].includes(f)?"":"active","aria-label":"More pages","aria-expanded":S,"aria-controls":"hub-navigation",onClick:()=>L(true),children:[(0,d.jsx)(ms,{size:23}),(0,d.jsx)("span",{children:"More"})]})]})]})}(0,JS.createRoot)(document.getElementById("root")).render((0,d.jsx)(Gh,{component:$S,art:ZS}))})();
 </script></body></html>
