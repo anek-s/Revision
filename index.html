@@ -658,6 +658,33 @@ html:has(.app.spaceHome),body:has(.app.spaceHome){height:100%;overflow:hidden;ov
 @media(max-width:740px){.app .formulaStudy{padding:13px;scroll-margin-top:76px}.formulaFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.formulaChoices{grid-template-columns:1fr}.app .formulaOption{min-height:58px}.formulaMeaning{padding:10px 12px}.formulaVariables{font-size:11px}.app .formulaFace{padding:22px 4%}}
 @media(max-width:400px){.formulaFilters{grid-template-columns:1fr 1fr}.formulaFilter select{font-size:13px;padding:9px 6px}.formulaSources a{font-size:11px}}
 
+
+/* Textbook-quality equation typography, including stacked fractions. */
+.formulaEquation,.formulaWords{max-width:100%;width:100%;text-align:center;overflow-x:auto;overflow-y:visible;padding:4px 0 7px}
+.formulaEquation{font-family:"STIX Two Math","Cambria Math","STIXGeneral","Times New Roman",serif;font-weight:400;font-size:clamp(29px,4.8vw,50px);line-height:1.45;letter-spacing:normal}
+.formulaWords{font-family:inherit;font-size:clamp(14px,2.15vw,20px);font-weight:500;line-height:1.4}
+.eqMath{display:inline-block;max-width:none;white-space:nowrap;vertical-align:middle;line-height:1.32;font-weight:inherit;overflow-wrap:normal}
+.eqRow{display:inline-flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;vertical-align:middle}
+.eqVariable{font-style:italic;letter-spacing:.015em}
+.eqToken,.eqFunction,.eqPlain{font-style:normal}
+.eqEquals,.eqOperator{display:inline-flex;align-items:center;padding:0 .15em;font-style:normal}
+.eqFraction{display:inline-grid;grid-template-rows:auto auto;justify-items:stretch;align-items:center;vertical-align:middle;white-space:nowrap;min-width:.62em;margin:0 .08em;font-size:.88em;line-height:1.2;text-align:center}
+.eqNumerator{display:flex;align-items:center;justify-content:center;padding:.1em .16em .12em;border-bottom:1.5px solid currentColor;min-width:0}
+.eqDenominator{display:flex;align-items:center;justify-content:center;padding:.12em .16em .08em;min-width:0}
+.eqPower{display:inline-block;white-space:nowrap;line-height:1.3;vertical-align:middle}.eqPower>sup{line-height:1.1;vertical-align:super;position:static}
+.eqMath sup,.eqMath sub,.formulaVariables sub,.formulaVariables sup,.formulaMeaning small sub,.formulaMeaning small sup{font-size:.64em;line-height:0;position:relative;vertical-align:baseline;font-style:normal}
+.eqMath sup,.formulaVariables sup,.formulaMeaning small sup{top:-.57em}
+.eqMath sub,.formulaVariables sub,.formulaMeaning small sub{bottom:-.25em}
+.eqRoot{display:inline-flex;align-items:center;white-space:nowrap}
+.eqRadical{font-size:1.36em;line-height:1;font-style:normal;align-self:stretch;display:flex;align-items:center;transform:translateX(.025em)}
+.eqRadicand{border-top:1.5px solid currentColor;padding:.08em .09em 0;display:inline-flex;align-items:center;line-height:1.2}
+.eqWords{font-style:normal}.eqWords .eqText{font-style:normal}.eqWordOp{font-size:.88em;margin:0 .23em}
+.formulaOption strong{font-family:"STIX Two Math","Cambria Math","STIXGeneral","Times New Roman",serif;font-weight:400;min-width:0;max-width:100%;overflow-x:auto;font-size:clamp(22px,2.8vw,30px);padding:.15em 0 .24em;line-height:1.5;flex:1}
+.formulaOption .eqMath{max-width:none;white-space:nowrap}
+.formulaChoice .formulaFeedback{min-width:0;max-width:100%}
+.formulaFeedback .formulaEquation,.formulaFeedback .formulaWords{min-width:0}
+@media(max-width:740px){.formulaEquation{font-size:clamp(25px,6.3vw,37px)}.formulaWords{font-size:clamp(13px,3.4vw,17px)}.formulaOption strong{font-size:clamp(20px,5vw,27px)}}
+
 </style></head><body><div id="root"></div><script>
 /* Vendored Anime.js v3.2.2 — https://github.com/juliangarnier/anime/tree/v3.2.2
 The MIT License
@@ -2302,7 +2329,7 @@ const formulaVars=Object.fromEntries((
 "massSum|mₛ|sum of separate nucleon masses|kg|Total mass of the constituent nucleons when separated.\n"+
 "massNuc|mₙ|nuclear mass|kg|Mass of the bound nucleus.\n"+
 "bind|Eᵦ|binding energy|J|Energy required to separate a nucleus completely into its individual nucleons.\n"+
-"bindPer|Eᵦ/A|binding energy per nucleon|J|Binding energy divided by nucleon number.\n"+
+"bindPer|Ēᵦ|binding energy per nucleon|J|Binding energy divided by nucleon number.\n"+
 "activity|A|activity|Bq|Number of nuclear decays per unit time.\n"+
 "decay|λ|decay constant|s⁻¹|Probability of decay of a particular nucleus per unit time.\n"+
 "half|t½|half-life|s|Time for activity or number of undecayed nuclei to fall to half its original value.\n"+
@@ -2375,15 +2402,28 @@ function exprOptions(rhs,key){
  }
  return formulaShuffle(options,key);
 }
+// One card per distinct equation or relationship. Preserve original card IDs and review history.
+const canonicalFormulae={
+ "SUVAT: no time":["v^2","u^2+2*acc*s"],
+ "Constructive interference path difference":["dist","order*wave"],
+ "Diffraction grating":["spacing*sin(theta)","order*wave"],
+ "Resistors in parallel":["1/res","1/res1+1/res2"],
+ "Ideal gas law (moles)":["press*vol","moles*Rgas*temp"],
+ "Ideal gas law (molecules)":["press*vol","count*kB*temp"],
+ "Capacitors in series":["1/cap","1/cap1+1/cap2"],
+ "Wien displacement law":["peakW*temp","wien"],
+ "Photon from atomic transition":["h*freq","upper-lower"],
+ "Photoelectric equation":["h*freq","workF+maxEk"],
+ "SHM speed against displacement":["vel","±omega*sqrt(ampX^2-disp^2)"]
+};
 function formulaGroup(topic,title,flag,note,keys,exprs){
  const groupId=formulaFamilies.length;formulaFamilies.push({topic,title,flag});
- keys.forEach((key,j)=>{
- const v=formulaVars[key],rhs=exprs[j];if(!v||!rhs)throw Error("Invalid formula: "+title+" "+key);
- const legacy=legacyFormulaIds[title],id=legacy!==undefined&&j===0?"t92_"+legacy:"t92_"+(1000+groupId*20+j);
- let symbols=keys.filter((x,k)=>k!==j).map(x=>formulaVars[x].sym).join(", ");
- const ans=v.sym+" = "+formulaText(rhs),words=v.name+" = "+formulaText(rhs,true);
- physicsCards.push({id,topic:"Physics",section:topic,family:title,q:"Find "+v.name+" ("+v.sym+")",prompt:"Using "+symbols+".",ans,words,definition:v.def,unit:v.unit,quantity:v.name,flag:flag==="G"?"Given in exam":flag==="D"?"Derived / useful":"Learn",note,variables:keys.map(k=>formulaVars[k]),raw:rhs,rawOptions:exprOptions(rhs,id),keys,answerKey:key,options:exprOptions(rhs,id).map(x=>v.sym+" = "+formulaText(x))});
- });
+ const key=keys[0],v=formulaVars[key],original=exprs[0];if(!v||!original)throw Error("Invalid formula: "+title);
+ const [lhs,rhs]=canonicalFormulae[title]||[key,original];
+ const legacy=legacyFormulaIds[title],id=legacy!==undefined?"t92_"+legacy:"t92_"+(1000+groupId*20);
+ const ans=formulaText(lhs)+" = "+formulaText(rhs),words=formulaText(lhs,true)+" = "+formulaText(rhs,true);
+ const rawOptions=exprOptions(rhs,id);
+ physicsCards.push({id,topic:"Physics",section:topic,family:title,q:title,prompt:"Recall the equation.",ans,words,definition:v.def,unit:v.unit,quantity:v.name,flag:flag==="G"?"Given in exam":flag==="D"?"Derived / useful":"Learn",note,variables:keys.map(k=>formulaVars[k]),raw:rhs,lhs,rawOptions,keys,answerKey:key,options:rawOptions.map(x=>formulaText(lhs)+" = "+formulaText(x))});
 }
 function factor(k,p){return p===1?k:k+"^"+p}
 function productExpression(coef,keys,powers,invert=false){
@@ -2397,11 +2437,9 @@ function productExpression(coef,keys,powers,invert=false){
 }
 function mono(topic,title,flag,note,coef,terms){
  let [out,...rest]=terms.split(" "),keys=rest.map(x=>x.split(":")[0]),powers=rest.map(x=>+(x.split(":")[1]||1));
- let rhs=productExpression(coef,keys,powers);
- let exprs=[rhs,...keys.map((key,j)=>{let remain=keys.filter((_,i)=>i!==j),pp=powers.filter((_,i)=>i!==j),p=powers[j],sign=p<0?-1:1;let base=productExpression(coef,[out,...remain],[sign,...pp.map(x=>-x*sign)],sign>0);p=Math.abs(p);return p===1?base:p===2?"sqrt("+base+")":p===4?"("+base+")^(1/4)":p===3?"("+base+")^(1/3)":"("+base+")^(1/"+p+")"})];
- formulaGroup(topic,title,flag,note,[out,...keys],exprs);
+ formulaGroup(topic,title,flag,note,[out,...keys],[productExpression(coef,keys,powers)]);
 }
-function custom(topic,title,flag,note,keys,expressions){formulaGroup(topic,title,flag,note,keys.split(" "),expressions.split(";"))}
+function custom(topic,title,flag,note,keys,expression){formulaGroup(topic,title,flag,note,keys.split(" "),[expression])}
 function standalone(topic,title,answer,words,definition,flag="L",options=[]){
  let id="t92_"+(1000+formulaFamilies.length*20);formulaFamilies.push({topic,title,flag});
  physicsCards.push({id,topic:"Physics",section:topic,family:title,q:title,ans:answer,words,definition,unit:"",quantity:title,flag:flag==="G"?"Given in exam":flag==="D"?"Derived / useful":"Learn",note:"",variables:[],options:options.length===3?formulaShuffle([answer,...options],id):[]});
@@ -2409,14 +2447,14 @@ function standalone(topic,title,answer,words,definition,flag="L",options=[]){
 // Topic 1–11: AS
 mono(1,"Percentage uncertainty","L","Convert from absolute uncertainty using the measured value.", "100","pct unc reading:-1");
 mono(1,"Fractional uncertainty","L","A fractional uncertainty has no unit.","1","frac unc reading:-1");
-custom(1,"Repeated readings: half-range","L","Use half the range of repeated readings as an estimate.","unc hi lo","(hi-lo)/2;2*unc+lo;hi-2*unc");
-custom(1,"Adding absolute uncertainties","L","For sums and differences, absolute uncertainties add.","unc unc1 unc2","unc1+unc2;unc-unc2;unc-unc1");
-custom(1,"Adding fractional uncertainties","L","For a product or quotient, add the fractional uncertainties.","frac frac1 frac2","frac1+frac2;frac-frac2;frac-frac1");
+custom(1,"Repeated readings: half-range","L","Use half the range of repeated readings as an estimate.","unc hi lo","(hi-lo)/2");
+custom(1,"Adding absolute uncertainties","L","For sums and differences, absolute uncertainties add.","unc unc1 unc2","unc1+unc2");
+custom(1,"Adding fractional uncertainties","L","For a product or quotient, add the fractional uncertainties.","frac frac1 frac2","frac1+frac2");
 mono(1,"Uncertainty in a power","L","Use the magnitude of the exponent for uncertainty.","1","frac powerN frac1");
-custom(1,"Perpendicular vector components","L","Pythagoras; positive magnitudes. Here F is the resultant, Δx and Δy represent perpendicular components.","F dx dy","sqrt(dx^2+dy^2);sqrt(F^2-dy^2);sqrt(F^2-dx^2)");
-custom(1,"Horizontal vector component","D","Angle is measured from the horizontal.","dx F theta","F*cos(theta);dx/cos(theta);acos(dx/F)");
-custom(1,"Vertical vector component","D","Angle is measured from the horizontal.","dy F theta","F*sin(theta);dy/sin(theta);asin(dy/F)");
-custom(1,"Direction of a vector","D","Choose the correct quadrant from the signs of the components.","theta dy dx","atan(dy/dx);dx*tan(theta);dy/tan(theta)");
+custom(1,"Perpendicular vector components","L","Pythagoras; positive magnitudes. Here F is the resultant, Δx and Δy represent perpendicular components.","F dx dy","sqrt(dx^2+dy^2)");
+custom(1,"Horizontal vector component","D","Angle is measured from the horizontal.","dx F theta","F*cos(theta)");
+custom(1,"Vertical vector component","D","Angle is measured from the horizontal.","dy F theta","F*sin(theta)");
+custom(1,"Direction of a vector","D","Choose the correct quadrant from the signs of the components.","theta dy dx","atan(dy/dx)");
 standalone(1,"SI base units of force","N = kg m s⁻²","newton = kilogram metre per second squared","Use F = ma to derive the unit.","L",["N = kg m² s⁻²","N = kg m s⁻¹","N = kg m⁻¹ s⁻²"]);
 standalone(1,"SI base units of energy","J = kg m² s⁻²","joule = kilogram metre squared per second squared","Use W = Fs.","L",["J = kg m s⁻²","J = kg m² s⁻³","J = kg m⁻¹ s⁻²"]);
 standalone(1,"SI base units of power","W = kg m² s⁻³","watt = joule per second","Power is energy transferred per time.","L",["W = kg m² s⁻²","W = kg m s⁻³","W = kg m⁻² s⁻³"]);
@@ -2426,11 +2464,11 @@ standalone(1,"SI base units of resistance","Ω = kg m² s⁻³ A⁻²","ohm = vo
 standalone(1,"SI prefixes","p: 10⁻¹², n: 10⁻⁹, μ: 10⁻⁶, m: 10⁻³, c: 10⁻², d: 10⁻¹, k: 10³, M: 10⁶, G: 10⁹, T: 10¹²","Pico through tera","A prefix scales the unit; square or cube the conversion factor for areas or volumes.","L",["n: 10⁻⁶, μ: 10⁻⁹, m: 10⁻³","k: 10⁶, M: 10³, G: 10⁹","p: 10⁻⁹, n: 10⁻¹², μ: 10⁻⁶"]);
 mono(2,"Average speed","L","","1","speed dist t:-1");
 mono(2,"Average velocity","L","Includes direction.","1","vel s t:-1");
-custom(2,"Uniform acceleration: velocity and time","L","Constant acceleration; signed velocities.","acc v u t","(v-u)/t;u+acc*t;v-acc*t;(v-u)/acc");
-custom(2,"SUVAT: average velocity","L","Constant acceleration.","s u v t","(u+v)*t/2;2*s/t-v;2*s/t-u;2*s/(u+v)");
-custom(2,"SUVAT: displacement and time","G","Constant acceleration. For time, choose physically valid root(s).","s u acc t","u*t+acc*t^2/2;(s-acc*t^2/2)/t;2*(s-u*t)/t^2;(-u+sqrt(u^2+2*acc*s))/acc");
-custom(2,"SUVAT: no time","G","Constant acceleration. Velocity signs must be chosen from direction; the root shown is positive.","v u acc s","sqrt(u^2+2*acc*s);sqrt(v^2-2*acc*s);(v^2-u^2)/(2*s);(v^2-u^2)/(2*acc)");
-custom(2,"SUVAT: displacement and final velocity","D","Constant acceleration; choose physical root if solving for time.","s v acc t","v*t-acc*t^2/2;(s+acc*t^2/2)/t;2*(v*t-s)/t^2;(v-sqrt(v^2-2*acc*s))/acc");
+custom(2,"Uniform acceleration: velocity and time","L","Constant acceleration; signed velocities.","acc v u t","(v-u)/t");
+custom(2,"SUVAT: average velocity","L","Constant acceleration.","s u v t","(u+v)*t/2");
+custom(2,"SUVAT: displacement and time","G","Constant acceleration. For time, choose physically valid root(s).","s u acc t","u*t+acc*t^2/2");
+custom(2,"SUVAT: no time","G","Constant acceleration. Velocity signs must be chosen from direction; the root shown is positive.","v u acc s","sqrt(u^2+2*acc*s)");
+custom(2,"SUVAT: displacement and final velocity","D","Constant acceleration; choose physical root if solving for time.","s v acc t","v*t-acc*t^2/2");
 mono(2,"Free fall from rest","D","Neglect air resistance. Use displacement magnitude.","0.5","s g t:2");
 standalone(2,"Displacement from a motion graph","s = area under v–t graph","Signed area under a velocity–time graph","Displacement is the change in position in a given direction.","L",["s = gradient of v–t graph","s = area under a–t graph","s = gradient of s–t graph"]);
 standalone(2,"Velocity from a motion graph","v = gradient of s–t graph","Gradient of a displacement–time graph","Instantaneous velocity is the gradient of the tangent.","L",["v = area under s–t graph","v = gradient of v–t graph","v = area under a–t graph from zero only"]);
@@ -2440,7 +2478,7 @@ mono(3,"Linear momentum","L","Momentum is a vector.","1","mom m vel");
 mono(3,"Rate of change of momentum","L","Use average force over time if force changes.","1","Fr dmom t:-1");
 mono(3,"Impulse","L","For constant or mean force; impulse is signed or vectorial.","1","imp Fr t");
 mono(3,"Weight","L","Local value of g.","1","weight m g");
-custom(3,"Change in momentum","L","Constant mass.","dmom m v u","m*(v-u);dmom/(v-u);u+dmom/m;v-dmom/m");
+custom(3,"Change in momentum","L","Constant mass.","dmom m v u","m*(v-u)");
 standalone(3,"Conservation of momentum","Σp_before = Σp_after","Total momentum before interaction equals total momentum afterwards","Applies to an isolated system with no resultant external force.","L",["Σv_before = Σv_after","Σp_before = −Σp_after","ΣEₖ_before = ΣEₖ_after in every collision"]);
 standalone(3,"Elastic collision relative velocities","u₁ − u₂ = v₂ − v₁","Relative speed of approach equals relative speed of separation","In an elastic collision total kinetic energy and momentum are conserved.","L",["u₁ − u₂ = v₁ − v₂","u₁ + u₂ = v₂ − v₁","u₁ − v₂ = u₂ + v₁"]);
 mono(4,"Moment of a force","L","Use perpendicular distance from pivot to line of action.","1","torque F arm");
@@ -2451,7 +2489,7 @@ mono(4,"Hydrostatic pressure difference","G","Density and g assumed uniform.","1
 mono(4,"Upthrust","G","Volume of fluid displaced; use fluid density.","1","buoy rho g vol");
 standalone(4,"Principle of moments","Σ clockwise moments = Σ anticlockwise moments","Total clockwise moment equals total anticlockwise moment","For a body in rotational equilibrium about any point.","L",["Σ clockwise moments = 0 always","Σ forces × speed = 0","Σ clockwise forces = Σ anticlockwise forces"]);
 mono(5,"Work done","L","Displacement is measured in force direction.","1","work F s");
-custom(5,"Work at an angle","D","Angle between force and displacement.","work F s theta","F*s*cos(theta);work/(s*cos(theta));work/(F*cos(theta));acos(work/(F*s))");
+custom(5,"Work at an angle","D","Angle between force and displacement.","work F s theta","F*s*cos(theta)");
 mono(5,"Efficiency from energy output","L","Multiply by 100 for percentage efficiency.","1","eff useE inE:-1");
 mono(5,"Efficiency from power output","L","Multiply by 100 for percentage efficiency.","1","eff useP inP:-1");
 mono(5,"Power","L","","1","power work t:-1");
@@ -2473,10 +2511,10 @@ mono(7,"Phase difference from separation","L","Radian measure; points along dire
 mono(7,"Phase difference from time","L","Radian measure.","2*pi","phase t period:-1");
 mono(7,"Wave intensity","L","Area perpendicular to propagation.","1","inten power area:-1");
 mono(7,"Intensity from point source","D","Isotropic source; no absorption.","1/(4*pi)","inten power radius:-2");
-custom(7,"Intensity and amplitude ratio","L","Same wave medium and frequency.","inten2 inten1 amp2 amp1","inten1*(amp2/amp1)^2;inten2/(amp2/amp1)^2;amp1*sqrt(inten2/inten1);amp2*sqrt(inten1/inten2)");
-custom(7,"Doppler effect: approaching source","G","Stationary observer, approaching source; source speed less than wave speed.","fo fs waveV vs","fs*waveV/(waveV-vs);fo*(waveV-vs)/waveV;fo*vs/(fo-fs);waveV*(1-fs/fo)");
-custom(7,"Doppler effect: receding source","G","Stationary observer, receding source.","fo fs waveV vs","fs*waveV/(waveV+vs);fo*(waveV+vs)/waveV;fo*vs/(fs-fo);waveV*(fs/fo-1)");
-custom(7,"Malus's law","L","Angle between polarisation and transmission axis (0–90°).","inten inten0 theta","inten0*cos(theta)^2;inten/cos(theta)^2;acos(sqrt(inten/inten0))");
+custom(7,"Intensity and amplitude ratio","L","Same wave medium and frequency.","inten2 inten1 amp2 amp1","inten1*(amp2/amp1)^2");
+custom(7,"Doppler effect: approaching source","G","Stationary observer, approaching source; source speed less than wave speed.","fo fs waveV vs","fs*waveV/(waveV-vs)");
+custom(7,"Doppler effect: receding source","G","Stationary observer, receding source.","fo fs waveV vs","fs*waveV/(waveV+vs)");
+custom(7,"Malus's law","L","Angle between polarisation and transmission axis (0–90°).","inten inten0 theta","inten0*cos(theta)^2");
 mono(7,"Oscilloscope time base","D","Divisions spanning one cycle.","1","period divs timebase");
 mono(7,"Oscilloscope amplitude","D","Divisions measured from centre to peak; amplitude in volts.","1","pd divs gain");
 mono(8,"Stationary wave node spacing","L","Adjacent nodes or adjacent antinodes.","0.5","spacing wave");
@@ -2484,9 +2522,9 @@ mono(8,"Stationary wave node–antinode spacing","L","Nearest adjacent node and 
 mono(8,"Fundamental wavelength: two equal ends","D","Both ends nodes or both antinodes; ignore end correction.","2","wave length");
 mono(8,"Fundamental wavelength: one closed end","D","One node and one antinode; ignore end correction.","4","wave length");
 mono(8,"Constructive interference path difference","L","Coherent sources in phase.","1","dist order wave");
-custom(8,"Destructive interference path difference","L","Coherent sources in phase; integer order n.","dist order wave","(order+0.5)*wave;dist/wave-0.5;dist/(order+0.5)");
+custom(8,"Destructive interference path difference","L","Coherent sources in phase; integer order n.","dist order wave","(order+0.5)*wave");
 mono(8,"Double-slit interference","L","Small angles, coherent sources, screen distance large compared with slit separation.","1","fringe wave screen slit:-1");
-custom(8,"Diffraction grating","L","Normal incidence, angle from central maximum; positive order.","spacing order wave theta","order*wave/sin(theta);spacing*sin(theta)/wave;spacing*sin(theta)/order;asin(order*wave/spacing)");
+custom(8,"Diffraction grating","L","Normal incidence, angle from central maximum; positive order.","spacing order wave theta","order*wave/sin(theta)");
 mono(8,"Grating line spacing","L","Lines per metre.","1","spacing lines:-1");
 standalone(8,"Highest diffraction order","nₘₐₓ = floor(d / λ)","Round down the grating spacing divided by wavelength","The sine of the diffraction angle cannot exceed one.","D",["nₘₐₓ = ceil(d / λ)","nₘₐₓ = λ / d","nₘₐₓ = d × λ"]);
 mono(9,"Charge and current","L","","1","charge current t");
@@ -2498,15 +2536,15 @@ mono(9,"Electrical power from current","L","Resistive component.","1","power cur
 mono(9,"Electrical power from voltage","L","Resistive component.","1","power pd:2 res:-1");
 mono(9,"Resistance / Ohm's law","L","Ohmic behaviour requires constant physical conditions.","1","pd current res");
 mono(9,"Resistivity","L","Uniform conductor.","1","res resist length area:-1");
-custom(10,"Terminal potential difference","L","Source delivering current to a load.","pd emf current rint","emf-current*rint;pd+current*rint;(emf-pd)/rint;(emf-pd)/current");
-custom(10,"E.m.f. and total resistance","L","Series circuit with load R and internal resistance r.","emf current res rint","current*(res+rint);emf/(res+rint);emf/current-rint;emf/current-res");
-custom(10,"Resistors in series","G","Two resistors; extend by adding further terms.","res res1 res2","res1+res2;res-res2;res-res1");
-custom(10,"Resistors in parallel","G","Two resistors; reciprocal sums extend to any number.","res res1 res2","res1*res2/(res1+res2);res*res2/(res2-res);res*res1/(res1-res)");
-custom(10,"Potential divider","L","Output measured across R₂; unloaded divider.","vout vin res1 res2","vin*res2/(res1+res2);vout*(res1+res2)/res2;res2*(vin-vout)/vout;vout*res1/(vin-vout)");
-custom(10,"Potentiometer balance","L","Uniform wire and constant current; balance gives zero detector current.","V1 V2 L1 L2","V2*L1/L2;V1*L2/L1;V1*L2/V2;V2*L1/V1");
+custom(10,"Terminal potential difference","L","Source delivering current to a load.","pd emf current rint","emf-current*rint");
+custom(10,"E.m.f. and total resistance","L","Series circuit with load R and internal resistance r.","emf current res rint","current*(res+rint)");
+custom(10,"Resistors in series","G","Two resistors; extend by adding further terms.","res res1 res2","res1+res2");
+custom(10,"Resistors in parallel","G","Two resistors; reciprocal sums extend to any number.","res res1 res2","res1*res2/(res1+res2)");
+custom(10,"Potential divider","L","Output measured across R₂; unloaded divider.","vout vin res1 res2","vin*res2/(res1+res2)");
+custom(10,"Potentiometer balance","L","Uniform wire and constant current; balance gives zero detector current.","V1 V2 L1 L2","V2*L1/L2");
 standalone(10,"Kirchhoff's first law","ΣI_in = ΣI_out","Sum of currents into a junction equals sum out","Conservation of electric charge.","L",["ΣI_in = −ΣI_out","ΣV_in = ΣV_out","ΣI_in = 0 always"]);
 standalone(10,"Kirchhoff's second law","Σ ε = Σ ΔV","Sum of e.m.f.s equals sum of potential drops around a closed loop","Conservation of energy; use signs consistently.","L",["ΣI = ΣR","Σ ε = Σ I","Σ ΔV = Σ R"]);
-custom(11,"Nucleon number","L","","nuc prot neut","prot+neut;nuc-neut;nuc-prot");
+custom(11,"Nucleon number","L","","nuc prot neut","prot+neut");
 mono(11,"Atomic mass unit conversion","D","1 u = 1.66 × 10⁻²⁷ kg (provided).","unitMass","m massU");
 standalone(11,"Alpha decay","(A,Z) → (A−4,Z−2) + α","Nucleon number falls by four and proton number falls by two","An alpha particle is a helium-4 nucleus.","L",["(A,Z) → (A−2,Z−4) + α","(A,Z) → (A,Z−2) + α","(A,Z) → (A−4,Z+2) + α"]);
 standalone(11,"Beta-minus decay","n → p + e⁻ + ν̄ₑ","A neutron becomes a proton, electron and electron antineutrino","Nucleon number unchanged, proton number increases by one.","L",["p → n + e⁻ + ν̄ₑ","n → p + e⁺ + νₑ","n → p + e⁻ + νₑ"]);
@@ -2524,30 +2562,30 @@ mono(12,"Centripetal force (linear speed)","L","Resultant inward force.","1","Fr
 mono(12,"Centripetal force (angular speed)","L","Resultant inward force.","1","Fr m radius omega:2");
 mono(13,"Gravitational field strength","L","Force on a test mass divided by its mass.","1","g F m:-1");
 mono(13,"Newton's law of gravitation","L","Point masses or spherical masses; magnitude.","G","F m1 m2 radius:-2");
-custom(13,"Orbital speed","D","Circular orbit around a spherical mass.","speed M radius","sqrt(G*M/radius);speed^2*radius/G;G*M/speed^2");
-custom(13,"Orbital period","D","Circular orbit around a mass M.","period M radius","2*pi*sqrt(radius^3/(G*M));4*pi^2*radius^3/(G*period^2);(G*M*period^2/(4*pi^2))^(1/3)");
+custom(13,"Orbital speed","D","Circular orbit around a spherical mass.","speed M radius","sqrt(G*M/radius)");
+custom(13,"Orbital period","D","Circular orbit around a mass M.","period M radius","2*pi*sqrt(radius^3/(G*M))");
 mono(13,"Point-mass gravitational field","L","Outside spherical mass; magnitude.","G","g M radius:-2");
 mono(13,"Gravitational potential","G","Zero at infinity; negative for attractive gravity.","-G","gravpot M radius:-1");
 mono(13,"Gravitational potential energy","G","Zero at infinite separation.","-G","ep M m radius:-1");
 mono(13,"Gravitational potential energy change","L","","1","dep m dgravpot");
-custom(14,"Kelvin and Celsius conversion","L","Temperature intervals in kelvin and Celsius are equal.","temp deg","deg+273.15;temp-273.15");
+custom(14,"Kelvin and Celsius conversion","L","Temperature intervals in kelvin and Celsius are equal.","temp deg","deg+273.15");
 mono(14,"Specific heat capacity","L","No change of state; assume constant heat capacity.","1","heat m shc dtemp");
 mono(14,"Specific latent heat","L","Change of state at constant temperature.","1","heat m slh");
 mono(15,"Amount of substance","L","","NA","count moles");
 mono(15,"Ideal gas law (moles)","L","Temperature in kelvin.","Rgas","press moles temp vol:-1");
 mono(15,"Ideal gas law (molecules)","L","Temperature in kelvin.","kB","press count temp vol:-1");
-custom(15,"Boltzmann constant","L","Relates macroscopic and molecular ideal gas constants.","kB Rgas NA","Rgas/NA;kB*NA;Rgas/kB");
+custom(15,"Boltzmann constant","L","Relates macroscopic and molecular ideal gas constants.","kB Rgas NA","Rgas/NA");
 mono(15,"Pressure from kinetic theory","G","Ideal gas, mean square speed.","1/3","press count molecule meanSq vol:-1");
-custom(15,"Root-mean-square molecular speed","L","","rms meanSq","sqrt(meanSq);rms^2");
+custom(15,"Root-mean-square molecular speed","L","","rms meanSq","sqrt(meanSq)");
 mono(15,"Mean molecular kinetic energy","L","Translational kinetic energy of ideal gas molecules.","0.5","meanEk molecule rms:2");
 mono(15,"Mean kinetic energy and temperature","L","Translational kinetic energy of one molecule.","3*kB/2","meanEk temp");
 mono(16,"Gas work at constant pressure","L","Positive work done by gas for positive expansion; work on gas has opposite sign.","1","work press dvol");
-custom(16,"First law of thermodynamics","L","q is heat supplied; W is work done ON system.","dU qheat won","qheat+won;dU-won;dU-qheat");
+custom(16,"First law of thermodynamics","L","q is heat supplied; W is work done ON system.","dU qheat won","qheat+won");
 mono(17,"Angular frequency of oscillation","L","","2*pi","omega period:-1");
 mono(17,"SHM acceleration","G","Acceleration is opposite to displacement.","-1","acc omega:2 disp");
-custom(17,"SHM displacement","L","Starting at equilibrium moving in positive direction; phase angle permits multiple times.","disp ampX omega t","ampX*sin(omega*t);disp/sin(omega*t);asin(disp/ampX)/t;asin(disp/ampX)/omega");
-custom(17,"SHM velocity against time","G","Same zero-phase convention as x = x₀ sin ωt; inverse cosine gives principal solution.","vel vmax omega t","vmax*cos(omega*t);vel/cos(omega*t);acos(vel/vmax)/t;acos(vel/vmax)/omega");
-custom(17,"SHM speed against displacement","G","Speed magnitude; velocity has either sign; displacement root is magnitude.","speed omega ampX disp","omega*sqrt(ampX^2-disp^2);speed/sqrt(ampX^2-disp^2);sqrt((speed/omega)^2+disp^2);sqrt(ampX^2-(speed/omega)^2)");
+custom(17,"SHM displacement","L","Starting at equilibrium moving in positive direction; phase angle permits multiple times.","disp ampX omega t","ampX*sin(omega*t)");
+custom(17,"SHM velocity against time","G","Same zero-phase convention as x = x₀ sin ωt; inverse cosine gives principal solution.","vel vmax omega t","vmax*cos(omega*t)");
+custom(17,"SHM speed against displacement","G","Speed magnitude; velocity has either sign; displacement root is magnitude.","speed omega ampX disp","omega*sqrt(ampX^2-disp^2)");
 mono(17,"Maximum SHM speed","L","At equilibrium.","1","vmax omega ampX");
 mono(17,"Maximum SHM acceleration","D","At either turning point; magnitude.","1","amax omega:2 ampX");
 mono(17,"Total SHM energy","L","Undamped oscillator.","0.5","shmE m omega:2 ampX:2");
@@ -2562,24 +2600,24 @@ mono(18,"Electric potential","G","Zero at infinity.","1/(4*pi*eps0)","epot charg
 mono(18,"Electric potential energy","G","Zero at infinite separation.","1/(4*pi*eps0)","elecE charge q radius:-1");
 mono(19,"Capacitance","L","","1","cap charge pd:-1");
 mono(19,"Capacitance of isolated sphere","D","Conducting sphere in free space, zero at infinity.","4*pi*eps0","cap radius");
-custom(19,"Capacitors in series","G","Two capacitors; reciprocal sums extend to any number.","cap cap1 cap2","cap1*cap2/(cap1+cap2);cap*cap2/(cap2-cap);cap*cap1/(cap1-cap)");
-custom(19,"Capacitors in parallel","G","Two capacitors; continue adding for more.","cap cap1 cap2","cap1+cap2;cap-cap2;cap-cap1");
+custom(19,"Capacitors in series","G","Two capacitors; reciprocal sums extend to any number.","cap cap1 cap2","cap1*cap2/(cap1+cap2)");
+custom(19,"Capacitors in parallel","G","Two capacitors; continue adding for more.","cap cap1 cap2","cap1+cap2");
 mono(19,"Capacitor energy (charge and voltage)","L","","0.5","capE charge pd");
 mono(19,"Capacitor energy (capacitance and voltage)","L","","0.5","capE cap pd:2");
 mono(19,"Capacitor energy (charge and capacitance)","D","","0.5","capE charge:2 cap:-1");
 mono(19,"RC time constant","L","","1","tau res cap");
-custom(19,"Capacitor discharge","G","Charge, voltage or current magnitude during discharge. x/x₀ between zero and one.","decX decX0 t res cap","decX0*exp(-t/(res*cap));decX*exp(t/(res*cap));res*cap*ln(decX0/decX);t/(cap*ln(decX0/decX));t/(res*ln(decX0/decX))");
-custom(19,"Discharge using time constant","D","Charge, voltage or current magnitude.","decX decX0 t tau","decX0*exp(-t/tau);decX*exp(t/tau);tau*ln(decX0/decX);t/ln(decX0/decX)");
-custom(20,"Magnetic force on a wire","L","Angle between current and field; principal angle for inverse sine.","F B current wire theta","B*current*wire*sin(theta);F/(current*wire*sin(theta));F/(B*wire*sin(theta));F/(B*current*sin(theta));asin(F/(B*current*wire))");
-custom(20,"Magnetic force on a charge","L","Charge magnitude; angle between velocity and field.","F B q speed theta","B*q*speed*sin(theta);F/(q*speed*sin(theta));F/(B*speed*sin(theta));F/(B*q*sin(theta));asin(F/(B*q*speed))");
+custom(19,"Capacitor discharge","G","Charge, voltage or current magnitude during discharge. x/x₀ between zero and one.","decX decX0 t res cap","decX0*exp(-t/(res*cap))");
+custom(19,"Discharge using time constant","D","Charge, voltage or current magnitude.","decX decX0 t tau","decX0*exp(-t/tau)");
+custom(20,"Magnetic force on a wire","L","Angle between current and field; principal angle for inverse sine.","F B current wire theta","B*current*wire*sin(theta)");
+custom(20,"Magnetic force on a charge","L","Charge magnitude; angle between velocity and field.","F B q speed theta","B*q*speed*sin(theta)");
 mono(20,"Circular path of a charge","D","Velocity perpendicular to uniform magnetic field; charge magnitude.","1","radius m speed B:-1 q:-1");
 mono(20,"Hall voltage","G","Sample thickness along magnetic field; carrier charge magnitude.","1","hall B current ncarrier:-1 thick:-1 q:-1");
 mono(20,"Velocity selector","D","Perpendicular crossed fields, undeflected particle.","1","speed efield B:-1");
 mono(20,"Magnetic flux","L","Area perpendicular to the magnetic field.","1","flux B area");
-custom(20,"Magnetic flux at an angle","D","Angle between field and normal to the plane.","flux B area theta","B*area*cos(theta);flux/(area*cos(theta));flux/(B*cos(theta));acos(flux/(B*area))");
+custom(20,"Magnetic flux at an angle","D","Angle between field and normal to the plane.","flux B area theta","B*area*cos(theta)");
 mono(20,"Magnetic flux linkage","L","","1","link turns flux");
 mono(20,"Faraday's law of induction","L","Minus sign expresses Lenz's law; average over interval.","-1","induced dlink t:-1");
-custom(21,"Sinusoidal alternating current / voltage","G","Zero phase at t=0; inverse sine gives principal solution.","acX acX0 omega t","acX0*sin(omega*t);acX/sin(omega*t);asin(acX/acX0)/t;asin(acX/acX0)/omega");
+custom(21,"Sinusoidal alternating current / voltage","G","Zero phase at t=0; inverse sine gives principal solution.","acX acX0 omega t","acX0*sin(omega*t)");
 mono(21,"Mean AC resistive power","L","Sinusoidal AC into a pure resistor.","0.5","pmean pmax");
 mono(21,"RMS current","L","Sinusoidal alternating current.","1/sqrt(2)","irms ipeak");
 mono(21,"RMS voltage","L","Sinusoidal alternating voltage.","1/sqrt(2)","vrms vpeak");
@@ -2593,22 +2631,22 @@ mono(22,"Photon momentum from energy","L","","1/cLight","phmom photon");
 mono(22,"Photon momentum from wavelength","L","","h","phmom wave:-1");
 mono(22,"Threshold frequency","L","","h","workF thfreq");
 mono(22,"Threshold wavelength","D","","h*cLight","workF thwave:-1");
-custom(22,"Photoelectric equation","L","Energy conservation; emission only above threshold.","maxEk freq workF","h*freq-workF;(maxEk+workF)/h;h*freq-maxEk");
+custom(22,"Photoelectric equation","L","Energy conservation; emission only above threshold.","maxEk freq workF","h*freq-workF");
 mono(22,"de Broglie wavelength","L","","h","wave mom:-1");
-custom(22,"Photon from atomic transition","L","Higher energy E₁ minus lower E₂.","freq upper lower","(upper-lower)/h;h*freq+lower;upper-h*freq");
+custom(22,"Photon from atomic transition","L","Higher energy E₁ minus lower E₂.","freq upper lower","(upper-lower)/h");
 mono(23,"Mass–energy equivalence","L","Mass change in kg.","cLight^2","energy massDef");
-custom(23,"Nuclear mass defect","L","Masses must all be nuclear masses or consistently adjusted atomic masses.","massDef massSum massNuc","massSum-massNuc;massDef+massNuc;massSum-massDef");
+custom(23,"Nuclear mass defect","L","Masses must all be nuclear masses or consistently adjusted atomic masses.","massDef massSum massNuc","massSum-massNuc");
 mono(23,"Nuclear binding energy","L","Mass defect of bound nucleus.","cLight^2","bind massDef");
 mono(23,"Binding energy per nucleon","L","","1","bindPer bind nuc:-1");
 mono(23,"Radioactive activity","L","","1","activity decay count");
 mono(23,"Half-life","G","ln(2) ≈ 0.693.","ln(2)","decay half:-1");
-custom(23,"Exponential radioactive decay","G","For number of undecayed nuclei or activity.","radioX radioX0 decay t","radioX0*exp(-decay*t);radioX*exp(decay*t);ln(radioX0/radioX)/t;ln(radioX0/radioX)/decay");
-custom(23,"Half-life decay factor","D","After time t; applies to remaining activity or nuclei.","radioX radioX0 t half","radioX0*0.5^(t/half);radioX/0.5^(t/half);half*ln(radioX/radioX0)/ln(0.5);t*ln(0.5)/ln(radioX/radioX0)");
+custom(23,"Exponential radioactive decay","G","For number of undecayed nuclei or activity.","radioX radioX0 decay t","radioX0*exp(-decay*t)");
+custom(23,"Half-life decay factor","D","After time t; applies to remaining activity or nuclei.","radioX radioX0 t half","radioX0*0.5^(t/half)");
 mono(24,"Acoustic impedance","L","Speed of sound in the medium.","1","imped rho waveV");
 mono(24,"Ultrasound echo depth","D","Measured time is there and back.","0.5","depth waveV t");
 mono(24,"Reflection coefficient from intensities","L","","1","reflect refI inten0:-1");
-custom(24,"Reflection coefficient at boundary","G","Normal incidence. Impedance inverses have two branches; shown branch assumes Z₁ ≥ Z₂.","reflect Z1 Z2","((Z1-Z2)/(Z1+Z2))^2;Z2*(1+sqrt(reflect))/(1-sqrt(reflect));Z1*(1-sqrt(reflect))/(1+sqrt(reflect))");
-custom(24,"Ultrasound / X-ray attenuation","L","Uniform medium, narrow beam.","inten inten0 mu depth","inten0*exp(-mu*depth);inten*exp(mu*depth);ln(inten0/inten)/depth;ln(inten0/inten)/mu");
+custom(24,"Reflection coefficient at boundary","G","Normal incidence. Impedance inverses have two branches; shown branch assumes Z₁ ≥ Z₂.","reflect Z1 Z2","((Z1-Z2)/(Z1+Z2))^2");
+custom(24,"Ultrasound / X-ray attenuation","L","Uniform medium, narrow beam.","inten inten0 mu depth","inten0*exp(-mu*depth)");
 mono(24,"Half-value thickness","D","Exponential attenuation.","ln(2)","depth mu:-1");
 mono(24,"X-ray minimum wavelength","D","All electron kinetic energy becomes one photon; accelerating p.d.","h*cLight/eCharge","wave pd:-1");
 mono(24,"PET photon energy","D","Annihilation of electron and positron at rest; each photon carries one rest energy.","cLight^2","photon m");
@@ -2620,7 +2658,7 @@ mono(25,"Doppler redshift and recession speed","G","Non-relativistic approximati
 mono(25,"Hubble's law","L","On cosmological scales; consistent units.","1","recV hubble dist");
 mono(25,"Hubble time","D","Order-of-magnitude age estimate.","1","age hubble:-1");
 mono(26,"Graph gradient","L","Use a large triangle and an appropriate tangent where needed.","1","grad dy dx:-1");
-custom(26,"Straight-line equation","L","For linearised graphs.","y grad x intercept","grad*x+intercept;(y-intercept)/x;(y-intercept)/grad;y-grad*x");
+custom(26,"Straight-line equation","L","For linearised graphs.","y grad x intercept","grad*x+intercept");
 standalone(26,"Gradient uncertainty","Δg = max(|g_best−g_max|, |g_best−g_min|)","Largest difference between best and acceptable extreme gradients","Use the steepest or shallowest acceptable line as instructed; uncertainty is non-negative.","L",["Δg = g_best + g_max","Δg = g_best / g_min","Δg = g_max × g_min"]);
 
 mono(25,"Doppler redshift using frequency","G","For small recession speeds, use frequency decrease f_emitted − f_observed.","1","redshift df freq:-1");
@@ -2633,6 +2671,104 @@ standalone(19,"SI base units of capacitance","F = kg⁻¹ m⁻² s⁴ A²","fara
 standalone(20,"SI base units of magnetic flux density","T = kg s⁻² A⁻¹","tesla = newton per ampere metre","Magnetic flux density is force per current per perpendicular conductor length.","L",["T = kg m s⁻² A⁻¹","T = kg s⁻¹ A⁻¹","T = kg s⁻² A"]);
 standalone(20,"SI base units of magnetic flux","Wb = kg m² s⁻² A⁻¹","weber = tesla square metre","Flux is magnetic flux density multiplied by perpendicular area.","L",["Wb = kg m s⁻² A⁻¹","Wb = kg m² s⁻³ A⁻¹","Wb = kg m² s⁻² A"]);
 standalone(23,"Conservation in nuclear equations","ΣA_before = ΣA_after; ΣZ_before = ΣZ_after","Total nucleon number and total charge balance","Nuclear reactions conserve nucleon number and charge.","L",["ΣA_before > ΣA_after","ΣZ_before = −ΣZ_after","ΣA_before = ΣZ_after"]);
+
+// Native HTML math layout: no network dependency, text remains accessible.
+const eqSub={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","ₐ":"a","ₑ":"e","ₕ":"h","ᵢ":"i","ⱼ":"j","ₖ":"k","ₗ":"l","ₘ":"m","ₙ":"n","ₒ":"o","ₚ":"p","ᵣ":"r","ₛ":"s","ₜ":"t","ᵤ":"u","ᵥ":"v","ₓ":"x","₊":"+","₋":"−","ᵦ":"b","ᵧ":"y"};
+const eqSup={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁺":"+","⁻":"−","ⁿ":"n","⁽":"(","⁾":")"};
+function eqGlyphs(s){
+ if(s==="t½")return ["t",H("sub",{key:"half"},"1/2")];
+ const result=[];let plain="",script="",kind="";
+ function flush(){if(plain){result.push(plain);plain=""}if(script){result.push(H(kind,{key:result.length},script));script="";kind=""}}
+ for(const ch of s){let k=Object.hasOwn(eqSub,ch)?"sub":Object.hasOwn(eqSup,ch)?"sup":"";
+  if(k){if(plain||kind!==k)flush();kind=k;script+=(k==="sub"?eqSub: eqSup)[ch]}
+  else {if(script)flush();plain+=ch}
+ }flush();return result;
+}
+function eqRow(...xs){return H("span",{className:"eqRow"},...xs)}
+function eqFraction(n,d){return H("span",{className:"eqFraction"},H("span",{className:"eqNumerator"},n),H("span",{className:"eqDenominator"},d))}
+function eqPower(base,exp){return H("span",{className:"eqPower"},base,H("sup",null,exp))}
+function eqRoot(value){return H("span",{className:"eqRoot"},H("span",{className:"eqRadical"},"√"),H("span",{className:"eqRadicand"},value))}
+function eqParse(raw){
+ const tokens=raw.match(/[A-Za-z][A-Za-z0-9]*|\d+(?:\.\d+)?|[()+\-*/^±]/g)||[];
+ if(tokens.join("")!==raw.replace(/\s/g,""))throw Error("Unparsed token");
+ let p=0;function peek(){return tokens[p]}function take(){return tokens[p++]}function require(v){if(take()!==v)throw Error("Expected "+v)}
+ function atom(){let t=take();if(!t)throw Error("Missing token");
+  if(t==="("){let x=add();require(")");return {kind:"group",x}}
+  if(/^[A-Za-z]/.test(t)&&peek()==="("){take();let x=add();require(")");return {kind:"func",f:t,x}}
+  if(/^[A-Za-z0-9]/.test(t))return {kind:"atom",t};
+  throw Error("Unexpected "+t);
+ }
+ function power(){let x=atom();if(peek()==="^"){take();return {kind:"pow",a:x,b:unary()}}return x}
+ function unary(){let t=peek();if(["+","-","±"].includes(t)){take();return {kind:"unary",op:t,x:unary()}}return power()}
+ function mul(){let x=unary();while(["*","/"].includes(peek())){let op=take();x={kind:"bin",op,a:x,b:unary()}}return x}
+ function add(){let x=mul();while(["+","-"].includes(peek())){let op=take();x={kind:"bin",op,a:x,b:mul()}}return x}
+ const tree=add();if(p!==tokens.length)throw Error("Trailing token");return tree;
+}
+function eqUngroup(node){while(node.kind==="group")node=node.x;return node}
+function renderEqNode(node,words=false){
+ const render=(n)=>renderEqNode(n,words);
+ const bare=n=>render(eqUngroup(n));
+ switch(node.kind){
+  case "atom":{
+   const v=formulaVars[node.t],val=v?(words?v.name:v.sym):node.t;
+   return H("span",{className:words?"eqText":v&&node.t!=="pi"?"eqVariable":"eqToken"},...(words?[val]:eqGlyphs(val)));
+  }
+  case "group":return eqRow("(",render(node.x),")");
+  case "unary":return eqRow(node.op==="-"?"−":node.op,render(node.x));
+  case "pow":return eqPower(render(node.a),bare(node.b));
+  case "bin":
+   if(node.op==="/")return eqFraction(bare(node.a),bare(node.b));
+   if(node.op==="*"){
+    // Juxtapose symbolic factors (ma, I²R). Retain a separator only
+    // between two numerical factors where juxtaposition changes the value.
+    const a=eqUngroup(node.a),b=eqUngroup(node.b);
+    const numeric=a.kind==="atom"&&/^\d/.test(a.t)&&b.kind==="atom"&&/^\d/.test(b.t);
+    return eqRow(render(node.a),words?H("span",{className:"eqWordOp"}," times "):numeric?"·":null,render(node.b));
+   }
+   return eqRow(render(node.a),H("span",{className:"eqOperator"},node.op==="-"?"−":node.op),render(node.b));
+  case "func":
+   if(node.f==="sqrt")return eqRoot(bare(node.x));
+   if(node.f==="exp"&&!words)return eqPower(H("span",{className:"eqToken"},"e"),bare(node.x));
+   if(node.f==="abs")return eqRow("|",bare(node.x),"|");
+   if(node.f==="floor")return eqRow("⌊",bare(node.x),"⌋");
+   const label=words?(formulaFns[node.f]?.[1]||node.f):(formulaFns[node.f]?.[0]||node.f);
+   return eqRow(H("span",{className:"eqFunction"},...(words?[label]:eqGlyphs(label))),"(",bare(node.x),")");
+ }
+ return null;
+}
+// For the older mathematics/standalone cards, recognise slash fractions without
+// changing surrounding mathematical text. All structured Physics cards use the parser above.
+function eqPlain(text){
+ const slash=text.indexOf("/");
+ if(slash<0)return H("span",{className:"eqPlain"},...eqGlyphs(text.replace(/\s*×\s*/g," ")));
+ let l=slash-1,r=slash+1;while(l>=0&&/\s/.test(text[l]))l--;while(r<text.length&&/\s/.test(text[r]))r++;
+ const end=l+1,start=r;
+ const isAtom=ch=>/[\p{L}\p{N}′″⟨⟩∆Δπ∞₀-₉⁰-⁹⁻⁺]/u.test(ch||"");
+ if(l>=0&&[")","]","}"].includes(text[l])){
+  let depth=1;l--;while(l>=0&&depth){if([")","]","}"].includes(text[l]))depth++;else if(["(","[","{"].includes(text[l]))depth--;l--}
+  while(l>=0&&isAtom(text[l]))l--;
+ }else while(l>=0&&isAtom(text[l]))l--;
+ if(r<text.length&&["(","[","{"].includes(text[r])){
+  let depth=1;r++;while(r<text.length&&depth){if(["(","[","{"].includes(text[r]))depth++;else if([")","]","}"].includes(text[r]))depth--;r++}
+ }else {
+  while(r<text.length&&isAtom(text[r]))r++;
+  if(r<text.length&&["(","[","{"].includes(text[r])){let depth=1;r++;while(r<text.length&&depth){if(["(","[","{"].includes(text[r]))depth++;else if([")","]","}"].includes(text[r]))depth--;r++}}
+ }
+ if(end<=l+1||r<=start)return H("span",{className:"eqPlain"},...eqGlyphs(text));
+ const strip=s=>s.startsWith("(")&&s.endsWith(")")?s.slice(1,-1):s;
+ return eqRow(eqPlain(text.slice(0,l+1)),eqFraction(eqPlain(strip(text.slice(l+1,end))),eqPlain(strip(text.slice(start,r)))),eqPlain(text.slice(r)));
+}
+function typesetFormula(card,option=null,words=false){
+ const label=words?card.words:(option??card.ans);
+ try{
+  if(card.raw&&card.lhs){
+   let rhs=card.raw;
+   if(option!==null&&option!==card.ans){const j=card.options.indexOf(option);if(j<0)throw Error("Option not found");rhs=card.rawOptions[j]}
+   return H("span",{className:"eqMath"+(words?" eqWords":""),"aria-label":label},eqRow(renderEqNode(eqParse(card.lhs),words),H("span",{className:"eqEquals"},"="),renderEqNode(eqParse(rhs),words)));
+  }
+ }catch(_){/* Keep a readable fallback if an expression cannot be parsed. */}
+ return H("span",{className:"eqMath"+(words?" eqWords":""),"aria-label":label},words?label:eqPlain(label||""));
+}
 
 const mathFormulaCards=formulas.filter(x=>x.topic!=="Physics").map(r=>({...r,section:0,family:r.topic,q:r.q,prompt:"Recall the expression.",words:"",definition:"Recall the relation and use it in the relevant mathematical context.",quantity:r.q,flag:"Learn",note:"",variables:[],options:[]}));
 const completeFormulaCards=[...physicsCards,...mathFormulaCards];
@@ -2675,11 +2811,11 @@ function FormulaRecall({db,save,today}){
  const sel=(label,value,onChange,opts)=>H("label",{className:"formulaFilter",key:label},H("small",null,label),H("select",{value,"aria-label":label,onChange:e=>onChange(e.target.value)},...opts.map(([v,label])=>H("option",{key:v,value:v},label))));
  const topicOptions=[["all","All topics (mixed)"],["as","AS · All topics"],["a2","A2 · All topics"],...formulaTopics.slice(1).map((name,n)=>[String(n+1),(n+1)+". "+name])];
  const details=()=>H(Y.Fragment,null,
-  H("span",{className:"formulaEquation"},r.ans),
-  r.words&&H("span",{className:"formulaWords"},r.words),
-  H("span",{className:"formulaMeaning"},H("strong",null,r.quantity),H("span",null,r.definition),r.unit&&H("small",null,"Units: "+r.unit)),
+  H("span",{className:"formulaEquation"},typesetFormula(r)),
+  r.words&&H("span",{className:"formulaWords"},typesetFormula(r,null,true)),
+  H("span",{className:"formulaMeaning"},H("strong",null,r.quantity),H("span",null,r.definition),r.unit&&H("small",null,"Units: ",...eqGlyphs(r.unit))),
   r.note&&H("span",{className:"formulaNote"},r.note),
-  r.variables?.length>0&&H("span",{className:"formulaVariables"},...r.variables.map((v,j)=>H("span",{key:j},H("b",null,v.sym),H("span",null,v.name+" · "+v.unit)))));
+  r.variables?.length>0&&H("span",{className:"formulaVariables"},...r.variables.map((v,j)=>H("span",{key:j},H("b",null,...eqGlyphs(v.sym)),H("span",null,v.name+" · "+v.unit)))));
  return H("section",{className:"quizlet formulaStudy",id:"homeFormula",ref,tabIndex:0,"aria-label":"Formula recall"},
   H("div",{className:"row formulaHeading"},H("div",null,H("h2",null,"Formula recall"),H("small",null,subject==="Physics"?formulaFamilies.length+" Physics formulae and relations · CAIE 9702":completeFormulaCards.length+" formula cards")),H("div",{className:"grow"}),H("button",{type:"button",className:"soft",onClick:()=>{setSeed(String(Date.now()));reset()}},"Shuffle")),
   H("div",{className:"formulaFilters"},
@@ -2692,18 +2828,18 @@ function FormulaRecall({db,save,today}){
   r?H(Y.Fragment,null,
    H("div",{className:"formulaCardMeta"},H("small",null,r.section?((r.section<=11?"AS":r.section<=25?"A2":"Practical")+" · "+r.section+". "+formulaTopics[r.section]):r.topic),H("span",{className:"formulaFlag","data-flag":r.flag},r.flag==="Given in exam"?"Base relation provided":r.flag)),
    mode==="cards"?H("button",{type:"button",className:"termFace formulaFace"+(answer?" formulaRevealed":""),onClick:()=>reveal(!answer),"aria-label":answer?"Show formula question":"Reveal formula answer"},
-    H("small",null,r.family),answer?details():H("span",{className:"formulaQuestion"},H("strong",null,r.q),H("span",null,r.prompt)),
+    H("small",null,r.topic==="Physics"?(answer?"Answer":"Recall the equation"):r.family),answer?details():H("span",{className:"formulaQuestion"},H("strong",null,r.q),r.topic==="Physics"?null:H("span",null,r.prompt)),
     H("small",null,answer?"Click or Space to show question":"Click or Space to reveal formula")):
     H("div",{className:"formulaChoice"},
-     H("small",null,r.family),
-     H("h3",null,r.q),H("p",null,r.prompt),
-     H("div",{className:"formulaChoices"},...options.map((o,i)=>H("button",{type:"button",key:i,className:"formulaOption"+(answer&&o===r.ans?" formulaCorrect":selected&&choice===o?" formulaWrong":""),disabled:answer,onClick:()=>selectOption(o)},H("span",{className:"formulaNumber"},i+1),H("strong",null,o)))),
+     H("small",null,r.topic==="Physics"?"Choose the correct equation":r.family),
+     H("h3",null,r.q),r.topic==="Physics"?null:H("p",null,r.prompt),
+     H("div",{className:"formulaChoices"},...options.map((o,i)=>H("button",{type:"button",key:i,className:"formulaOption"+(answer&&o===r.ans?" formulaCorrect":selected&&choice===o?" formulaWrong":""),disabled:answer,onClick:()=>selectOption(o)},H("span",{className:"formulaNumber"},i+1),H("strong",null,typesetFormula(r,o))))),
      answer&&H("div",{className:"formulaFeedback","aria-live":"polite"},selected&&H("b",{className:choice===r.ans?"formulaGood":"formulaBad"},choice===r.ans?"Correct":"Incorrect — review the equation"),details())),
    answer&&mode==="cards"&&H("div",{className:"row center grades formulaGrades"},...[0,1,3,7].map((grade,j)=>H("button",{type:"button",key:grade,className:grade===3?"primary":"soft",onClick:()=>mark(grade)},["Again","Hard","Good","Easy"][j]+(grade?" · "+homeInterval(db[r.id],grade)+"d":"")))),
    H("div",{className:"deckStep formulaNav"},H("button",{type:"button",className:"soft",onClick:()=>move(-1)},"‹ Previous"),H("small",null,(idx+1)+" / "+deck.length),H("button",{type:"button",className:"primary",onClick:()=>move(1)},"Next ›")),
    H("small",{className:"formulaKeys"},mode==="cards"?"Space: flip · ← / →: previous / next":"1–4: select · Space: reveal / next · ← / →: previous / next")):
    H("div",{className:"termFace formulaEmpty"},H("h3",null,"No cards in this selection"),H("p",null,review==="due"?"You’re up to date. Choose All cards to keep practising.":"Change the topic or formula type."),H("button",{className:"primary",onClick:()=>{setScope("all");setReview("all");setTopic("all");reset()}},"Review all")),
-  subject==="Physics"&&H("div",{className:"formulaSources"},H("small",null,"Coverage: Cambridge 9702 (2025–2027), AS topics 1–11 and A2 topics 12–25, including practical skills. Provided means the base formula is printed, not necessarily its rearrangement."),H("a",{href:"https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",target:"_blank",rel:"noreferrer"},"Official syllabus ↗"),H("a",{href:"https://revizona.com/a-level/physics-9702/formula-sheet/",target:"_blank",rel:"noreferrer"},"Formula checklist ↗")));
+  subject==="Physics"&&H("div",{className:"formulaSources"},H("small",null,"Coverage: Cambridge 9702 (2025–2027), AS topics 1–11 and A2 topics 12–25, including practical skills. Provided means the corresponding relationship is printed in the exam."),H("a",{href:"https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",target:"_blank",rel:"noreferrer"},"Official syllabus ↗"),H("a",{href:"https://revizona.com/a-level/physics-9702/formula-sheet/",target:"_blank",rel:"noreferrer"},"Formula checklist ↗")));
 }
 
 const skillNames={
